@@ -41,16 +41,16 @@ export async function GET(request: NextRequest) {
       activeNewsletterSubscribers,
       recentOrders
     ] = await Promise.all([
-      Product.countDocuments({}).maxTimeMS(5000),
-      Product.countDocuments({ isActive: true }).maxTimeMS(5000),
-      Order.countDocuments({}).maxTimeMS(5000),
-      Order.countDocuments({ status: 'completed' }).maxTimeMS(5000),
-      Promo.countDocuments({}).maxTimeMS(5000),
-      Promo.countDocuments({ isActive: true }).maxTimeMS(5000),
-      Notification.countDocuments({}).maxTimeMS(5000),
-      Newsletter.countDocuments({}).maxTimeMS(5000),
-      Newsletter.countDocuments({ isActive: true }).maxTimeMS(5000),
-      Order.find({}).sort({ createdAt: -1 }).limit(5).select('orderId customer totalAmount status createdAt').maxTimeMS(5000)
+      Product.countDocuments({}),
+      Product.countDocuments({ isActive: true }),
+      Order.countDocuments({}),
+      Order.countDocuments({ status: 'completed' }),
+      Promo.countDocuments({}),
+      Promo.countDocuments({ isActive: true }),
+      Notification.countDocuments({}),
+      Newsletter.countDocuments({}),
+      Newsletter.countDocuments({ isActive: true }),
+      Order.find({}).sort({ createdAt: -1 }).limit(5).select('orderId customer totalAmount status createdAt')
     ]);
 
     console.log('✅ Dashboard API: Statistics fetched successfully', {
@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
     const revenueData = await Order.aggregate([
       { $match: { status: 'completed' } },
       { $group: { _id: null, total: { $sum: '$totalAmount' } } }
-    ]).maxTimeMS(5000);
+    ]);
     const totalRevenue = revenueData[0]?.total || 0;
 
     // Calculate current month and previous month revenue for percentage change
@@ -83,7 +83,7 @@ export async function GET(request: NextRequest) {
           } 
         },
         { $group: { _id: null, total: { $sum: '$totalAmount' } } }
-      ]).maxTimeMS(5000),
+      ]),
       Order.aggregate([
         { 
           $match: { 
@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
           } 
         },
         { $group: { _id: null, total: { $sum: '$totalAmount' } } }
-      ]).maxTimeMS(5000)
+      ])
     ]);
 
     const currentRevenue = currentMonthRevenue[0]?.total || 0;

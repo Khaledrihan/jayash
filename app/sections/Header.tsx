@@ -17,59 +17,59 @@ export default function HeaderSection() {
             fill
             className="object-contain"
           />
-        </div>
-        
-        {/* iPhone Text - Your Changes (restored) */}
-        <div className="block sm:hidden absolute bottom-35 left-10 z-10 transform translate-y-full">
-          <Link
-            href="/shop"
-            className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
-            style={{ WebkitTapHighlightColor: 'transparent' }}
-            onClick={(e) => {
-              // Force navigation on mobile
-              if (window.innerWidth < 1024) {
-                e.preventDefault();
-                window.location.href = '/shop';
-              }
-            }}
-          >
-            <h1 className="text-black !cursor-pointer text-xs sm:text-sm lg:text-xs font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
-              Shop the Fall 2025 Womenswear Collection
-            </h1>
-          </Link>
-        </div>
-        
-        {/* Tablet Text + iPhone SE - NEW DIV for tablets and iPhone SE */}
-        <div className="hidden sm:block lg:hidden md:ml-30 -mt-20 relative z-10">
-          <Link
-            href="/shop"
-            className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
-            style={{ WebkitTapHighlightColor: 'transparent' }}
-            onClick={(e) => {
-              // Force navigation on mobile
-              if (window.innerWidth < 1024) {
-                e.preventDefault();
-                window.location.href = '/shop';
-              }
-            }}
-          >
-            <h1 className="text-black !cursor-pointer text-sm font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
-              Shop the Fall 2025 Womenswear Collection
-            </h1>
-          </Link>
-        </div>
-        
-        {/* Desktop Text - NEW DIV for desktop only */}
-        <div className="hidden lg:block ml-22 mt-2 relative z-10">
-          <Link
-            href="/shop"
-            className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
-            style={{ WebkitTapHighlightColor: 'transparent' }}
-          >
-            <h1 className="text-black !cursor-pointer text-xs font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
-              Shop the Fall 2025 Womenswear Collection
-            </h1>
-          </Link>
+          
+          {/* iPhone Text - Inside image container */}
+          <div className="block sm:hidden absolute bottom-4 left-4 z-10">
+            <Link
+              href="/shop"
+              className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
+              onClick={(e) => {
+                // Force navigation on mobile
+                if (window.innerWidth < 1024) {
+                  e.preventDefault();
+                  window.location.href = '/shop';
+                }
+              }}
+            >
+              <h1 className="text-black !cursor-pointer text-xs sm:text-sm lg:text-xs font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
+                Shop the Fall 2025 Womenswear Collection
+              </h1>
+            </Link>
+          </div>
+          
+          {/* Tablet Text + iPhone SE - Inside image container */}
+          <div className="hidden sm:block lg:hidden absolute bottom-4 left-4 z-10">
+            <Link
+              href="/shop"
+              className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
+              onClick={(e) => {
+                // Force navigation on mobile
+                if (window.innerWidth < 1024) {
+                  e.preventDefault();
+                  window.location.href = '/shop';
+                }
+              }}
+            >
+              <h1 className="text-black !cursor-pointer text-sm font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
+                Shop the Fall 2025 Womenswear Collection
+              </h1>
+            </Link>
+          </div>
+          
+          {/* Desktop Text - Inside image container */}
+          <div className="hidden lg:block absolute -bottom-10 left-22 z-10">
+            <Link
+              href="/shop"
+              className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
+            >
+              <h1 className="text-black !cursor-pointer  font-light tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
+                Shop the Fall 2025 Womenswear Collection
+              </h1>
+            </Link>
+          </div>
         </div>
         
       </div>

@@ -290,46 +290,150 @@ export async function POST(request: NextRequest) {
         const updatedVariant = updateResult.variants.find((v: any) => v.name === variant.name);
         console.log(`📦 Atomically deducted ${orderProduct.quantity} from variant ${variant.name} of ${product.name}. Variant stock: ${updatedVariant?.stock}, Total stock: ${updateResult.stock}`);
       } else {
-        // Check main product stock
-        if (product.stock < orderProduct.quantity) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: `Insufficient stock for ${orderProduct.name}. Available: ${product.stock}, Requested: ${orderProduct.quantity}`
-            },
-            { status: 400 }
-          );
+        // Check main product stock (only if no variants exist)
+        if (!product.variants || product.variants.length === 0) {
+          if (product.stock < orderProduct.quantity) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Insufficient stock for ${orderProduct.name}. Available: ${product.stock}, Requested: ${orderProduct.quantity}`
+              },
+              { status: 400 }
+            );
+          }
+        } else {
+          // If product has variants, we need to check if a specific variant was ordered
+          // If no specific variant in order, use the first available variant with stock
+          let availableVariant = null;
+          
+          if (orderProduct.size || orderProduct.color) {
+            // Try to find variant by size or color
+            availableVariant = product.variants.find((v: any) => 
+              v.name === orderProduct.size || v.name === orderProduct.color
+            );
+          }
+          
+          // If no specific variant found, use first variant with stock
+          if (!availableVariant) {
+            availableVariant = product.variants.find((v: any) => v.stock >= orderProduct.quantity);
+          }
+          
+          if (!availableVariant) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `No available variant with sufficient stock for ${orderProduct.name}. Requested: ${orderProduct.quantity}`
+              },
+              { status: 400 }
+            );
+          }
+          
+          if (availableVariant.stock < orderProduct.quantity) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Insufficient stock for ${orderProduct.name} (${availableVariant.name}). Available: ${availableVariant.stock}, Requested: ${orderProduct.quantity}`
+              },
+              { status: 400 }
+            );
+          }
         }
 
-        // Store original values for rollback
-        stockRollback.push({
-          productId: product._id.toString(),
-          originalStock: product.stock
-        });
+        // Handle stock deduction for products with or without variants
+        if (!product.variants || product.variants.length === 0) {
+          // Store original values for rollback
+          stockRollback.push({
+            productId: product._id.toString(),
+            originalStock: product.stock
+          });
 
-        // Use atomic update to prevent race conditions
-        const updateResult = await Product.findOneAndUpdate(
-          {
-            _id: product._id,
-            stock: { $gte: orderProduct.quantity }
-          },
-          {
-            $inc: { stock: -orderProduct.quantity }
-          },
-          { new: true }
-        );
-
-        if (!updateResult) {
-          return NextResponse.json(
+          // Use atomic update to prevent race conditions
+          const updateResult = await Product.findOneAndUpdate(
             {
-              success: false,
-              error: `Insufficient stock for ${orderProduct.name}. Stock may have been updated by another order.`
+              _id: product._id,
+              stock: { $gte: orderProduct.quantity }
             },
-            { status: 400 }
+            {
+              $inc: { stock: -orderProduct.quantity }
+            },
+            { new: true }
           );
-        }
 
-        console.log(`📦 Atomically deducted ${orderProduct.quantity} from ${product.name}. New stock: ${updateResult.stock}`);
+          if (!updateResult) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Insufficient stock for ${orderProduct.name}. Stock may have been updated by another order.`
+              },
+              { status: 400 }
+            );
+          }
+
+          console.log(`📦 Atomically deducted ${orderProduct.quantity} from ${product.name}. New stock: ${updateResult.stock}`);
+        } else {
+          // Handle variant stock deduction
+          let targetVariant = null;
+          
+          if (orderProduct.size || orderProduct.color) {
+            // Try to find variant by size or color
+            targetVariant = product.variants.find((v: any) => 
+              v.name === orderProduct.size || v.name === orderProduct.color
+            );
+          }
+          
+          // If no specific variant found, use first variant with stock
+          if (!targetVariant) {
+            targetVariant = product.variants.find((v: any) => v.stock >= orderProduct.quantity);
+          }
+
+          if (!targetVariant) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `No available variant for ${orderProduct.name}`
+              },
+              { status: 400 }
+            );
+          }
+
+          // Store original values for rollback
+          stockRollback.push({
+            productId: product._id.toString(),
+            variantName: targetVariant.name,
+            originalStock: product.stock,
+            originalVariantStock: targetVariant.stock
+          });
+
+          // Use atomic update for variant stock
+          const updateResult = await Product.findOneAndUpdate(
+            {
+              _id: product._id,
+              'variants.name': targetVariant.name,
+              'variants.stock': { $gte: orderProduct.quantity }
+            },
+            {
+              $inc: {
+                'variants.$.stock': -orderProduct.quantity,
+                stock: -orderProduct.quantity
+              }
+            },
+            { new: true }
+          );
+
+          if (!updateResult) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Insufficient stock for ${orderProduct.name} (${targetVariant.name}). Stock may have been updated by another order.`
+              },
+              { status: 400 }
+            );
+          }
+
+          // Get updated variant stock for logging
+          const updatedVariant = updateResult.variants.find((v: any) => v.name === targetVariant.name);
+          console.log(`📦 Atomically deducted ${orderProduct.quantity} from variant ${targetVariant.name} of ${product.name}. Variant stock: ${updatedVariant?.stock}, Total stock: ${updateResult.stock}`);
+        }
       }
     }
 

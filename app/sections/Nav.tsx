@@ -307,7 +307,7 @@ export default function Header() {
                   onClick={() => signIn('google')}
                   aria-label="Sign in with Google"
                 >
-                Account
+               Sign In
                 </button>
               )}
             </div>
@@ -338,7 +338,7 @@ export default function Header() {
                    onClick={() => signIn('google')}
                    aria-label="Sign in with Google"
                  >
-                Login
+                Sign In
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
                  </button>
                )}

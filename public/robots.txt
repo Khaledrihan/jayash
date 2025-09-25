@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://ja-yash.com/sitemap.xml
+
+# Disallow admin pages from being indexed
+Disallow: /admin/
+Disallow: /api/
+Disallow: /debug-auth/

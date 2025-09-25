@@ -233,56 +233,10 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
           </p>
         </div>
 
-        <!-- Order Progress -->
+        <!-- Product Info -->
         <div style="padding: 0 24px 32px 24px;">
           <div style="background-color: #f8f8f8; border-radius: 8px; padding: 24px; border: 1px solid #e0e0e0;">
             
-            <!-- Progress Steps -->
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; position: relative;">
-              <!-- Progress Line -->
-              <div style="position: absolute; top: 12px; left: 12px; right: 12px; height: 2px; background-color: #000000; z-index: 1;"></div>
-              
-              <!-- Step 1: Ordered -->
-              <div style="display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2;">
-                <div style="width: 24px; height: 24px; background-color: #000000; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                  </svg>
-                </div>
-                <div style="text-align: center;">
-                  <div style="font-size: 14px; font-weight: 500; color: #202124;">Ordered</div>
-                  <div style="font-size: 12px; color: #5f6368;">${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
-                </div>
-              </div>
-              
-              <!-- Step 2: Shipped -->
-              <div style="display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2;">
-                <div style="width: 24px; height: 24px; background-color: #666666; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                  </svg>
-                </div>
-                <div style="text-align: center;">
-                  <div style="font-size: 14px; font-weight: 500; color: #202124;">Shipped</div>
-                  <div style="font-size: 12px; color: #5f6368;">${new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
-                </div>
-              </div>
-              
-              <!-- Step 3: Delivered -->
-              <div style="display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2;">
-                <div style="width: 24px; height: 24px; background-color: #666666; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                  </svg>
-                </div>
-                <div style="text-align: center;">
-                  <div style="font-size: 14px; font-weight: 500; color: #202124;">Delivered</div>
-                  <div style="font-size: 12px; color: #5f6368;">${new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product Info -->
             ${orderData.orderItems.map(item => `
             <div style="display: flex; align-items: center; margin-bottom: 24px;">
               <div style="width: 80px; height: 80px; background-color: #f1f3f4; border-radius: 8px; margin-right: 16px; display: flex; align-items: center; justify-content: center;">
@@ -401,8 +355,6 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
           
           <div style="margin-bottom: 16px;">
             <a href="https://ja-yash.com/account" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Account</a>
-            <a href="https://ja-yash.com/orders" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Order History</a>
-            <a href="https://ja-yash.com/contact" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Contact Us</a>
             <a href="https://ja-yash.com/terms" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Terms of Sale</a>
             <a href="https://ja-yash.com/privacy" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Terms of Service</a>
           </div>

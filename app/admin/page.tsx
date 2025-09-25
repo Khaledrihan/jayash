@@ -5,10 +5,18 @@ import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, AreaChart, Area, Tooltip } from 'recharts'
 import { SideBarNav } from "./sections/SideBarNav"
 import { MobileNav } from "./sections/MobileNav"
-import { useState, useEffect } from "react"
+import { useState, useEffect, lazy, Suspense } from "react"
+
+// Lazy load heavy components
+const AreaChart = lazy(() => import('recharts').then(module => ({ default: module.AreaChart })));
+const Area = lazy(() => import('recharts').then(module => ({ default: module.Area })));
+const XAxis = lazy(() => import('recharts').then(module => ({ default: module.XAxis })));
+const YAxis = lazy(() => import('recharts').then(module => ({ default: module.YAxis })));
+const CartesianGrid = lazy(() => import('recharts').then(module => ({ default: module.CartesianGrid })));
+const ResponsiveContainer = lazy(() => import('recharts').then(module => ({ default: module.ResponsiveContainer })));
+const Tooltip = lazy(() => import('recharts').then(module => ({ default: module.Tooltip })));
 
 // Icon mapping for dashboard cards [[memory:7849211]]
 const iconMap: { [key: string]: any } = {
@@ -160,66 +168,68 @@ export function Dashboard() {
     }
   }, [])
 
-  // Fetch dashboard data from API [[memory:7694889]]
+  // Optimized dashboard data fetching - single API call with all data
   const fetchDashboardData = async (forceRefresh = false) => {
     try {
       setIsLoading(true)
       setError(null)
       
-      // Add cache busting parameter for force refresh
+      // Single optimized API call for all dashboard data
       const dashboardUrl = forceRefresh ? '/api/admin/dashboard?refresh=true' : '/api/admin/dashboard';
-      
-      // Call dashboard, orders, and products APIs in parallel
-      const [dashboardResponse, ordersResponse, productsResponse] = await Promise.all([
-        fetch(dashboardUrl),
-        fetch('/api/orders'),
-        fetch('/api/admin/products?limit=5')
-      ])
+      const dashboardResponse = await fetch(dashboardUrl);
       
       if (!dashboardResponse.ok) {
-        throw new Error('Failed to fetch dashboard data')
+        throw new Error(`Failed to fetch dashboard data: ${dashboardResponse.status}`)
       }
       
       const dashboardResult = await dashboardResponse.json()
       
       if (dashboardResult.success) {
         setDashboardData(dashboardResult.data)
+        
+        // Process recent orders from the API response
+        if (dashboardResult.data.recentTransactions) {
+          setRecentOrders(dashboardResult.data.recentTransactions.map((transaction: any) => ({
+            _id: transaction.id,
+            customerName: transaction.user || 'N/A',
+            status: transaction.status || 'pending',
+            total: parseInt(transaction.amount.replace('L.E ', '').replace(',', '')) || 0,
+            createdAt: 'Recent'
+          })))
+        }
+        
+        // Process recent products from the API response
+        if (dashboardResult.data.recentProducts) {
+          setRecentProducts(dashboardResult.data.recentProducts)
+        }
+        
+        // Set default monthly data - will be enhanced in background
+        setMonthlyData([
+          { name: 'Jan', sales: 0 }, { name: 'Feb', sales: 0 }, { name: 'Mar', sales: 0 },
+          { name: 'Apr', sales: 0 }, { name: 'May', sales: 0 }, { name: 'Jun', sales: 0 },
+          { name: 'Jul', sales: 0 }, { name: 'Aug', sales: 0 }, { name: 'Sep', sales: 0 },
+          { name: 'Oct', sales: 0 }, { name: 'Nov', sales: 0 }, { name: 'Dec', sales: 0 }
+        ])
+        
+        // Fetch monthly chart data in the background (non-blocking, optional enhancement)
+        setTimeout(async () => {
+          try {
+            const ordersResponse = await fetch('/api/orders');
+            if (ordersResponse.ok) {
+              const ordersResult = await ordersResponse.json()
+              if (ordersResult.orders && Array.isArray(ordersResult.orders)) {
+                const monthly = processMonthlyData(ordersResult.orders)
+                setMonthlyData(monthly)
+              }
+            }
+          } catch (bgError) {
+            console.warn('Background monthly data fetch failed:', bgError)
+            // Don't show error to user for background operations
+          }
+        }, 500) // Load chart data after dashboard is fully loaded
+        
       } else {
         throw new Error(dashboardResult.error || 'Failed to load dashboard data')
-      }
-
-      // Process orders data for monthly chart and recent orders
-      if (ordersResponse.ok) {
-        const ordersResult = await ordersResponse.json()
-        if (ordersResult.orders && Array.isArray(ordersResult.orders)) {
-          const monthly = processMonthlyData(ordersResult.orders)
-          setMonthlyData(monthly)
-          
-          // Set recent orders (last 5)
-          const recent = ordersResult.orders.slice(0, 5).map((order: any) => ({
-            _id: order._id,
-            customerName: order.customer?.name || 'N/A',
-            status: order.status || 'pending',
-            total: order.totalAmount || 0,
-            createdAt: order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'
-          }))
-          setRecentOrders(recent)
-        }
-      }
-
-      // Process products data for recent products
-      if (productsResponse.ok) {
-        const productsResult = await productsResponse.json()
-        if (productsResult.products && Array.isArray(productsResult.products)) {
-          const recentProds = productsResult.products.map((product: any) => ({
-            _id: product._id,
-            name: product.name || 'Unnamed Product',
-            price: product.price || 0,
-            isFeatured: product.isFeatured || false,
-            createdAt: product.createdAt ? new Date(product.createdAt).toLocaleDateString() : 'N/A'
-          }))
-          setRecentProducts(recentProds)
-        }
       }
       
     } catch (error) {
@@ -235,14 +245,81 @@ export function Dashboard() {
     fetchDashboardData()
   }, [])
 
-  // Loading state component [[memory:7694889]]
+  // Enhanced loading state with skeleton components
   if (isLoading) {
     return (
       <>
-        <SideBarNav />
-        <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <span className="ml-2 text-muted-foreground">Loading dashboard data...</span>
+        {/* Desktop Navigation */}
+        <div className="hidden lg:block">
+          <SideBarNav />
+        </div>
+        
+        {/* Mobile Navigation */}
+        <MobileNav currentPath={currentPath} />
+        
+        {/* Main content area with skeletons */}
+        <div className="lg:ml-64 pt-16 lg:pt-0">
+          {/* Header skeleton */}
+          <header className="flex items-center justify-between p-6 border-b border-border bg-background">
+            <div>
+              <div className="h-8 bg-gray-300 rounded w-32 mb-2 animate-pulse"></div>
+              <div className="h-4 bg-gray-200 rounded w-64 animate-pulse"></div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="h-8 w-16 bg-gray-300 rounded animate-pulse"></div>
+              <div className="h-8 w-64 bg-gray-300 rounded animate-pulse"></div>
+              <div className="h-8 w-8 bg-gray-300 rounded-full animate-pulse"></div>
+              <div className="h-8 w-8 bg-gray-300 rounded-full animate-pulse"></div>
+            </div>
+          </header>
+
+          {/* Dashboard cards skeleton */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 p-6">
+            {[1, 2, 3, 4].map((index) => (
+              <div key={index} className="bg-white border rounded-lg p-4 animate-pulse">
+                <div className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <div className="h-4 bg-gray-300 rounded w-24"></div>
+                  <div className="h-4 w-4 bg-gray-300 rounded"></div>
+                </div>
+                <div className="h-8 bg-gray-400 rounded w-16 mb-2"></div>
+                <div className="flex items-center text-xs">
+                  <div className="h-3 w-3 bg-gray-300 rounded mr-1"></div>
+                  <div className="h-3 bg-gray-300 rounded w-20"></div>
+                </div>
+                <div className="h-3 bg-gray-200 rounded w-32 mt-2"></div>
+              </div>
+            ))}
+          </div>
+
+          {/* Chart and tables skeleton */}
+          <div className="px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              <div className="bg-white border rounded-lg p-4 animate-pulse">
+                <div className="h-6 bg-gray-300 rounded w-48 mb-2"></div>
+                <div className="h-4 bg-gray-200 rounded w-64 mb-4"></div>
+                <div className="h-80 bg-gray-100 rounded"></div>
+              </div>
+            </div>
+            
+            {/* Tables skeleton */}
+            {[1, 2].map((tableIndex) => (
+              <div key={tableIndex} className="bg-white border rounded-lg p-4 mb-6 animate-pulse">
+                <div className="h-6 bg-gray-300 rounded w-32 mb-2"></div>
+                <div className="h-4 bg-gray-200 rounded w-48 mb-4"></div>
+                <div className="space-y-3">
+                  {[1, 2, 3, 4, 5].map((rowIndex) => (
+                    <div key={rowIndex} className="flex items-center space-x-4">
+                      <div className="h-4 bg-gray-300 rounded w-16"></div>
+                      <div className="h-4 bg-gray-300 rounded w-32"></div>
+                      <div className="h-4 bg-gray-300 rounded w-20"></div>
+                      <div className="h-4 bg-gray-300 rounded w-24"></div>
+                      <div className="h-4 bg-gray-300 rounded w-16"></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </>
     )
@@ -375,66 +452,73 @@ export function Dashboard() {
         </CardHeader>
         <CardContent>
           <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                data={monthlyData}
-                margin={{
-                  top: 10,
-                  right: 30,
-                  left: 10,
-                  bottom: 10,
-                }}
-              >
-                <CartesianGrid 
-                  strokeDasharray="3 3" 
-                  stroke="rgba(0,0,0,0.1)" 
-                />
-                <XAxis 
-                  dataKey="name" 
-                  stroke="rgba(0,0,0,0.7)" 
-                  tick={{ fill: 'rgba(0,0,0,0.7)', fontSize: 12 }}
-                />
-                <YAxis 
-                  stroke="rgba(0,0,0,0.7)" 
-                  tick={{ fill: 'rgba(0,0,0,0.7)', fontSize: 12 }}
-                />
-                <Tooltip 
-                  formatter={(value) => [`L.E ${Number(value).toLocaleString()}`, 'Sales']} 
-                  contentStyle={{
-                    backgroundColor: '#fff',
-                    color: '#000',
-                    border: '1px solid rgba(0,0,0,0.2)',
-                    borderRadius: '8px',
-                    padding: '12px',
-                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+            <Suspense fallback={
+              <div className="flex items-center justify-center h-full">
+                <Loader2 className="h-6 w-6 animate-spin text-black" />
+                <span className="ml-2 text-gray-600">Loading chart...</span>
+              </div>
+            }>
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={monthlyData}
+                  margin={{
+                    top: 10,
+                    right: 30,
+                    left: 10,
+                    bottom: 10,
                   }}
-                  itemStyle={{
-                    color: '#000',
-                  }}
-                  labelStyle={{
-                    color: '#000',
-                    fontWeight: 'bold'
-                  }}
-                />
-                <defs>
-                  <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#000000" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="#000000" stopOpacity={0.1} />
-                  </linearGradient>
-                </defs>
-                <Area 
-                  type="monotone" 
-                  dataKey="sales" 
-                  stroke="#000000"
-                  strokeWidth={3}
-                  fill="url(#colorSales)" 
-                  fillOpacity={1}
-                  connectNulls={true}
-                  dot={{ fill: '#000000', strokeWidth: 2, r: 4 }}
-                  activeDot={{ r: 6, stroke: '#000000', strokeWidth: 2, fill: '#ffffff' }}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+                >
+                  <CartesianGrid 
+                    strokeDasharray="3 3" 
+                    stroke="rgba(0,0,0,0.1)" 
+                  />
+                  <XAxis 
+                    dataKey="name" 
+                    stroke="rgba(0,0,0,0.7)" 
+                    tick={{ fill: 'rgba(0,0,0,0.7)', fontSize: 12 }}
+                  />
+                  <YAxis 
+                    stroke="rgba(0,0,0,0.7)" 
+                    tick={{ fill: 'rgba(0,0,0,0.7)', fontSize: 12 }}
+                  />
+                  <Tooltip 
+                    formatter={(value) => [`L.E ${Number(value).toLocaleString()}`, 'Sales']} 
+                    contentStyle={{
+                      backgroundColor: '#fff',
+                      color: '#000',
+                      border: '1px solid rgba(0,0,0,0.2)',
+                      borderRadius: '8px',
+                      padding: '12px',
+                      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                    }}
+                    itemStyle={{
+                      color: '#000',
+                    }}
+                    labelStyle={{
+                      color: '#000',
+                      fontWeight: 'bold'
+                    }}
+                  />
+                  <defs>
+                    <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#000000" stopOpacity={0.8} />
+                      <stop offset="95%" stopColor="#000000" stopOpacity={0.1} />
+                    </linearGradient>
+                  </defs>
+                  <Area 
+                    type="monotone" 
+                    dataKey="sales" 
+                    stroke="#000000"
+                    strokeWidth={3}
+                    fill="url(#colorSales)" 
+                    fillOpacity={1}
+                    connectNulls={true}
+                    dot={{ fill: '#000000', strokeWidth: 2, r: 4 }}
+                    activeDot={{ r: 6, stroke: '#000000', strokeWidth: 2, fill: '#ffffff' }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </Suspense>
           </div>
           <div className="mt-4 pt-4 border-t border-gray-200">
             <div className="grid grid-cols-4 gap-2 text-xs">

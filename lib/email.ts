@@ -105,7 +105,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'hatemrihan100@gmail.com'
+        address: 'orders@ja-yash.com'
       },
       to: orderData.customerEmail,
       subject: `✅ Your Order #${orderData.orderId} is Confirmed - JAYASH`,
@@ -116,7 +116,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
         'X-Priority': '3',
         'X-MSMail-Priority': 'Normal',
         'Reply-To': 'hatemrihan100@gmail.com, Janaselyamani@gmail.com',
-        'List-Unsubscribe': '<mailto:hatemrihan100@gmail.com?subject=Unsubscribe>',
+        'List-Unsubscribe': '<mailto:orders@ja-yash.com?subject=Unsubscribe>',
       },
       // Add plain text version
       text: `
@@ -174,7 +174,7 @@ export async function sendAdminNotificationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'Janaselyamani@gmail.com'
+        address: 'admin@ja-yash.com'
       },
       to: ['hatemrihan100@gmail.com', 'Janaselyamani@gmail.com'], // Admin emails
       subject: ` New Order #${orderData.orderId} - JAYASH`,

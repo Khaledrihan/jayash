@@ -1,0 +1,187 @@
+[
+  {
+    "name": "wo",
+    "price": 2,
+    "originalPrice": 2,
+    "mainImage": "https://res.cloudinary.com/duwcus2xx/image/upload/v1758586414/jayash/ecommerce/dljqrmsgxzu5wuogzynm.png",
+    "images": [],
+    "videos": [],
+    "description": "wo",
+    "promoCode": "",
+    "variants": [
+      {
+        "name": "Forest Green",
+        "stock": 1,
+        "price": 0,
+        "colorHex": "#228B22",
+        "images": [],
+        "videos": [],
+        "_id": "68d1e8f4c38c0f1ab39973fc"
+      },
+      {
+        "name": "Maroon",
+        "stock": 3,
+        "price": 0,
+        "colorHex": "#800000",
+        "images": [],
+        "videos": [],
+        "_id": "68d1e8f4c38c0f1ab39973fd"
+      }
+    ],
+    "stock": 0,
+    "isActive": true,
+    "isFeatured": false,
+    "order": 0,
+    "sizes": "",
+    "showOutOfStockBadge": false,
+    "showPreorderBadge": false,
+    "detailedDescription": "",
+    "shippingInfo": "",
+    "faqs": [],
+    "cityPricing": [
+      {
+        "cityName": "Cairo",
+        "governorate": "Cairo",
+        "price": 2,
+        "shippingCost": 50,
+        "codFee": 25,
+        "isActive": true,
+        "_id": "68d1e8f4c38c0f1ab39973fe"
+      }
+    ],
+    "_id": "68d1e8f4c38c0f1ab39973fb",
+    "createdAt": "2025-09-23T00:25:24.443Z",
+    "updatedAt": "2025-09-23T00:25:24.443Z",
+    "__v": 0
+  },
+  {
+    "name": "DX",
+    "price": 10000,
+    "originalPrice": 10000,
+    "mainImage": "https://res.cloudinary.com/duwcus2xx/image/upload/v1758590544/jayash/ecommerce/z30lc9miaj5txv3eeanv.png",
+    "images": [],
+    "videos": [],
+    "description": "soihjbjnxkiuhgsbjkihubd",
+    "promoCode": "",
+    "variants": [
+      {
+        "name": "Brown",
+        "stock": 20,
+        "price": 0,
+        "colorHex": "#8B4513",
+        "images": [
+          "https://res.cloudinary.com/duwcus2xx/image/upload/v1758590575/jayash/ecommerce/j3cgr91f6rbrwcktnrne.png"
+        ],
+        "videos": [],
+        "_id": "68d1f689c38c0f1ab3997486"
+      },
+      {
+        "name": "Blue",
+        "stock": 1,
+        "price": 0,
+        "colorHex": "#4169E1",
+        "images": [],
+        "videos": [],
+        "_id": "68d1f689c38c0f1ab3997487"
+      }
+    ],
+    "stock": 0,
+    "isActive": true,
+    "isFeatured": false,
+    "order": 0,
+    "sizes": "DX, S, XXL",
+    "showOutOfStockBadge": false,
+    "showPreorderBadge": false,
+    "detailedDescription": "DX",
+    "shippingInfo": "DX",
+    "faqs": [
+      {
+        "question": "DX",
+        "answer": "DX",
+        "_id": "68d1f689c38c0f1ab3997488"
+      }
+    ],
+    "cityPricing": [
+      {
+        "cityName": "Cairo",
+        "governorate": "Cairo",
+        "price": 10000,
+        "shippingCost": 50,
+        "codFee": 25,
+        "isActive": true,
+        "_id": "68d1f689c38c0f1ab3997489"
+      }
+    ],
+    "_id": "68d1f689c38c0f1ab3997485",
+    "createdAt": "2025-09-23T01:23:21.139Z",
+    "updatedAt": "2025-09-23T01:23:21.139Z",
+    "__v": 0
+  },
+  {
+    "name": "ja",
+    "price": 8100000.000000001,
+    "originalPrice": 10000000,
+    "discount": 19,
+    "mainImage": "https://res.cloudinary.com/duwcus2xx/image/upload/v1758735013/jayash/ecommerce/ungobhsa6e9cahjopeyf.png",
+    "images": [],
+    "videos": [],
+    "description": "ja",
+    "promoCode": "hala",
+    "variants": [
+      {
+        "name": "Black",
+        "stock": 10,
+        "price": 0,
+        "colorHex": "#000000",
+        "images": [],
+        "videos": [],
+        "_id": "68d42afbb5d3af4cbd18cb5f"
+      },
+      {
+        "name": "Burgundy",
+        "stock": 20,
+        "price": 0,
+        "colorHex": "#800020",
+        "images": [],
+        "videos": [],
+        "_id": "68d42afbb5d3af4cbd18cb60"
+      }
+    ],
+    "stock": 0,
+    "isActive": true,
+    "isFeatured": false,
+    "order": 0,
+    "sizes": "S, M",
+    "sizeGuide": "hahahaahha",
+    "showOutOfStockBadge": false,
+    "showPreorderBadge": false,
+    "detailedDescription": "jajajajajaja",
+    "shippingInfo": "jajaja",
+    "faqs": [
+      {
+        "question": "ahaha?",
+        "answer": "alala",
+        "_id": "68d42afbb5d3af4cbd18cb61"
+      }
+    ],
+    "cityPricing": [
+      {
+        "cityName": "Cairo",
+        "governorate": "Cairo",
+        "price": 8100000.000000001,
+        "shippingCost": 50,
+        "codFee": 25,
+        "isActive": true,
+        "_id": "68d42afbb5d3af4cbd18cb62"
+      }
+    ],
+    "categories": [
+      "Trousers",
+      "Skirts"
+    ],
+    "_id": "68d42afbb5d3af4cbd18cb5e",
+    "createdAt": "2025-09-24T17:31:39.798Z",
+    "updatedAt": "2025-09-24T17:31:39.798Z",
+    "__v": 0
+  }
+]

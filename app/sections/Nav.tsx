@@ -268,14 +268,14 @@ export default function Header() {
 
 
           {/* Centered Logo - Mobile: centered, Desktop: bigger and centered */}
-          <div className="absolute  left-1/2 transform -translate-x-1/2 lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 flex-shrink-0 px-10">
+          <div className="absolute left-1/2 transform -translate-x-1/2 flex-shrink-0 px-2 lg:px-10">
           <Link href="/">
            <Image 
            src={logoImage}
            alt="logo"
-           width={120}
-           height={120}
-           className="text-black text-sm font-normal tracking-[0.3em] uppercase whitespace-nowrap"
+           width={100}
+           height={100}
+           className="lg:w-[120px] lg:h-[120px] text-black text-sm font-normal tracking-[0.3em] uppercase whitespace-nowrap"
            />
           </Link>
           </div>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://unlimited-sw.com'
+  const baseUrl = 'https://ja-yash.com'
   
   // Static pages
   const staticPages = [

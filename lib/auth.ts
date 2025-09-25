@@ -2,7 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 
 // Admin emails array (for admin dashboard access)
-const adminEmails = ["hatemrihan100@gmail.com", "muhamed.alkady@gmail.com"];
+const adminEmails = ["hatemrihan100@gmail.com", "Janaselyamani@gmail.com"];
 
 export const authOptions: NextAuthOptions = {
   providers: [

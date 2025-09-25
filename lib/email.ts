@@ -34,7 +34,7 @@ const verifyTransporter = async () => {
     console.log('🔧 MAILJET Configuration Check:');
     console.log('- API Key:', process.env.MAILJET_API_KEY ? `${process.env.MAILJET_API_KEY.substring(0, 8)}...` : 'Not set');
     console.log('- Secret Key Set:', !!process.env.MAILJET_SECRET_KEY);
-    console.log('- Sender Email:', 'orders@yourdomain.com (Update after deployment)');
+    console.log('- Sender Email:', 'orders@ja-yash.com');
     
     if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
       console.error('❌ MAILJET email credentials not configured! Check environment variables.');
@@ -105,7 +105,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'orders@yourdomain.com' // Update this with your actual domain after deployment
+        address: 'orders@ja-yash.com'
       },
       to: orderData.customerEmail,
       subject: `✅ Your Order #${orderData.orderId} is Confirmed - JAYASH`,
@@ -115,8 +115,8 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
         'X-Mailer': 'JAYASH Order System',
         'X-Priority': '3',
         'X-MSMail-Priority': 'Normal',
-        'Reply-To': 'orders@yourdomain.com',
-        'List-Unsubscribe': '<mailto:orders@yourdomain.com?subject=Unsubscribe>',
+        'Reply-To': 'orders@ja-yash.com',
+        'List-Unsubscribe': '<mailto:orders@ja-yash.com?subject=Unsubscribe>',
       },
       // Add plain text version
       text: `
@@ -174,9 +174,9 @@ export async function sendAdminNotificationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'orders@yourdomain.com' // Update this with your actual domain after deployment
+        address: 'orders@ja-yash.com'
       },
-      to: ['hatemrihan100@gmail.com', 'muhamed.alkady@gmail.com'], // Admin emails
+      to: ['hatemrihan100@gmail.com', 'Janaselyamani@gmail.com'], // Admin emails
       subject: `🛒 New Order #${orderData.orderId} - JAYASH`,
       html: emailHtml,
     };
@@ -308,7 +308,7 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
       <div style="text-align: center; padding: 20px; background: #f5f5f5; border-radius: 8px;">
         <h3 style="margin-top: 0; color: #000;">Need Help?</h3>
         <p style="margin: 5px 0;">Contact us if you have any questions about your order.</p>
-        <p style="margin: 5px 0;"><strong>Website:</strong> <a href="https://yourdomain.com" style="color: #000;">yourdomain.com</a></p>
+        <p style="margin: 5px 0;"><strong>Website:</strong> <a href="https://ja-yash.com" style="color: #000;">ja-yash.com</a></p>
       </div>
 
       <!-- Footer -->

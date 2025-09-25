@@ -29,17 +29,17 @@ const ContactPage = () => {
               <div className="space-y-4">
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Business Name</h3>
-                  <p className="text-gray-300">UNLIMITED-SW Store</p>
+                  <p className="text-gray-300">JAYASH Store</p>
                 </div>
                 
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Email</h3>
-                  <p className="text-gray-300">orders@unlimited-sw.com</p>
+                  <p className="text-gray-300">orders@JAYASH.com</p>
                 </div>
                 
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Website</h3>
-                  <p className="text-gray-300">https://unlimited-sw.com</p>
+                  <p className="text-gray-300">https://JAYASH.com</p>
                 </div>
                 
                 <div>
@@ -55,7 +55,7 @@ const ContactPage = () => {
               
               <div className="space-y-4 text-gray-300">
                 <p>
-                  UNLIMITED-SW is a legitimate e-commerce store specializing in high-quality 
+                  JAYASH is a legitimate e-commerce store specializing in high-quality 
                   sports and fitness equipment. We are committed to providing our customers 
                   with authentic products and excellent service.
                 </p>

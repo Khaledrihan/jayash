@@ -153,11 +153,24 @@ export default function Header() {
   return (
     <div className="overflow-x-hidden w-full">
       {/* Mobile Sliding Navigation - Show on mobile, hide on desktop */}
-      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-hidden z-40 bg-white transition-colors duration-300 text-center" ref={navScope}>
-        <nav className="mt-24 sm:mt-28 flex flex-col w-full text-center">
+      <div className={`lg:hidden fixed top-0 left-0 w-full ${isOpen ? 'h-screen' : 'h-0'} overflow-hidden z-50 bg-white transition-all duration-300 text-center`} ref={navScope}>
+        <nav className="pt-20 pb-8 flex flex-col w-full text-center min-h-screen">
+          {/* Close button for mobile nav */}
+          <div className="flex justify-end px-6 py-4">
+            <button 
+              onClick={toggleMenu}
+              className="w-8 h-8 flex items-center justify-center text-black hover:text-gray-600 transition-colors"
+              aria-label="Close menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
           <Link
-            href="home"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            href="/"
+            className="text-black border-t border-gray-200 py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8 min-h-[60px] flex items-center justify-center active:bg-gray-100"
             data-nav-item="true"
             onClick={handleClickMobileNavItem}
           >
@@ -169,8 +182,8 @@ export default function Header() {
             </div>
           </Link>
           <Link
-            href="about"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            href="/about"
+            className="text-black border-t border-gray-200 py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8 min-h-[60px] flex items-center justify-center active:bg-gray-100"
             data-nav-item="true"
             onClick={handleClickMobileNavItem}
           >
@@ -183,7 +196,7 @@ export default function Header() {
           </Link>
           <Link
             href="#footer"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            className="text-black border-t border-gray-200 py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8 min-h-[60px] flex items-center justify-center active:bg-gray-100"
             data-nav-item="true"
             onClick={(e) => {
               e.preventDefault();
@@ -202,8 +215,8 @@ export default function Header() {
             </div>
           </Link>
           <Link
-            href="collections"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            href="/shop"
+            className="text-black border-t border-gray-200 py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8 min-h-[60px] flex items-center justify-center active:bg-gray-100"
             data-nav-item="true"
             onClick={handleClickMobileNavItem}
           >
@@ -219,7 +232,7 @@ export default function Header() {
       </div>
 
       {/* Original Header with Animation */}
-      <header className="fixed top-0 left-0 right-0 z-[9999] bg-white">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-white shadow-sm border-b border-gray-100">
         <div className="flex items-center h-20 px-6 bg-white">
           {/* Mobile Menu Button - Show on mobile, hide on desktop */}
           <div className="lg:hidden flex items-center">
@@ -239,11 +252,11 @@ export default function Header() {
               Home
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
-            <Link href="about" className="text-sm text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
+            <Link href="/about" className="text-sm text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
               About
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
-            <Link href="shop" className="text-sm text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
+            <Link href="/shop" className="text-sm text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
               Collections
              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
@@ -268,7 +281,7 @@ export default function Header() {
 
 
           {/* Centered Logo - Mobile: centered, Desktop: bigger and centered */}
-          <div className="absolute  left-1/2 transform -translate-x-1/2 lg:absolute lg:left-1/2 lg:transform lg:-translate-x-1/2 flex-shrink-0 px-10">
+          <div className="absolute left-1/2 transform -translate-x-1/2 flex-shrink-0">
           <Link href="/">
            <Image 
            src={logoImage}

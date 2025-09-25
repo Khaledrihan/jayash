@@ -11,11 +11,11 @@ const ThankYouPage = () => {
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-white dark:bg-black pt-20 transition-colors duration-300">
+      <main className="min-h-screen bg-white pt-20 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black dark:text-white transition-colors duration-300">SHIPPING POLICY</h1>
+          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black transition-colors duration-300">SHIPPING POLICY</h1>
           
-          <div className="max-w-2xl mx-auto space-y-6 text-gray-600 dark:text-gray-300 transition-colors duration-300">
+          <div className="max-w-2xl mx-auto space-y-6 text-gray-600 transition-colors duration-300">
             <p>
             Shipping Coverage
   We currently ship only within the Arab Republic of Egypt.
@@ -52,7 +52,7 @@ Damaged in Transit
 
           <Link 
             href="/"
-            className="inline-block mt-12 px-8 py-4 bg-black text-white dark:bg-white dark:text-black hover:bg-gray-900 dark:hover:bg-gray-200 transition-colors duration-300"
+            className="inline-block mt-12 px-8 py-4 bg-black text-white hover:bg-gray-900 transition-colors duration-300"
           >
             Back to Home
           </Link>

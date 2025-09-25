@@ -73,8 +73,7 @@ export async function GET(request: NextRequest) {
     const recentOrdersPromise = Order.find({})
       .sort({ createdAt: -1 })
       .limit(5)
-      .select('orderId customer totalAmount status createdAt')
-      .populate('customer', 'name email');
+      .select('orderId customer totalAmount status createdAt');
 
     // Get recent products for dashboard display
     const recentProductsPromise = Product.find({})
@@ -229,14 +228,14 @@ export async function GET(request: NextRequest) {
       recentTransactions,
       recentProducts: formattedRecentProducts,
       summaryStats: {
-        totalEmployees: totalProducts,
-        totalInterns: totalOrders,
-        totalEvents: totalPromos,
-        totalForms: totalNotifications,
-        activeEmployees: activeProducts,
-        activeInterns: completedOrders,
-        upcomingEvents: activePromos,
-        pendingForms: totalNotifications
+        totalProducts: totalProducts,
+        totalOrders: totalOrders,
+        totalPromos: totalPromos,
+        totalNotifications: totalNotifications,
+        activeProducts: activeProducts,
+        completedOrders: completedOrders,
+        activePromos: activePromos,
+        totalNewsletterSubscribers: totalNewsletterSubscribers
       }
     };
 
@@ -256,66 +255,12 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('❌ Dashboard API error:', error);
     
-    // Provide fallback data to prevent complete failure
-    const fallbackData = {
-      cards: [
-        {
-          title: 'Total Revenue',
-          value: 'L.E 0',
-          icon: 'DollarSign',
-          change: '+0% from last month',
-          subtitle: 'Revenue from completed orders'
-        },
-        {
-          title: 'Active Products',
-          value: '0',
-          icon: 'Users',
-          change: '0 total products',
-          subtitle: 'Products currently available'
-        },
-        {
-          title: 'Total Orders',
-          value: '0',
-          icon: 'CreditCard',
-          change: '0 completed',
-          subtitle: 'Orders received'
-        },
-        {
-          title: 'Newsletter Subscribers',
-          value: '0',
-          icon: 'Mail',
-          change: '0 total subscribers',
-          subtitle: 'Active newsletter subscribers'
-        }
-      ],
-      chartData: [
-        { name: 'Jan', revenue: 0 },
-        { name: 'Feb', revenue: 0 },
-        { name: 'Mar', revenue: 0 },
-        { name: 'Apr', revenue: 0 },
-        { name: 'May', revenue: 0 },
-        { name: 'Jun', revenue: 0 }
-      ],
-      recentTransactions: [],
-      summaryStats: {
-        totalEmployees: 0,
-        totalInterns: 0,
-        totalEvents: 0,
-        totalForms: 0,
-        activeEmployees: 0,
-        activeInterns: 0,
-        upcomingEvents: 0,
-        pendingForms: 0
-      }
-    };
-
     return NextResponse.json(
       {
-        success: true, // Changed to true to prevent error state
-        data: fallbackData,
-        warning: 'Using fallback data due to database error'
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to fetch dashboard data'
       },
-      { status: 200 } // Changed to 200 to prevent error handling
+      { status: 500 }
     );
   }
 }

@@ -55,8 +55,14 @@ export async function GET(request: NextRequest) {
 
     console.log('✅ Dashboard API: Statistics fetched successfully', {
       totalProducts,
+      activeProducts,
       totalOrders,
+      completedOrders,
       totalPromos,
+      activePromos,
+      totalNotifications,
+      totalNewsletterSubscribers,
+      activeNewsletterSubscribers,
       recentOrdersCount: recentOrders.length
     });
 

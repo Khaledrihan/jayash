@@ -487,7 +487,7 @@ const AddProductPage = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={product.sizes?.includes(size) || false}
+                        checked={product.sizes ? product.sizes.split(',').map(s => s.trim()).includes(size) : false}
                         onChange={(e) => {
                           const currentSizes = product.sizes ? product.sizes.split(',').map(s => s.trim()) : [];
                           if (e.target.checked) {

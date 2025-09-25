@@ -41,7 +41,7 @@ const ProductDetail = () => {
   const [showSizeGuide, setShowSizeGuide] = useState<boolean>(false);
 
   // Cart functionality
-  const { addItem } = useCart();
+  const { addItem, state } = useCart();
 
   // Fetch product details and all products
   useEffect(() => {
@@ -151,40 +151,6 @@ const ProductDetail = () => {
   }, [showSizeGuide]);
 
 
-  // Handle buy now - ADD TO CART FIRST, THEN REDIRECT
-  const handleBuyNow = () => {
-    if (!product) return;
-    
-    try {
-      // Add the selected item to cart with quantity 1
-      addItem({
-        id: product._id!,
-        name: product.name,
-        image: product.mainImage,
-        price: selectedVariant?.price || product.price,
-        variant: selectedVariant ? {
-          name: selectedVariant.name,
-          color: selectedVariant.name
-        } : undefined
-      }, 1);
-
-      console.log('💳 Buy now - Added to cart:', {
-        product: product.name,
-        variant: selectedVariant?.name,
-        color: selectedVariant?.name,
-        quantity: 1
-      });
-      
-      // Redirect to checkout
-      setTimeout(() => {
-        window.location.href = '/checkout';
-      }, 100);
-      
-    } catch (error) {
-      console.error('❌ Error in Buy Now:', error);
-      window.location.href = '/checkout';
-    }
-  };
 
   // Debug logging
   console.log('🔍 Component state - loading:', loading, 'product:', product);
@@ -256,6 +222,27 @@ const ProductDetail = () => {
   // Handle add to cart
   const handleAddToCart = async () => {
     if (!product || isAddingToCart) return;
+
+    // 🔍 CHECK STOCK BEFORE ADDING TO CART
+    const availableStock = selectedVariant ? selectedVariant.stock : product.stock;
+    
+    if (availableStock <= 0) {
+      alert(`Sorry, "${product.name}" is currently out of stock.`);
+      return;
+    }
+
+    // Check if user already has this item in cart
+    const existingCartItem = state.items.find((item: any) => 
+      item.id === product._id && 
+      (selectedVariant ? item.variant?.name === selectedVariant.name : !item.variant)
+    );
+    
+    const currentCartQuantity = existingCartItem ? existingCartItem.quantity : 0;
+    
+    if (currentCartQuantity >= availableStock) {
+      alert(`Sorry, you already have the maximum available quantity (${availableStock}) of "${product.name}" in your cart.`);
+      return;
+    }
 
     try {
       setIsAddingToCart(true);
@@ -516,16 +503,20 @@ const ProductDetail = () => {
                 {/* Add to Shopping Bag */}
                 <motion.button 
                   onClick={handleAddToCart}
-                  disabled={isAddingToCart}
-                  className="w-full bg-[#292827] hover:bg-[#292827]/90 text-white py-3 text-base font-normal rounded-md relative overflow-hidden disabled:opacity-70"
-                  whileHover={{ 
+                  disabled={isAddingToCart || (selectedVariant ? selectedVariant.stock : product.stock) <= 0}
+                  className={`w-full py-3 text-base font-normal rounded-md relative overflow-hidden disabled:opacity-70 ${
+                    (selectedVariant ? selectedVariant.stock : product.stock) <= 0 
+                      ? 'bg-gray-400 cursor-not-allowed text-white' 
+                      : 'bg-[#292827] hover:bg-[#292827]/90 text-white'
+                  }`}
+                  whileHover={(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? { 
                     scale: 1.02,
                     transition: { duration: 0.2 } 
-                  }}
-                  whileTap={{ 
+                  } : {}}
+                  whileTap={(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? { 
                     scale: 0.98,
                     transition: { duration: 0.1 } 
-                  }}
+                  } : {}}
                   animate={isAddingToCart ? { 
                     backgroundColor: ["#292827", "#10B981", "#292827"],
                     transition: { duration: 0.6, ease: "easeInOut" }
@@ -548,10 +539,29 @@ const ProductDetail = () => {
                         <span>Adding...</span>
                       </>
                     ) : (
-                      <span>Add to Shopping Bag</span>
+                      <span>
+                        {(selectedVariant ? selectedVariant.stock : product.stock) <= 0 
+                          ? 'Out of Stock' 
+                          : 'Add to Shopping Bag'
+                        }
+                      </span>
                     )}
                   </motion.div>
                 </motion.button>
+                
+                {/* Stock Information */}
+                <div className="text-sm text-gray-600 text-center">
+                  {(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? (
+                    <span>
+                      {(selectedVariant ? selectedVariant.stock : product.stock) <= 5 
+                        ? `Only ${selectedVariant ? selectedVariant.stock : product.stock} left in stock` 
+                        : `${selectedVariant ? selectedVariant.stock : product.stock} in stock`
+                      }
+                    </span>
+                  ) : (
+                    <span className="text-red-600">Currently out of stock</span>
+                  )}
+                </div>
 
                 {/* Product Description */}
                 <div className="space-y-6">

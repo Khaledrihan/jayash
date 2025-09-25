@@ -20,7 +20,7 @@ export default function HeaderSection() {
         </div>
         
         {/* Text positioned right below image with same left alignment */}
-        <div className="ml-4 sm:ml-6 lg:ml-22 -mt-20 sm:-mt-16 lg:mt-2 relative z-10">
+        <div className="ml-4 sm:ml-6 lg:ml-22 -mt-8 sm:-mt-6 lg:mt-2 relative z-10">
           <Link
             href="/shop"
             className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"

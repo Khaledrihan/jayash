@@ -18,6 +18,9 @@ export async function POST(request: NextRequest) {
 
     // Parse request body
     const orderData = await request.json();
+    
+    // 🐛 DEBUG: Log the received order data
+    console.log('🔍 DEBUG: Received order data:', JSON.stringify(orderData, null, 2));
 
     // Validate required fields
     const requiredFields = ['customer', 'products', 'paymentMethod', 'totalAmount', 'subtotal', 'shippingCost'];
@@ -26,6 +29,8 @@ export async function POST(request: NextRequest) {
       const hasValue = value !== undefined && value !== null && value !== '';
 
       if (!hasValue) {
+        console.error(`❌ DEBUG: Missing required field: ${field}, value:`, value);
+        console.error(`❌ DEBUG: Available fields:`, Object.keys(orderData));
         return NextResponse.json(
           {
             success: false,

@@ -34,7 +34,7 @@ const verifyTransporter = async () => {
     console.log('🔧 MAILJET Configuration Check:');
     console.log('- API Key:', process.env.MAILJET_API_KEY ? `${process.env.MAILJET_API_KEY.substring(0, 8)}...` : 'Not set');
     console.log('- Secret Key Set:', !!process.env.MAILJET_SECRET_KEY);
-    console.log('- Sender Email:', 'orders@ja-yash.com');
+    console.log('- Sender Email:', 'hatemrihan100@gmail.com');
     
     if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
       console.error('❌ MAILJET email credentials not configured! Check environment variables.');
@@ -105,7 +105,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'orders@ja-yash.com'
+        address: 'hatemrihan100@gmail.com |Janaselyamani@gmail.com'
       },
       to: orderData.customerEmail,
       subject: `✅ Your Order #${orderData.orderId} is Confirmed - JAYASH`,
@@ -115,8 +115,8 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
         'X-Mailer': 'JAYASH Order System',
         'X-Priority': '3',
         'X-MSMail-Priority': 'Normal',
-        'Reply-To': 'orders@ja-yash.com',
-        'List-Unsubscribe': '<mailto:orders@ja-yash.com?subject=Unsubscribe>',
+        'Reply-To': 'hatemrihan100@gmail.com |Janaselyamani@gmail.com ',
+        'List-Unsubscribe': '<mailto:hatemrihan100@gmail.com |Janaselyamani@gmail.com ?subject=Unsubscribe>',
       },
       // Add plain text version
       text: `
@@ -174,10 +174,10 @@ export async function sendAdminNotificationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'orders@ja-yash.com'
+        address: 'hatemrihan100@gmail.com'
       },
       to: ['hatemrihan100@gmail.com', 'Janaselyamani@gmail.com'], // Admin emails
-      subject: `🛒 New Order #${orderData.orderId} - JAYASH`,
+      subject: ` New Order #${orderData.orderId} - JAYASH`,
       html: emailHtml,
     };
 
@@ -222,25 +222,26 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Order Confirmation</title>
     </head>
-    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <body style="font-family: Century Gothic, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       
       <!-- Header -->
       <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #000 0%, #333 100%); color: white;">
         <h1 style="margin: 0; font-size: 28px; font-weight: bold; letter-spacing: 2px;">JAYASH</h1>
-        <p style="margin: 5px 0 0 0; font-size: 14px; opacity: 0.9;">Premium Fashion & Lifestyle</p>
+        <p style="margin: 5px 0 0 0; font-size: 14px; opacity: 0.9;">Premium Fashion & Brand</p>
       </div>
 
       <!-- Order Completion Header -->
       <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: #f0f8ff; border-radius: 8px; border: 2px solid #000;">
+      <img src="https://ja-yash.com/images/logo.png" alt="JAYASH" style="width: 100px; height: 100px; margin-bottom: 10px;" />
         <h1 style="color: #000; font-size: 32px; margin-bottom: 10px; font-weight: bold;">
-          🎉 ${orderData.orderItems.map(item => item.name).join(', ')} [#${orderData.orderId}] COMPLETED!
+           ${orderData.orderItems.map(item => item.name).join(', ')} [#${orderData.orderId}] COMPLETED!
         </h1>
         <p style="font-size: 18px; color: #333; margin: 0;">Hi ${orderData.customerFirstName || orderData.customerName}, your order has been successfully placed!</p>
       </div>
 
       <!-- Complete Customer Information -->
       <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0; color: #000;">👤 Customer Information</h3>
+        <h3 style="margin-top: 0; color: #000;"> Customer Information</h3>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
           <div>
             <p style="margin: 5px 0;"><strong>First Name:</strong> ${orderData.customerFirstName || orderData.customerName.split(' ')[0] || 'N/A'}</p>
@@ -258,7 +259,7 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
 
       <!-- Complete Shipping Address -->
       <div style="background: #f0f8ff; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0; color: #000;">🚚 Shipping Address</h3>
+        <h3 style="margin-top: 0; color: #000;"> Shipping Address</h3>
         <p style="margin: 5px 0;"><strong>Governorate:</strong> ${orderData.shippingAddress.governorate}</p>
         <p style="margin: 5px 0;"><strong>City:</strong> ${orderData.shippingAddress.city}</p>
         <p style="margin: 5px 0;"><strong>Address:</strong> ${orderData.shippingAddress.address}</p>
@@ -267,7 +268,7 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
 
       <!-- Order Items -->
       <div style="margin-bottom: 20px;">
-        <h3 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">📦 Order Items</h3>
+        <h3 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;"> Order Items</h3>
         <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-top: 15px;">
           ${orderData.orderItems.map(item => `
             <div style="padding: 10px 0; border-bottom: 1px solid #eee;">
@@ -281,10 +282,10 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
 
       <!-- Order Summary -->
       <div style="background: #000; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0;">💰 Order Summary</h3>
+        <h3 style="margin-top: 0;"> Order Summary</h3>
         ${orderData.discountAmount && orderData.discountAmount > 0 ? `
         <div style="margin: 10px 0; color: #4CAF50; text-align: center;">
-          <span>✅ Discount Applied: ${orderData.promoCode || 'Promo Code'}</span>
+          <span> Discount Applied: ${orderData.promoCode || 'Promo Code'}</span>
         </div>
         <hr style="border: 1px solid #333; margin: 15px 0;">` : ''}
         <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold;">
@@ -294,8 +295,8 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
       </div>
 
       <!-- Next Steps -->
-      <div style="background: #e8f5e8; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-        <h3 style="margin-top: 0; color: #2d5a2d;">✅ What's Next?</h3>
+      <div style="background: #f0f8ff; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0; color: #2d5a2d;"> What's Next?</h3>
         <ul style="margin: 0; padding-left: 20px;">
           <li>We'll contact you shortly to confirm your order</li>
           <li>Your order will be prepared and shipped</li>

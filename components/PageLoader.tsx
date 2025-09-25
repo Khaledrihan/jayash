@@ -23,7 +23,7 @@ const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed inset-0 z-[9999] bg-white flex items-center justify-center"
+          className="fixed inset-0 z-[9999] bg-white dark:bg-black flex items-center justify-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -36,7 +36,7 @@ const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-[0.2em] text-black">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-[0.2em] text-black dark:text-white">
              YOU ARE JAYASH
             </h1>
           </motion.div>

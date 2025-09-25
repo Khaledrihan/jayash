@@ -6,7 +6,7 @@ import Link from "next/link"
 
 export default function HeaderSection() {
   return (
-    <section className="relative w-full pt-20">
+    <section className="relative w-full pt-0">
       {/* Container with balanced gutters for laptop */}
       <div className="max-w-[1400px] lg:mt-30 mx-auto px-8 lg:px-12 xl:px-16">
         <div className="relative h-[80vh] sm:h-[75vh] lg:h-[100vh]">

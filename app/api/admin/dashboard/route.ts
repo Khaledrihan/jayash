@@ -6,16 +6,19 @@ import Promo from '../../../../models/promo';
 import Notification from '../../../../models/notification';
 import Newsletter from '../../../../models/newsletter';
 
-// Simple in-memory cache for dashboard data (30 seconds)
+// Simple in-memory cache for dashboard data (3 seconds)
 let dashboardCache: { data: any; timestamp: number } | null = null;
-const CACHE_DURATION = 30 * 1000; // 30 seconds
+const CACHE_DURATION = 3 * 1000; // 3 seconds for faster updates
 
 export async function GET(request: NextRequest) {
   try {
     console.log('🔄 Dashboard API: Starting dashboard data fetch...');
     
-    // Check cache first
-    if (dashboardCache && (Date.now() - dashboardCache.timestamp) < CACHE_DURATION) {
+    // Check if cache should be bypassed (force refresh)
+    const forceRefresh = request.nextUrl.searchParams.get('refresh') === 'true';
+    
+    // Check cache first (unless force refresh)
+    if (!forceRefresh && dashboardCache && (Date.now() - dashboardCache.timestamp) < CACHE_DURATION) {
       console.log('⚡ Dashboard API: Returning cached data');
       return NextResponse.json({
         success: true,
@@ -66,10 +69,9 @@ export async function GET(request: NextRequest) {
       recentOrdersCount: recentOrders.length
     });
 
-    // Calculate revenue from completed orders with timeout
+    // Calculate revenue from all orders (not just completed)
     console.log('💰 Dashboard API: Calculating revenue data...');
     const revenueData = await Order.aggregate([
-      { $match: { status: 'completed' } },
       { $group: { _id: null, total: { $sum: '$totalAmount' } } }
     ]);
     const totalRevenue = revenueData[0]?.total || 0;

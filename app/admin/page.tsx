@@ -161,14 +161,17 @@ export function Dashboard() {
   }, [])
 
   // Fetch dashboard data from API [[memory:7694889]]
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = async (forceRefresh = false) => {
     try {
       setIsLoading(true)
       setError(null)
       
+      // Add cache busting parameter for force refresh
+      const dashboardUrl = forceRefresh ? '/api/admin/dashboard?refresh=true' : '/api/admin/dashboard';
+      
       // Call dashboard, orders, and products APIs in parallel
       const [dashboardResponse, ordersResponse, productsResponse] = await Promise.all([
-        fetch('/api/admin/dashboard'),
+        fetch(dashboardUrl),
         fetch('/api/orders'),
         fetch('/api/admin/products?limit=5')
       ])
@@ -255,7 +258,7 @@ export function Dashboard() {
             <h3 className="text-lg font-semibold">Error Loading Dashboard</h3>
             <p className="text-sm text-muted-foreground">{error || 'Failed to load data'}</p>
           </div>
-          <Button onClick={fetchDashboardData} variant="outline">
+          <Button onClick={() => fetchDashboardData(true)} variant="outline">
             Try Again
           </Button>
         </div>
@@ -285,6 +288,18 @@ export function Dashboard() {
         </div>
         
         <div className="flex items-center gap-4">
+          {/* Refresh button */}
+          <Button 
+            onClick={() => fetchDashboardData(true)} 
+            variant="outline" 
+            size="sm"
+            disabled={isLoading}
+            className="flex items-center gap-2"
+          >
+            <Activity size={16} className={isLoading ? 'animate-spin' : ''} />
+            {isLoading ? 'Loading...' : 'Refresh'}
+          </Button>
+          
           {/* Search functionality [[memory:7769986]] */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />

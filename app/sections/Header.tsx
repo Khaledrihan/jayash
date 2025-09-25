@@ -6,10 +6,10 @@ import Link from "next/link"
 
 export default function HeaderSection() {
   return (
-    <section className="relative w-full pt-0">
+    <section className="relative w-full pt-16 sm:pt-20 lg:pt-0">
       {/* Container with balanced gutters for laptop */}
       <div className="max-w-[1400px] lg:mt-30 mx-auto px-8 lg:px-12 xl:px-16">
-        <div className="relative h-[80vh] sm:h-[75vh] lg:h-[100vh]">
+        <div className="relative h-[60vh] sm:h-[65vh] lg:h-[100vh]">
           {/* Header Image - Balanced with side spaces */}
           <Image
             src={headerImage}
@@ -19,8 +19,8 @@ export default function HeaderSection() {
           />
         </div>
         
-        {/* Text positioned right below image with same left alignment */}
-        <div className="ml-4 sm:ml-6 lg:ml-22 -mt-8 sm:-mt-6 lg:mt-2 relative z-10">
+        {/* iPhone Text - Your Changes (restored) */}
+        <div className="block sm:hidden absolute bottom-35 left-10 z-10 transform translate-y-full">
           <Link
             href="/shop"
             className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
@@ -38,6 +38,40 @@ export default function HeaderSection() {
             </h1>
           </Link>
         </div>
+        
+        {/* Tablet Text + iPhone SE - NEW DIV for tablets and iPhone SE */}
+        <div className="hidden sm:block lg:hidden md:ml-30 -mt-20 relative z-10">
+          <Link
+            href="/shop"
+            className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
+            style={{ WebkitTapHighlightColor: 'transparent' }}
+            onClick={(e) => {
+              // Force navigation on mobile
+              if (window.innerWidth < 1024) {
+                e.preventDefault();
+                window.location.href = '/shop';
+              }
+            }}
+          >
+            <h1 className="text-black !cursor-pointer text-sm font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
+              Shop the Fall 2025 Womenswear Collection
+            </h1>
+          </Link>
+        </div>
+        
+        {/* Desktop Text - NEW DIV for desktop only */}
+        <div className="hidden lg:block ml-22 mt-2 relative z-10">
+          <Link
+            href="/shop"
+            className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"
+            style={{ WebkitTapHighlightColor: 'transparent' }}
+          >
+            <h1 className="text-black !cursor-pointer text-xs font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
+              Shop the Fall 2025 Womenswear Collection
+            </h1>
+          </Link>
+        </div>
+        
       </div>
     </section>
   )

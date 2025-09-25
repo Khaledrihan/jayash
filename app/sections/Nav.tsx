@@ -5,6 +5,7 @@ import { useAnimate } from "framer-motion";
 import { useSession, signOut, signIn } from "next-auth/react";
 import { useCart } from "../../Contexts/CartContext";
 import { CartSidebar } from "../../components/CartSidebar";
+import CartFloating from "./CartFloating";
 import Image from "next/image"
 import Link from "next/link"
 import logoImage from "@/public/images/logo-image.png"
@@ -14,7 +15,7 @@ export default function Header() {
   const [cartSidebarOpen, setCartSidebarOpen] = useState(false);
   const [navScope, navAnimate] = useAnimate();
   const [mounted, setMounted] = useState(false);
-  const { state: cartState } = useCart();
+  // Cart state moved to floating cart component
   const { data: session, status } = useSession();
 
   // Initialize
@@ -220,7 +221,7 @@ export default function Header() {
 
       {/* Original Header with Animation */}
       <header className="fixed top-0 left-0 right-0 z-[9999] bg-white">
-        <div className="flex items-center h-20 px-6 bg-white">
+        <div className="flex items-center h-16 sm:h-20 px-4 sm:px-6 bg-white">
           {/* Mobile Menu Button - Show on mobile, hide on desktop */}
           <div className="lg:hidden flex items-center">
             <button
@@ -268,7 +269,7 @@ export default function Header() {
 
 
           {/* Centered Logo - Mobile: centered, Desktop: bigger and centered */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 flex-shrink-0 px-2 lg:px-10">
+          <div className="absolute left-1/2 transform -translate-x-1/2 flex-shrink-0 lg:px-10">
           <Link href="/">
            <Image 
            src={logoImage}
@@ -281,27 +282,9 @@ export default function Header() {
           </div>
 
           {/* Right Actions - Mobile: Account only, Desktop: Search + Login */}
-          <div className="flex items-center space-x-6 flex-1 justify-end">
-            {/* Mobile Cart and Account */}
-            <div className="lg:hidden flex items-center space-x-2">
-              {/* Mobile Cart Icon */}
-              <div className="relative group">
-                <button
-                  onClick={() => setCartSidebarOpen(true)}
-                  className="text-black hover:opacity-70 transition-all duration-300 px-2 py-1 cursor-pointer relative flex items-center gap-1"
-                  data-dynamic-color="true"
-                >
-                  <img width="16" height="16" src="https://img.icons8.com/small/16/shopping-bag.png" alt="shopping-bag" />
-                  <span className="text-xs font-medium">Cart</span>
-                  {/* Cart Count Badge */}
-                  {cartState.itemCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-black text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">
-                      {cartState.itemCount}
-                    </span>
-                  )}
-                </button>
-              </div>
-              
+          <div className="flex items-center space-x-0 flex-1 justify-end">
+            {/* Mobile Account Only */}
+            <div className="lg:hidden flex items-center">
               {/* Mobile Account/Auth */}
               {session ? (
                 <div className="flex items-center space-x-1">
@@ -333,24 +316,6 @@ export default function Header() {
              <div className="hidden lg:flex items-center space-x-6 pr-6">
              
                
-               {/* Desktop Cart Icon */}
-               <div className="relative group">
-                 <button
-                   onClick={() => setCartSidebarOpen(true)}
-                   className="text-black hover:opacity-70 transition-all duration-300 px-3 py-2 cursor-pointer relative flex items-center gap-2"
-                 >
-                   <img width="20" height="20" src="https://img.icons8.com/small/20/shopping-bag.png" alt="shopping-bag" />
-                   <span className="text-sm font-medium">Cart</span>
-                   {/* Cart Count Badge */}
-                   {cartState.itemCount > 0 && (
-                     <span className="text-sm text-black hover:opacity-70 transition-opacity whitespace-nowrap">
-                       {cartState.itemCount}
-                     </span>
-                   )}
-                 </button>
-                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-               </div>
-
                {/* Desktop Account/Auth */}
                {session ? (
                  <div className="flex items-center space-x-2">
@@ -381,6 +346,9 @@ export default function Header() {
           </div>
         </div>
       </header>
+      
+      {/* Floating Cart Button */}
+      <CartFloating onCartClick={() => setCartSidebarOpen(true)} />
       
       {/* Cart Sidebar */}
       <CartSidebar 

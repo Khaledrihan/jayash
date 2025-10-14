@@ -196,6 +196,60 @@ export async function POST(request: NextRequest) {
     console.log('  - New Status:', newStatus);
     console.log('  - Payment Status:', paymentStatus);
 
+    // Send confirmation emails if payment was successful
+    if (paymentStatus === 'paid') {
+      try {
+        console.log('📧 Sending order confirmation emails after successful payment...');
+        
+        const { sendOrderConfirmationEmail, sendAdminNotificationEmail } = await import('../../../../lib/email');
+        
+        const emailData = {
+          customerEmail: order.customer.email,
+          customerName: order.customer.name,
+          customerFirstName: order.customer.name.split(' ')[0] || '',
+          customerLastName: order.customer.name.split(' ').slice(1).join(' ') || '',
+          orderId: order.orderId,
+          orderItems: order.products.map(product => ({
+            name: product.name,
+            quantity: product.quantity,
+            price: product.price * product.quantity,
+            variant: product.size || product.color ? {
+              name: product.size || product.color || '',
+              size: product.size || '',
+              color: product.color || ''
+            } : undefined
+          })),
+          totalAmount: order.totalAmount,
+          shippingCost: order.shippingCost,
+          codFee: order.codFee || 0,
+          paymentMethod: order.paymentMethod,
+          shippingAddress: {
+            governorate: '',
+            city: '',
+            address: order.customer.address,
+            apartment: ''
+          },
+          customerPhone: order.customer.phone,
+          customerNotes: order.notes || '',
+          promoCode: '',
+          discountAmount: 0
+        } as any;
+
+        // Send emails
+        const customerRes = await sendOrderConfirmationEmail(emailData);
+        const adminRes = await sendAdminNotificationEmail(emailData);
+
+        if (!customerRes.success || !adminRes.success) {
+          console.warn('⚠️ Email send reported failure', { customerRes, adminRes });
+        } else {
+          console.log('✅ Order confirmation emails sent successfully after payment');
+        }
+      } catch (emailError) {
+        console.error('❌ Error sending order confirmation emails:', emailError);
+        // Don't fail the callback if emails fail
+      }
+    }
+
     // Return success response
     return NextResponse.json({
       success: true,
@@ -235,4 +289,5 @@ export async function GET(request: NextRequest) {
   // Create a new request with the data as JSON body for processing
   return POST(request);
 }
+
 

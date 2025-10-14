@@ -10,17 +10,17 @@ const faqs = [
   {
     question: "What is JAYASH?",
     answer:
-      "JAYASH is a premium fashion brand dedicated to providing high-quality, stylish clothing and accessories. We focus on creating timeless pieces that combine contemporary design with exceptional craftsmanship, helping you express your unique style with confidence.",
+      " Jayash is a luxury fashion house redefining contemporary modestwear through a bold,avant-garde lens. Founded by Jana Yamani Shehstawi, the brand stands at the intersection of art and design—where form, texture, and restraint meet to create timeless expression.",
   },
   {
     question: "Where do you ship?",
     answer:
-      "We currently ship only within the Arab Republic of Egypt. Deliveries are handled via our trusted courier service, and orders typically arrive within 3-7 business days from confirmation. We're working on expanding our shipping coverage to serve more regions in the future.", 
+      "We currently ship  within the Arab Republic of Egypt and abroad. Deliveries are handled via our trusted courier service, and orders typically arrive within 3-7 business days from confirmation. We're working on expanding our shipping coverage to serve more regions in the future.", 
   },
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept Cash on Delivery (COD) and InstaPay payments. For COD, you'll pay when your order arrives at your doorstep. For InstaPay, you can make secure digital payments through our integrated payment system. Additional payment methods will be available soon."
+      "We accept Cash on Delivery (COD) and InstaPay and Credit Card payments. For COD, you'll pay when your order arrives at your doorstep. For InstaPay, you can make secure digital payments through our integrated payment system. For Credit Card, you can make secure digital payments through our integrated payment system. Additional payment methods will be available soon."
   },
   {
     question: "What is your return policy?",

@@ -507,6 +507,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Send email notifications (don't block order creation if emails fail)
+    // Skip emails for Paymob orders - they will be sent after payment confirmation
+    if (orderData.paymentMethod !== 'paymob') {
     try {
       console.log('📧 Sending order confirmation emails...');
       
@@ -554,6 +556,9 @@ export async function POST(request: NextRequest) {
     } catch (emailError) {
       console.error('❌ Error sending order emails:', emailError);
       // Continue with order creation even if emails fail
+    }
+    } else {
+      console.log('⏭️ Skipping email notifications for Paymob order - will send after payment confirmation');
     }
 
     // Return success response with order details

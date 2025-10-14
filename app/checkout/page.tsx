@@ -713,8 +713,8 @@ export default function CheckoutPage() {
                         <label htmlFor="cashOnDelivery" className="text-base cursor-pointer flex-1"> Cash on Delivery</label>
                       </div>
                     )}
-
-                    <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
+//instapay 
+                    {/* <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
                       <div className="relative mr-3">
                         <input
                           type="radio"
@@ -734,7 +734,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                       <label htmlFor="instaPay" className="text-base cursor-pointer flex-1"> Pay with InstaPay</label>
-                    </div>
+                    </div> */}
 
                     {/* Paymob Credit Card Payment */}
                     <div className="flex items-center p-3 sm:p-4 border border-green-400 rounded-lg cursor-pointer hover:bg-green-50 transition-colors duration-300 bg-green-50/50" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'paymob' }))}>
@@ -757,8 +757,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                       <label htmlFor="paymob" className="text-base cursor-pointer flex-1 flex items-center gap-2">
-                        💳 Pay with Credit Card (Paymob)
-                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">NEW</span>
+                         Pay with Credit Card 
                       </label>
                     </div>
 
@@ -772,26 +771,7 @@ export default function CheckoutPage() {
                     <div className="mb-4">
                       <h3 className="font-medium mb-3 text-base flex items-center gap-2">
                          Credit Card Payment via Paymob
-                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Secure</span>
                       </h3>
-                      <div className="space-y-2 text-sm text-gray-700">
-                        <p className="flex items-start gap-2">
-                          <span className="text-green-600">✓</span>
-                          <span>You will be redirected to Paymob&apos;s secure payment page</span>
-                        </p>
-                        <p className="flex items-start gap-2">
-                          <span className="text-green-600">✓</span>
-                          <span>All major credit and debit cards accepted</span>
-                        </p>
-                        <p className="flex items-start gap-2">
-                          <span className="text-green-600">✓</span>
-                          <span>Payment is processed securely with 3D Secure authentication</span>
-                        </p>
-                        <p className="flex items-start gap-2">
-                          <span className="text-green-600">✓</span>
-                          <span>You will receive order confirmation via email</span>
-                        </p>
-                      </div>
                     </div>
                     <div className="bg-white border border-green-200 p-3 rounded-lg">
                       <p className="text-xs text-gray-600">
@@ -961,56 +941,7 @@ export default function CheckoutPage() {
                   />
                 </div>
 
-                {/* Pay With Section - Future Payment Gateway Integration */}
-                <div className="border-t border-gray-300 pt-6">
-                  <h3 className="text-sm font-medium text-black mb-4">Pay with:</h3>
-                  <div className="grid grid-cols-1 gap-3">
-                    
-                    {/* Current Payment Methods */}
-                    {formData.paymentMethod === 'cashOnDelivery' && (
-                      <div className="flex items-center justify-center p-4 border border-gray-300 rounded-lg bg-gray-50">
-                        <span className="text-sm font-medium text-black"> Cash on Delivery / InstaPay</span>
-                      </div>
-                    )}
-                    
-                    {formData.paymentMethod === 'instaPay' && (
-                      <div className="flex items-center justify-center p-4 border border-gray-300 rounded-lg bg-gray-50">
-                        <span className="text-sm font-medium text-black"> InstaPay</span>
-                      </div>
-                    )}
-                    
-                    {formData.paymentMethod === 'paymob' && (
-                      <div className="flex items-center justify-center p-4 border border-green-400 rounded-lg bg-green-50">
-                        <span className="text-sm font-medium text-black"> 💳 Credit Card (Paymob) - Secure Payment</span>
-                      </div>
-                    )}
-
-                    {/* Future Payment Methods - Placeholder */}
-                    <div className="grid grid-cols-2 gap-3 mt-2">
-                      {/* Stripe Integration - Coming Soon */}
-                      <div className="flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 opacity-50">
-                        <div className="text-center">
-                          <div className="text-lg mb-1"></div>
-                          <span className="text-xs text-gray-500">Stripe</span>
-                          <div className="text-xs text-gray-400">Coming Soon</div>
-                        </div>
-                      </div>
-                      
-                      {/* PayPal Integration - Coming Soon */}
-                      <div className="flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 opacity-50">
-                        <div className="text-center">
-                          <div className="text-lg mb-1"></div>
-                          <span className="text-xs text-gray-500">PayPal</span>
-                          <div className="text-xs text-gray-400">Coming Soon</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-gray-500 mt-2 text-center">
-                      More payment options will be available soon
-                    </p>
-                  </div>
-                </div>
+               
 
                 <button
                   type="submit"

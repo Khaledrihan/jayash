@@ -319,7 +319,8 @@ export function formatItemsForPaymob(items: Array<{
   }));
 }
 
-export default {
+// Export utilities as named exports
+const PaymobUtils = {
   createPaymobIntention,
   generatePaymobCheckoutUrl,
   verifyPaymobHMAC,
@@ -327,4 +328,6 @@ export default {
   formatCustomerForPaymob,
   formatItemsForPaymob,
 };
+
+export default PaymobUtils;
 

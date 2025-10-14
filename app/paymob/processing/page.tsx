@@ -6,11 +6,11 @@
  * and handles the redirect back from Paymob
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
-export default function PaymobProcessingPage() {
+function PaymobProcessingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<'processing' | 'success' | 'failed'>('processing');
@@ -172,6 +172,24 @@ export default function PaymobProcessingPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// Wrap with Suspense boundary as required by Next.js 15
+export default function PaymobProcessingPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
+        <div className="max-w-md w-full text-center">
+          <div className="mb-6">
+            <div className="w-20 h-20 border-4 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>
+          </div>
+          <h1 className="text-3xl font-light mb-4 text-black">Loading...</h1>
+        </div>
+      </div>
+    }>
+      <PaymobProcessingContent />
+    </Suspense>
   );
 }
 

@@ -10,7 +10,7 @@ const PAYMOB_CONFIG = {
   secretKey: process.env.PAYMOB_SECRET_KEY!,
   publicKey: process.env.PAYMOB_PUBLIC_KEY!,
   apiKey: process.env.PAYMOB_API_KEY!,
-  hmacSecret: process.env.PAYMOB_HMAC_SECRET!,
+  hmacSecret: process.env.PAYMOB_HMAC_KEY || process.env.PAYMOB_HMAC_SECRET!,
   integrationId: process.env.PAYMOB_INTEGRATION_ID!,
   baseUrl: 'https://accept.paymob.com',
 };

@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate payment method
-    if (!['cashOnDelivery', 'instaPay'].includes(orderData.paymentMethod)) {
+    if (!['cashOnDelivery', 'instaPay', 'paymob'].includes(orderData.paymentMethod)) {
       return NextResponse.json(
         {
           success: false,
@@ -183,7 +183,10 @@ export async function POST(request: NextRequest) {
       subtotal: Number(orderData.subtotal) || 0,
       shippingCost: Number(orderData.shippingCost) || 0,
       codFee: Number(orderData.codFee) || 0,
-      status: 'pending',
+      status: orderData.status || 'pending',
+      paymentStatus: orderData.paymentStatus || 'pending',
+      paymobTransactionId: orderData.paymobTransactionId || undefined,
+      paymobTransactionData: orderData.paymobTransactionData || undefined,
       notes: orderData.notes?.trim() || undefined,
       orderDate: new Date()
     };

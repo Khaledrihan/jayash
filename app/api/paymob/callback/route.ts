@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
 
     // Update order based on transaction status
     let newStatus = order.status;
-    let paymentStatus = 'pending';
+    let paymentStatus: 'pending' | 'paid' | 'failed' = 'pending';
 
     if (transactionData.success && !transactionData.pending) {
       // Payment successful

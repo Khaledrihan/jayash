@@ -13,10 +13,16 @@ import Order from '@/models/order';
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('📨 Received Paymob Callback/Webhook');
+    console.log('========================================');
+    console.log('📨 PAYMOB WEBHOOK RECEIVED');
+    console.log('========================================');
+    console.log('⏰ Time:', new Date().toISOString());
+    console.log('🌐 URL:', request.url);
+    console.log('📍 Method:', request.method);
 
     // Parse the callback data
     const callbackData = await request.json();
+    console.log('📦 Raw Callback Data:', JSON.stringify(callbackData, null, 2));
     
     console.log('📦 Callback Data:', JSON.stringify(callbackData, null, 2));
 
@@ -197,9 +203,17 @@ export async function POST(request: NextRequest) {
     console.log('  - Payment Status:', paymentStatus);
 
     // Send confirmation emails if payment was successful
+    console.log('🔍 Checking if should send emails...');
+    console.log('   Payment Status:', paymentStatus);
+    console.log('   Should Send:', paymentStatus === 'paid' ? 'YES ✓' : 'NO ✗');
+    
     if (paymentStatus === 'paid') {
       try {
-        console.log('📧 Sending order confirmation emails after successful payment...');
+        console.log('========================================');
+        console.log('📧 SENDING ORDER CONFIRMATION EMAILS');
+        console.log('========================================');
+        console.log('📬 Customer Email:', order.customer.email);
+        console.log('🆔 Order ID:', order.orderId);
         
         const { sendOrderConfirmationEmail, sendAdminNotificationEmail } = await import('../../../../lib/email');
         
@@ -236,19 +250,41 @@ export async function POST(request: NextRequest) {
         } as any;
 
         // Send emails
+        console.log('📤 Sending customer email...');
         const customerRes = await sendOrderConfirmationEmail(emailData);
+        console.log('📧 Customer Email Result:', customerRes);
+        
+        console.log('📤 Sending admin email...');
         const adminRes = await sendAdminNotificationEmail(emailData);
+        console.log('📧 Admin Email Result:', adminRes);
 
         if (!customerRes.success || !adminRes.success) {
-          console.warn('⚠️ Email send reported failure', { customerRes, adminRes });
+          console.warn('========================================');
+          console.warn('⚠️ EMAIL SEND FAILED');
+          console.warn('========================================');
+          console.warn('Customer Result:', customerRes);
+          console.warn('Admin Result:', adminRes);
         } else {
-          console.log('✅ Order confirmation emails sent successfully after payment');
+          console.log('========================================');
+          console.log('✅ ALL EMAILS SENT SUCCESSFULLY');
+          console.log('========================================');
         }
       } catch (emailError) {
-        console.error('❌ Error sending order confirmation emails:', emailError);
+        console.error('========================================');
+        console.error('❌ EMAIL ERROR');
+        console.error('========================================');
+        console.error('Error:', emailError);
+        console.error('Error Message:', emailError instanceof Error ? emailError.message : 'Unknown');
+        console.error('Stack:', emailError instanceof Error ? emailError.stack : 'No stack');
         // Don't fail the callback if emails fail
       }
+    } else {
+      console.log('⏭️ Skipping email send - payment status is:', paymentStatus);
     }
+
+    console.log('========================================');
+    console.log('✅ CALLBACK PROCESSING COMPLETE');
+    console.log('========================================');
 
     // Return success response
     return NextResponse.json({

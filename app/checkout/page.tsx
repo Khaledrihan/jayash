@@ -713,8 +713,9 @@ export default function CheckoutPage() {
                         <label htmlFor="cashOnDelivery" className="text-base cursor-pointer flex-1"> Cash on Delivery</label>
                       </div>
                     )}
-//instapay 
-                    {/* <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
+
+                    {/* InstaPay option - commented out 
+                    <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
                       <div className="relative mr-3">
                         <input
                           type="radio"

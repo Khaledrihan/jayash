@@ -202,6 +202,10 @@ export async function sendAdminNotificationEmail(orderData: OrderEmailData) {
 }
 
 function generateOrderEmailTemplate(orderData: OrderEmailData): string {
+  const paymentMethodDisplay = orderData.paymentMethod === 'paymob' ? 'Credit Card (Online Payment)' : 
+                                orderData.paymentMethod === 'cashOnDelivery' ? 'Cash on Delivery' : 
+                                'InstaPay';
+  
   return `
     <!DOCTYPE html>
     <html>
@@ -209,164 +213,116 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Order Confirmation</title>
-      <style>
-        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap');
-      </style>
     </head>
-    <body style="font-family: 'Google Sans', Arial, sans-serif; margin: 0; padding: 0; background-color: white;">
-      <div style="max-width: 600px; margin: 0 auto; background-color: white;">
+    <body style="font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; color: #333;">
+      <div style="max-width: 600px; margin: 20px auto; background-color: #ffffff; border: 1px solid #ddd;">
         
-        <!-- Header with Logo -->
-        <div style="padding: 32px 24px; text-align: left;">
-          <div style="display: inline-flex; align-items: center; margin-bottom: 24px;">
-            <div style="width: 40px; height: 40px; background: #000000; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
-              <span style="color: white; font-weight: 600; font-size: 18px;">J</span>
-            </div>
-          </div>
+        <!-- Header -->
+        <div style="background-color: #000000; padding: 20px; text-align: center;">
+          <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold; letter-spacing: 2px;">
+            JAYASH
+          </h1>
+        </div>
+
+        <!-- Body Content -->
+        <div style="padding: 30px 40px;">
           
           <!-- Greeting -->
-          <h1 style="font-size: 24px; font-weight: 400; color: #202124; margin: 0 0 8px 0; line-height: 1.3;">
-            Hi ${orderData.customerFirstName || orderData.customerName.split(' ')[0]},
-          </h1>
-          <p style="font-size: 16px; color: #5f6368; margin: 0 0 32px 0; line-height: 1.5;">
-            Your shipment was just dropped off. Go on. Open it and enjoy.
+          <p style="font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+            Dear ${orderData.customerName},
           </p>
-        </div>
 
-        <!-- Product Info -->
-        <div style="padding: 0 24px 32px 24px;">
-          <div style="background-color: #f8f8f8; border-radius: 8px; padding: 24px; border: 1px solid #e0e0e0;">
-            
+          <p style="font-size: 16px; line-height: 1.6; margin: 0 0 25px 0;">
+            All of the items from order <strong>${orderData.orderId}</strong> have now been confirmed:
+          </p>
+
+          <!-- Items List -->
+          <div style="margin: 0 0 30px 20px;">
             ${orderData.orderItems.map(item => `
-            <div style="display: flex; align-items: center; margin-bottom: 24px;">
-              <div style="width: 80px; height: 80px; background-color: #f1f3f4; border-radius: 8px; margin-right: 16px; display: flex; align-items: center; justify-content: center;">
-                <div style="width: 60px; height: 60px; background-color: #e8eaed; border-radius: 4px;"></div>
-              </div>
-              <div style="flex: 1;">
-                <h3 style="font-size: 16px; font-weight: 500; color: #202124; margin: 0 0 4px 0;">${item.name}</h3>
-                <p style="font-size: 14px; color: #5f6368; margin: 0 0 8px 0;">
-                  ID number: ${orderData.orderId}
-                </p>
-                <p style="font-size: 14px; color: #5f6368; margin: 0;">Quantity: ${item.quantity}</p>
-              </div>
-              <div style="text-align: right;">
-                <div style="font-size: 16px; font-weight: 500; color: #202124;">${item.price.toLocaleString()} LE</div>
-              </div>
-            </div>
+              <p style="font-size: 15px; line-height: 1.8; margin: 8px 0;">
+                ${item.quantity}x <strong>${item.name}</strong>${item.variant && item.variant.name ? ` - ${item.variant.name}` : ''}
+              </p>
             `).join('')}
-
-            <!-- Track Shipment Button -->
-            <div style="margin-top: 24px;">
-              <a href="https://ja-yash.com/orders/${orderData.orderId}" style="display: inline-flex; align-items: center; padding: 12px 24px; background-color: #000000; color: white; text-decoration: none; border-radius: 24px; font-size: 14px; font-weight: 500;">
-                <svg style="margin-right: 8px;" width="16" height="16" viewBox="0 0 24 24" fill="white">
-                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
-                </svg>
-                Track Shipment
-              </a>
-            </div>
           </div>
-        </div>
 
-        <!-- Order Details -->
-        <div style="padding: 0 24px 32px 24px;">
-          <div style="background-color: #f8f8f8; border-radius: 8px; padding: 24px; border: 1px solid #e0e0e0;">
-            
-            <!-- Order Info Grid -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-              <!-- Left Column -->
-              <div>
-                <h4 style="font-size: 14px; font-weight: 500; color: #202124; margin: 0 0 8px 0;">Ordered</h4>
-                <p style="font-size: 14px; color: #5f6368; margin: 0 0 16px 0;">
-                  ${new Date().toLocaleDateString('en-US', { 
-                    month: 'short', 
-                    day: 'numeric', 
-                    year: 'numeric' 
-                  })}, ${new Date().toLocaleTimeString('en-US', { 
-                    hour: '2-digit', 
-                    minute: '2-digit' 
-                  })}
-                </p>
-                
-                <h4 style="font-size: 14px; font-weight: 500; color: #202124; margin: 0 0 8px 0;">Ordered from</h4>
-                <p style="font-size: 14px; color: #5f6368; margin: 0;">
-                  JAYASH Store<br>
-                  ${orderData.shippingAddress.governorate}<br>
-                  ${orderData.shippingAddress.city}<br>
-                  Egypt
-                </p>
-              </div>
-              
-              <!-- Right Column -->
-              <div>
-                <h4 style="font-size: 14px; font-weight: 500; color: #202124; margin: 0 0 8px 0;">Order number</h4>
-                <p style="font-size: 14px; color: #000000; margin: 0 0 16px 0;">
-                  <a href="https://ja-yash.com/orders/${orderData.orderId}" style="color: #000000; text-decoration: none;">${orderData.orderId}</a>
-                </p>
-                
-                <h4 style="font-size: 14px; font-weight: 500; color: #202124; margin: 0 0 8px 0;">Shipping address</h4>
-                <p style="font-size: 14px; color: #5f6368; margin: 0;">
-                  ${orderData.customerName}<br>
-                  ${orderData.shippingAddress.address}<br>
-                  ${orderData.shippingAddress.apartment ? orderData.shippingAddress.apartment + '<br>' : ''}
-                  ${orderData.shippingAddress.city}<br>
-                  ${orderData.shippingAddress.governorate}<br>
-                  Egypt
-                </p>
-              </div>
-            </div>
+          <!-- Shipping Address Section -->
+          <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px 0;">
+            They are being shipped to the following address:
+          </p>
 
-            <!-- Payment Summary -->
-            <div style="border-top: 1px solid #e0e0e0; padding-top: 24px;">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                <span style="font-size: 14px; color: #5f6368;">Payment method</span>
-                <span style="font-size: 14px; color: #202124;">${orderData.paymentMethod === 'cashOnDelivery' ? 'Cash on Delivery' : 'InstaPay'}</span>
-              </div>
-              
-              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                <span style="font-size: 14px; color: #5f6368;">Shipping</span>
-                <span style="font-size: 14px; color: #202124;">${orderData.shippingCost.toLocaleString()} LE</span>
-              </div>
-              
-              ${orderData.discountAmount && orderData.discountAmount > 0 ? `
-              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                <span style="font-size: 14px; color: #5f6368;">Discount</span>
-                <span style="font-size: 14px; color: #ea4335;">-${orderData.discountAmount.toLocaleString()} LE</span>
-              </div>
+          <div style="background-color: #f9f9f9; padding: 20px; border-left: 4px solid #000000; margin: 0 0 30px 0;">
+            <p style="margin: 0; line-height: 1.8; font-size: 15px;">
+              <strong>${orderData.customerName}</strong><br>
+              ${orderData.shippingAddress.address}${orderData.shippingAddress.apartment ? ', ' + orderData.shippingAddress.apartment : ''}<br>
+              ${orderData.shippingAddress.city}<br>
+              ${orderData.shippingAddress.governorate}<br>
+              Egypt
+            </p>
+          </div>
+
+          <!-- Order Summary -->
+          <div style="border-top: 2px solid #eee; border-bottom: 2px solid #eee; padding: 20px 0; margin: 0 0 30px 0;">
+            <table style="width: 100%; font-size: 15px;">
+              <tr>
+                <td style="padding: 8px 0;">Subtotal</td>
+                <td style="padding: 8px 0; text-align: right;">${(orderData.totalAmount - orderData.shippingCost - (orderData.codFee || 0)).toLocaleString()} LE</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0;">Shipping</td>
+                <td style="padding: 8px 0; text-align: right;">${orderData.shippingCost.toLocaleString()} LE</td>
+              </tr>
+              ${orderData.codFee && orderData.codFee > 0 ? `
+              <tr>
+                <td style="padding: 8px 0;">Cash on Delivery Fee</td>
+                <td style="padding: 8px 0; text-align: right;">${orderData.codFee.toLocaleString()} LE</td>
+              </tr>
               ` : ''}
-              
-              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                <span style="font-size: 14px; color: #5f6368;">Tax</span>
-                <span style="font-size: 14px; color: #202124;">0.00 LE</span>
-              </div>
-              
-              <div style="display: flex; justify-content: space-between; border-top: 1px solid #e0e0e0; padding-top: 8px; margin-top: 8px;">
-                <span style="font-size: 16px; font-weight: 500; color: #202124;">Total</span>
-                <span style="font-size: 16px; font-weight: 500; color: #202124;">${orderData.totalAmount.toLocaleString()} LE</span>
-              </div>
-            </div>
+              ${orderData.discountAmount && orderData.discountAmount > 0 ? `
+              <tr style="color: #28a745;">
+                <td style="padding: 8px 0;">Discount (${orderData.promoCode})</td>
+                <td style="padding: 8px 0; text-align: right;">-${orderData.discountAmount.toLocaleString()} LE</td>
+              </tr>
+              ` : ''}
+              <tr>
+                <td style="padding: 8px 0;">Taxes</td>
+                <td style="padding: 8px 0; text-align: right;">LE 0.00</td>
+              </tr>
+              <tr style="font-weight: bold; font-size: 17px;">
+                <td style="padding: 12px 0; border-top: 2px solid #000;">Total</td>
+                <td style="padding: 12px 0; text-align: right; border-top: 2px solid #000;">${orderData.totalAmount.toLocaleString()} LE</td>
+              </tr>
+            </table>
           </div>
+
+          <!-- Payment Method -->
+          <p style="font-size: 15px; line-height: 1.6; margin: 0 0 30px 0;">
+            <strong>Payment Method:</strong> ${paymentMethodDisplay}
+          </p>
+
+          <!-- Confirmation Message -->
+          <p style="font-size: 16px; line-height: 1.6; margin: 0 0 10px 0;">
+            You will receive a confirmation email when more items from your order have been shipped.
+          </p>
+
+          <p style="font-size: 16px; line-height: 1.6; margin: 0;">
+            Thank you for ordering from <strong>JAYASH</strong>!
+          </p>
+
         </div>
 
         <!-- Footer -->
-        <div style="padding: 24px; text-align: center; border-top: 1px solid #e0e0e0;">
-          <p style="font-size: 12px; color: #5f6368; margin: 0 0 16px 0;">
-            You have received this service email to update you about your recent JAYASH Store transaction.
+        <div style="background-color: #f5f5f5; padding: 20px; text-align: center; border-top: 1px solid #ddd;">
+          <p style="font-size: 13px; color: #666; margin: 0 0 10px 0;">
+            <a href="https://ja-yash.com" style="color: #000; text-decoration: none; font-weight: bold;">Visit Our Store</a> | 
+            <a href="https://ja-yash.com/contact" style="color: #000; text-decoration: none;">Contact Us</a> | 
+            <a href="https://ja-yash.com/shipping" style="color: #000; text-decoration: none;">Shipping Policy</a>
           </p>
-          
-          <div style="margin-bottom: 16px;">
-            <a href="https://ja-yash.com/account" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Account</a>
-            <a href="https://ja-yash.com/terms" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Terms of Sale</a>
-            <a href="https://ja-yash.com/privacy" style="color: #000000; text-decoration: none; font-size: 12px; margin: 0 8px;">Terms of Service</a>
-          </div>
-          
-          <p style="font-size: 12px; color: #5f6368; margin: 0;">
-            JAYASH Store, ${orderData.shippingAddress.governorate}, Egypt
-          </p>
-          
-          <p style="font-size: 12px; color: #5f6368; margin: 8px 0 0 0;">
-            © 2024 JAYASH | All Rights Reserved.
+          <p style="font-size: 12px; color: #999; margin: 0;">
+            © 2025 JAYASH. All rights reserved.<br>
+            ${orderData.shippingAddress.governorate}, Egypt
           </p>
         </div>
+
       </div>
     </body>
     </html>

@@ -88,10 +88,10 @@ export async function POST(request: NextRequest) {
       codFee: order.codFee || 0,
       paymentMethod: order.paymentMethod,
       shippingAddress: {
-        governorate: order.shippingAddress?.governorate || '',
-        city: order.shippingAddress?.city || '',
+        governorate: '',
+        city: '',
         address: order.customer.address,
-        apartment: order.shippingAddress?.apartment || ''
+        apartment: ''
       },
       customerPhone: order.customer.phone,
       customerNotes: order.notes || '',

@@ -84,6 +84,25 @@ function PaymobProcessingContent() {
           setStatus('success');
           setMessage('Payment successful! Your order has been confirmed.');
           
+          // FALLBACK: Manually trigger email sending if webhook didn't work
+          console.log('📧 Triggering manual email confirmation as fallback...');
+          try {
+            const emailResponse = await fetch('/api/paymob/send-confirmation', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderId: orderIdToCheck })
+            });
+            
+            const emailResult = await emailResponse.json();
+            if (emailResult.success) {
+              console.log('✅ Confirmation emails sent successfully via fallback');
+            } else {
+              console.warn('⚠️ Fallback email sending failed:', emailResult);
+            }
+          } catch (emailError) {
+            console.error('❌ Error triggering fallback emails:', emailError);
+          }
+          
           setTimeout(() => {
             router.push(`/thankyou?orderId=${orderIdToCheck}&payment=paymob`);
           }, 2000);

@@ -32,13 +32,13 @@ export interface PaymobCustomer {
 
 export interface PaymobItem {
   name: string;
-  amount: number;
+  amount: number; // Amount per item in piasters (multiply EGP by 100)
   description: string;
   quantity: number;
 }
 
 export interface PaymobIntentionRequest {
-  amount: number; // Amount in cents (e.g., 100 EGP = 10000)
+  amount: number; // Amount in piasters (cents) - multiply EGP by 100 (e.g., 100 EGP = 10000 piasters)
   currency: string; // EGP
   payment_methods: (number | string)[]; // Integration ID or payment method name
   items: PaymobItem[];
@@ -106,7 +106,7 @@ export async function createPaymobIntention(
 
     // Prepare the intention request
     const intentionRequest: PaymobIntentionRequest = {
-      amount: orderData.amount, // Paymob expects amount in EGP, not cents
+      amount: Math.round(orderData.amount * 100), // Paymob expects amount in piasters (cents) - multiply by 100
       currency: 'EGP',
       payment_methods: [
         parseInt(PAYMOB_CONFIG.integrationId), // Your integration ID
@@ -313,7 +313,7 @@ export function formatItemsForPaymob(items: Array<{
 }>): PaymobItem[] {
   return items.map(item => ({
     name: item.name,
-    amount: item.price, // Amount per item in EGP
+    amount: Math.round(item.price * 100), // Amount per item in piasters (multiply by 100)
     description: item.name,
     quantity: item.quantity,
   }));

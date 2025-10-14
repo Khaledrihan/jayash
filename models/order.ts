@@ -29,6 +29,8 @@ export interface IOrder extends Document {
   paymentStatus?: 'pending' | 'paid' | 'failed';
   paymobTransactionId?: string;
   paymobTransactionData?: any;
+  promoCode?: string;
+  discountAmount?: number;
   notes?: string;
   orderDate: Date;
   createdAt: Date;
@@ -77,6 +79,8 @@ const OrderSchema = new Schema({
   },
   paymobTransactionId: { type: String },
   paymobTransactionData: { type: Schema.Types.Mixed },
+  promoCode: { type: String },
+  discountAmount: { type: Number, default: 0 },
   notes: { type: String },
   orderDate: { type: Date, default: Date.now }
 }, {

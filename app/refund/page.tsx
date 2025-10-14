@@ -40,8 +40,8 @@ Exceptions
  <br /> Processing time
  Refunds or credits are processed within 3–7 business days of receiving the returned item.
 
-Phone/WhatsApp: 01111111111 <br />
-Email: <a href="mailto:JAYASH@gmail.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">JAYASH@gmail.com</a>
+Phone/WhatsApp: 01044224115 <br />
+Email: <a href="mailto:info@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">info@ja-yash.com</a>
 <br />Privacy Inquiries
 For privacy‑related questions or concerns, please contact us via the channels above.
             </p>

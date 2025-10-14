@@ -29,8 +29,8 @@ Delivery Time
 Order Tracking & Support
   For updates or questions, contact us via:
 
-  Phone/WhatsApp: 01024491885
-  Email: <a href="mailto:JAYASH@gmail.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">JAYASH@gmail.com</a>
+  Phone/WhatsApp: 01044224115
+  Email: <a href="mailto:info@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">info@ja-yash.com</a>
   
 Damaged in Transit
   If your item arrives damaged during shipping, we will replace it at no extra cost. All other cases are not eligible for replacement, refund, or re‑shipment.

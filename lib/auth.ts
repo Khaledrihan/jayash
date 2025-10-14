@@ -62,11 +62,7 @@ export const authOptions: NextAuthOptions = {
       return `${baseUrl}/`;
     },
   },
-  // Remove custom pages - use NextAuth default sign-in page
-  // pages: {
-  //   signIn: "/admin/login",
-  //   error: "/admin/login",
-  // },
+ 
   session: {
     strategy: "jwt",
   },

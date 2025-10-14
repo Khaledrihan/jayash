@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
-import PageLoader from '../../components/PageLoader';
 import Nav from '../sections/Nav';
 import Footer from '../sections/Footer';
 
@@ -58,12 +57,10 @@ const AboutPage = () => {
     // Start counting with a small delay after loader completes as fallback
     setTimeout(() => {
       setStartCounting(true);
-    }, 1000);
+    }, 500);
   };
 
-  if (showLoader) {
-    return <PageLoader onComplete={handleLoaderComplete} />;
-  }
+  
 
   return (
     <>
@@ -96,7 +93,7 @@ const AboutPage = () => {
           {/* Hero Text */}
           <div className="text-center mb-8 lg:mb-16 w-full">
             <motion.h1 
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black uppercase leading-none mb-4 lg:mb-8 w-full"
+              className="text-4xl sm:text-5xl md:text-5xl lg:text-8xl xl:text-9xl font-black uppercase leading-none mb-4 lg:mb-8 w-full"
               style={{ 
                 letterSpacing: '0.1em',
                 wordBreak: 'keep-all',
@@ -110,7 +107,7 @@ const AboutPage = () => {
             </motion.h1>
             
             <motion.h2 
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
+              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -124,7 +121,7 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed mb-6 lg:mb-8 text-black/80">
+              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80">
                 HENA BARDO HAGAT KETER YA JANA{" "}
                 <span className="text-black font-semibold">HENA SOMETHING ATTRACTIVE</span> - faster, smarter, and at scale.
               </p>

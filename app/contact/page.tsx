@@ -34,17 +34,17 @@ const ContactPage = () => {
                 
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Email</h3>
-                  <p className="text-gray-300">orders@JAYASH.com</p>
+                  <p className="text-gray-300">Support@ja-yash.com</p>
                 </div>
                 
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Website</h3>
-                  <p className="text-gray-300">https://JAYASH.com</p>
+                  <p className="text-gray-300">ja-yash.com</p>
                 </div>
                 
                 <div>
                   <h3 className="text-lg font-medium text-white mb-2">Business Type</h3>
-                  <p className="text-gray-300">E-commerce Store - Sports & Fitness Equipment</p>
+                  <p className="text-gray-300">E-commerce Store - Fashion</p>
                 </div>
               </div>
             </div>

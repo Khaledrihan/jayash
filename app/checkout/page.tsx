@@ -28,7 +28,7 @@ interface FormData {
   city: string;
   notes: string;
   promoCode: string;
-  paymentMethod: 'cashOnDelivery' | 'instaPay';
+  paymentMethod: 'cashOnDelivery' | 'instaPay' | 'paymob';
   transactionScreenshot: any;
 }
 
@@ -324,7 +324,109 @@ export default function CheckoutPage() {
     setIsSubmitting(true);
 
     try {
-      // PayMob payment method removed as requested
+      // Handle Paymob Credit Card Payment
+      if (formData.paymentMethod === 'paymob') {
+        console.log('💳 Processing Paymob payment...');
+        
+        // Create a temporary order first to get orderId
+        const tempOrderData = {
+          customer: {
+            name: `${formData.firstName.trim()} ${formData.lastName.trim()}`,
+            firstName: formData.firstName.trim(),
+            lastName: formData.lastName.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            address: formData.address.trim(),
+            apartment: formData.apartment.trim(),
+            city: formData.city,
+            governorate: selectedGovernorate?.governorate || ''
+          },
+          products: state.items.map((item: any) => ({
+            productId: item.id,
+            name: item.name,
+            price: refreshedPrices[item.id] || item.price,
+            quantity: item.quantity,
+            size: item.variant?.name || undefined,
+            color: item.variant?.color || undefined,
+            image: item.image
+          })),
+          paymentMethod: 'paymob',
+          totalAmount: totalWithShipping,
+          subtotal: refreshedSubtotal,
+          shippingCost: shippingCost,
+          codFee: 0,
+          promoCode: appliedPromo ? appliedPromo.code : '',
+          discountAmount: discountAmount,
+          notes: formData.notes.trim(),
+          status: 'pending_payment',
+          paymentStatus: 'pending',
+          orderDate: new Date().toISOString()
+        };
+
+        // Create order in database
+        const orderResponse = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(tempOrderData),
+        });
+
+        const orderData = await orderResponse.json();
+
+        if (!orderResponse.ok || !orderData.success) {
+          setOrderError(orderData.error || 'Failed to create order');
+          setIsSubmitting(false);
+          return;
+        }
+
+        console.log('✅ Order created:', orderData.order.orderId);
+
+        // Create Paymob payment intention
+        const paymobResponse = await fetch('/api/paymob/create-intention', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            orderId: orderData.order.orderId,
+            amount: totalWithShipping,
+            customer: {
+              firstName: formData.firstName.trim(),
+              lastName: formData.lastName.trim(),
+              email: formData.email.trim(),
+              phone: formData.phone.trim(),
+              address: formData.address.trim(),
+              apartment: formData.apartment.trim(),
+              city: formData.city,
+              governorate: selectedGovernorate?.governorate || ''
+            },
+            items: state.items.map((item: any) => ({
+              name: item.name,
+              price: refreshedPrices[item.id] || item.price,
+              quantity: item.quantity,
+            })),
+          }),
+        });
+
+        const paymobData = await paymobResponse.json();
+
+        if (!paymobResponse.ok || !paymobData.success) {
+          setOrderError(paymobData.error || 'Failed to initialize payment');
+          setIsSubmitting(false);
+          return;
+        }
+
+        console.log('✅ Paymob intention created:', paymobData.data.intentionId);
+        console.log('🔗 Redirecting to checkout:', paymobData.data.checkoutUrl);
+
+        // Clear cart before redirecting
+        clearCart();
+
+        // Redirect to Paymob checkout page
+        window.location.href = paymobData.data.checkoutUrl;
+        return;
+      }
 
       // Handle screenshot upload if InstaPay is selected
       let screenshotUrl = null;
@@ -617,9 +719,71 @@ export default function CheckoutPage() {
                       <label htmlFor="instaPay" className="text-base cursor-pointer flex-1"> Pay with InstaPay</label>
                     </div>
 
+                    {/* Paymob Credit Card Payment */}
+                    <div className="flex items-center p-3 sm:p-4 border border-green-400 rounded-lg cursor-pointer hover:bg-green-50 transition-colors duration-300 bg-green-50/50" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'paymob' }))}>
+                      <div className="relative mr-3">
+                        <input
+                          type="radio"
+                          id="paymob"
+                          name="paymentMethod"
+                          value="paymob"
+                          checked={formData.paymentMethod === 'paymob'}
+                          onChange={handleInputChange}
+                          className="sr-only"
+                        />
+                        <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-black flex items-center justify-center ${
+                          formData.paymentMethod === 'paymob' ? 'bg-black' : 'bg-transparent'
+                        }`}>
+                          {formData.paymentMethod === 'paymob' && (
+                            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white"></div>
+                          )}
+                        </div>
+                      </div>
+                      <label htmlFor="paymob" className="text-base cursor-pointer flex-1 flex items-center gap-2">
+                        💳 Pay with Credit Card (Paymob)
+                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">NEW</span>
+                      </label>
+                    </div>
+
                   </div>
                 </div>
 
+
+                {/* Paymob Credit Card Information */}
+                {formData.paymentMethod === 'paymob' && (
+                  <div className="p-4 sm:p-6 border border-green-400 rounded-lg bg-green-50">
+                    <div className="mb-4">
+                      <h3 className="font-medium mb-3 text-base flex items-center gap-2">
+                         Credit Card Payment via Paymob
+                        <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full">Secure</span>
+                      </h3>
+                      <div className="space-y-2 text-sm text-gray-700">
+                        <p className="flex items-start gap-2">
+                          <span className="text-green-600">✓</span>
+                          <span>You will be redirected to Paymob&apos;s secure payment page</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="text-green-600">✓</span>
+                          <span>All major credit and debit cards accepted</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="text-green-600">✓</span>
+                          <span>Payment is processed securely with 3D Secure authentication</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="text-green-600">✓</span>
+                          <span>You will receive order confirmation via email</span>
+                        </p>
+                      </div>
+                    </div>
+                    <div className="bg-white border border-green-200 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600">
+                        <strong>Note:</strong> After clicking &quot;Place Order&quot;, you will be redirected to Paymob to complete your payment. 
+                        Your order will only be confirmed after successful payment.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 {/* InstaPay Instructions and Screenshot Upload */}
                 {formData.paymentMethod === 'instaPay' && (
@@ -797,23 +961,29 @@ export default function CheckoutPage() {
                         <span className="text-sm font-medium text-black"> InstaPay</span>
                       </div>
                     )}
+                    
+                    {formData.paymentMethod === 'paymob' && (
+                      <div className="flex items-center justify-center p-4 border border-green-400 rounded-lg bg-green-50">
+                        <span className="text-sm font-medium text-black"> 💳 Credit Card (Paymob) - Secure Payment</span>
+                      </div>
+                    )}
 
                     {/* Future Payment Methods - Placeholder */}
                     <div className="grid grid-cols-2 gap-3 mt-2">
-                      {/* Paymob Integration - Coming Soon */}
-                      <div className="flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 opacity-50">
-                        <div className="text-center">
-                          <div className="text-lg mb-1"></div>
-                          <span className="text-xs text-gray-500">Paymob</span>
-                          <div className="text-xs text-gray-400">Coming Soon</div>
-                        </div>
-                      </div>
-                      
                       {/* Stripe Integration - Coming Soon */}
                       <div className="flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 opacity-50">
                         <div className="text-center">
                           <div className="text-lg mb-1"></div>
-                          <span className="text-xs text-gray-500">Credit Card</span>
+                          <span className="text-xs text-gray-500">Stripe</span>
+                          <div className="text-xs text-gray-400">Coming Soon</div>
+                        </div>
+                      </div>
+                      
+                      {/* PayPal Integration - Coming Soon */}
+                      <div className="flex items-center justify-center p-3 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 opacity-50">
+                        <div className="text-center">
+                          <div className="text-lg mb-1"></div>
+                          <span className="text-xs text-gray-500">PayPal</span>
                           <div className="text-xs text-gray-400">Coming Soon</div>
                         </div>
                       </div>

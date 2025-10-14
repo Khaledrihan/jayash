@@ -39,6 +39,7 @@ const ProductDetail = () => {
   const [cartNotificationKey, setCartNotificationKey] = useState<number>(0);
   const [isAddingToCart, setIsAddingToCart] = useState<boolean>(false);
   const [showSizeGuide, setShowSizeGuide] = useState<boolean>(false);
+  const imageRefs = React.useRef<(HTMLDivElement | null)[]>([]);
 
   // Cart functionality
   const { addItem, state } = useCart();
@@ -150,7 +151,64 @@ const ProductDetail = () => {
     };
   }, [showSizeGuide]);
 
+  // Get all media for display based on selected variant
+  const getDisplayMedia = () => {
+    if (!product) return [];
+    
+    let media: string[] = [];
+    
+    // If a variant is selected and has its own images, use variant images
+    if (selectedVariant && selectedVariant.images && selectedVariant.images.length > 0) {
+      media = [...selectedVariant.images];
+      // Add variant videos if available
+      if (selectedVariant.videos && selectedVariant.videos.length > 0) {
+        media = [...media, ...selectedVariant.videos];
+      }
+    } else {
+      // Otherwise use main product media
+      media = [product.mainImage, ...(product.images || [])].filter(Boolean);
+      // Add main product videos
+      if (product.videos && product.videos.length > 0) {
+        media = [...media, ...product.videos];
+      }
+    }
+    
+    return media;
+  };
+  
+  const allMedia = getDisplayMedia();
 
+  // Intersection Observer to detect which image is in view
+  useEffect(() => {
+    if (!product || allMedia.length === 0) return;
+
+    const observers: IntersectionObserver[] = [];
+    
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50% 0px -50% 0px',
+      threshold: 0
+    };
+
+    imageRefs.current.forEach((ref, index) => {
+      if (ref) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setSelectedImageIndex(index);
+            }
+          });
+        }, observerOptions);
+
+        observer.observe(ref);
+        observers.push(observer);
+      }
+    });
+
+    return () => {
+      observers.forEach(observer => observer.disconnect());
+    };
+  }, [allMedia.length, product]);
 
   // Debug logging
   console.log('🔍 Component state - loading:', loading, 'product:', product);
@@ -194,30 +252,6 @@ const ProductDetail = () => {
     return `${price.toLocaleString("en-US")} L.E`;
   };
 
-  // Get all media for display based on selected variant
-  const getDisplayMedia = () => {
-    let media: string[] = [];
-    
-    // If a variant is selected and has its own images, use variant images
-    if (selectedVariant && selectedVariant.images && selectedVariant.images.length > 0) {
-      media = [...selectedVariant.images];
-      // Add variant videos if available
-      if (selectedVariant.videos && selectedVariant.videos.length > 0) {
-        media = [...media, ...selectedVariant.videos];
-      }
-    } else {
-      // Otherwise use main product media
-      media = [product.mainImage, ...(product.images || [])].filter(Boolean);
-      // Add main product videos
-    if (product.videos && product.videos.length > 0) {
-      media = [...media, ...product.videos];
-      }
-    }
-    
-    return media;
-  };
-  
-  const allMedia = product ? getDisplayMedia() : [];
 
   // Handle add to cart
   const handleAddToCart = async () => {
@@ -284,432 +318,368 @@ const ProductDetail = () => {
       <Nav />
       
         <div className="pt-20">
-          <div className="container mx-auto px-4 py-8 max-w-7xl">
-            
-            {/* Breadcrumb */}
-            <nav className="text-sm text-[#292827] mb-4 lg:mb-8">
-              <span>Shop</span> <span className="mx-2">•</span>
-              <span>Products</span> <span className="mx-2">•</span>
-              <span>{product?.name}</span>
-            </nav>
+          <div className="max-w-[1100px] mx-auto px-6 lg:px-0 py-8">
 
-            {/* Main Product Section - The Row Style */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16 mb-8 lg:mb-16">
+            {/* Main Product Section - The Row Style: Thumbnails Left | Main Image Center | Details Right */}
+            <div className="grid grid-cols-1 lg:grid-cols-[100px_minmax(400px,600px)_420px] gap-4 lg:gap-34 mb-8 lg:mb-16">
               
-              {/* Product Images - The Row Layout */}
-              <div className="flex gap-4">
-                {/* Left Thumbnails - Desktop Only */}
+              {/* LEFT: Thumbnails - Desktop Only with Sticky Positioning */}
+              <div className="hidden lg:block">
                 {allMedia.length > 1 && (
-                  <div className="hidden lg:flex flex-col gap-2 w-16">
+                  <div className="flex flex-col gap-3 sticky top-24">
                     {allMedia.map((image, index) => (
-                    <button
-                      key={index}
-                      onClick={() => {
-                          setSelectedImageIndex(index);
+                      <button
+                        key={index}
+                        onClick={() => {
+                          // Scroll to the corresponding image
+                          imageRefs.current[index]?.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                          });
                         }}
-                        className={`aspect-square overflow-hidden border transition-colors ${
-                          selectedImageIndex === index ? 'border-[#292827] border-2' : 'border-gray-200 hover:border-gray-400'
+                        className={`w-full aspect-square overflow-hidden border transition-all duration-200 bg-white flex items-center justify-center ${
+                          selectedImageIndex === index 
+                            ? 'border-black border-2' 
+                            : 'border-gray-200 hover:border-gray-400'
                         }`}
                       >
                         <img
                           src={image}
                           alt={`View ${index + 1}`}
-                          className="w-full h-full object-contain"
+                          className="w-full h-full object-cover"
                         />
-                    </button>
-                  ))}
-                </div>
-              )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               
-                {/* Main Image Container */}
-                <div className="flex-1">
-                  {/* Desktop - Single main image aligned with product info */}
-                  <div className="hidden lg:block">
-                    <div className="overflow-hidden">
+              {/* CENTER: All Images Vertically Stacked - Desktop */}
+              <div className="hidden lg:block">
+                <div className="flex flex-col gap-4 w-full">
+                  {allMedia.map((image, index) => (
+                    <div
+                      key={index}
+                      ref={(el) => {
+                        imageRefs.current[index] = el;
+                      }}
+                      className="flex items-center justify-center w-full"
+                    >
                       <img
-                        src={allMedia[selectedImageIndex] || product?.mainImage}
-                        alt={product?.name}
-                        className="w-full h-auto object-contain"
+                        src={image}
+                        alt={`${product?.name} - View ${index + 1}`}
+                        className="object-contain w-full h-auto"
                       />
                     </div>
-                  </div>
-                
-                  {/* Mobile - Single image with swipe */}
-                <div className="lg:hidden">
-                  <div className="overflow-hidden relative">
-                    <div
-                      className="w-full flex transition-transform duration-300 ease-out"
-                      style={{ transform: `translateX(-${selectedImageIndex * 100}%)` }}
-                      onTouchStart={(e) => {
-                        const startX = e.touches[0].clientX;
-                        const handleTouchEnd = (endEvent: TouchEvent) => {
-                          const endX = endEvent.changedTouches[0].clientX;
-                          const diff = startX - endX;
+                  ))}
+                </div>
+              </div>
+              
+              {/* MOBILE: Image Gallery - Full Width on Mobile */}
+              <div className="lg:hidden col-span-1">
+                <div className="overflow-hidden relative flex items-center justify-center">
+                  <div
+                    className="w-full flex transition-transform duration-300 ease-out"
+                    style={{ transform: `translateX(-${selectedImageIndex * 100}%)` }}
+                    onTouchStart={(e) => {
+                      const startX = e.touches[0].clientX;
+                      const handleTouchEnd = (endEvent: TouchEvent) => {
+                        const endX = endEvent.changedTouches[0].clientX;
+                        const diff = startX - endX;
 
-                          if (Math.abs(diff) > 50) { // Minimum swipe distance
-                            if (diff > 0 && selectedImageIndex < allMedia.length - 1) {
-                              // Swipe left - next image
-                              setSelectedImageIndex(selectedImageIndex + 1);
-                            } else if (diff < 0 && selectedImageIndex > 0) {
-                              // Swipe right - previous image
-                              setSelectedImageIndex(selectedImageIndex - 1);
-                            }
+                        if (Math.abs(diff) > 50) {
+                          if (diff > 0 && selectedImageIndex < allMedia.length - 1) {
+                            setSelectedImageIndex(selectedImageIndex + 1);
+                          } else if (diff < 0 && selectedImageIndex > 0) {
+                            setSelectedImageIndex(selectedImageIndex - 1);
                           }
+                        }
 
-                          document.removeEventListener('touchend', handleTouchEnd);
-                        };
+                        document.removeEventListener('touchend', handleTouchEnd);
+                      };
 
-                        document.addEventListener('touchend', handleTouchEnd);
-                      }}
-                    >
-                      {allMedia.map((image, index) => (
+                      document.addEventListener('touchend', handleTouchEnd);
+                    }}
+                  >
+                    {allMedia.map((image, index) => (
+                      <div key={index} className="w-full flex-shrink-0 flex items-center justify-center">
                         <img
-                          key={index}
                           src={image}
                           alt={`${product?.name} ${index + 1}`}
-                          className="w-full h-auto object-contain flex-shrink-0"
+                          className="w-full h-auto object-contain"
                         />
-                      ))}
-                    </div>
-                      
-                      {/* Mobile Navigation Dots */}
-                      {allMedia.length > 1 && (
-                        <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                          {allMedia.map((_, index) => (
-                            <button
-                              key={index}
-                              onClick={() => setSelectedImageIndex(index)}
-                              className={`w-2 h-2 rounded-full transition-colors ${
-                                selectedImageIndex === index ? 'bg-[#292827]' : 'bg-gray-300'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      )}
-                      
-                      {/* Mobile Swipe Arrows */}
-                      {allMedia.length > 1 && (
-                        <>
-                          <button
-                            onClick={() => setSelectedImageIndex(selectedImageIndex > 0 ? selectedImageIndex - 1 : allMedia.length - 1)}
-                            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/90 p-2 rounded-full shadow-md"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                            </svg>
-                          </button>
-                          <button
-                            onClick={() => setSelectedImageIndex(selectedImageIndex < allMedia.length - 1 ? selectedImageIndex + 1 : 0)}
-                            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/90 p-2 rounded-full shadow-md"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                          </button>
-                        </>
-                      )}
-                    </div>
+                      </div>
+                    ))}
                   </div>
+                    
+                    {/* Mobile Navigation Dots */}
+                    {allMedia.length > 1 && (
+                      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10 bg-white/80 px-3 py-2 rounded-full">
+                        {allMedia.map((_, index) => (
+                          <button
+                            key={index}
+                            onClick={() => setSelectedImageIndex(index)}
+                            className={`h-1.5 rounded-full transition-all duration-200 ${
+                              selectedImageIndex === index ? 'bg-black w-6' : 'bg-gray-400 w-1.5'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
                 </div>
+                
+                {/* Mobile Thumbnail Strip */}
+                {allMedia.length > 1 && (
+                  <div className="grid grid-cols-7 gap-2 mt-3">
+                    {allMedia.map((image, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setSelectedImageIndex(index)}
+                        className={`aspect-square overflow-hidden border transition-all duration-200 bg-white flex items-center justify-center ${
+                          selectedImageIndex === index 
+                            ? 'border-black border-2' 
+                            : 'border-gray-200'
+                        }`}
+                      >
+                        <img
+                          src={image}
+                          alt={`View ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Product Details */}
-              <div className="space-y-4 lg:space-y-8 mt-4 lg:mt-0">
+              <div className="space-y-4 lg:space-y-4">
+                {/* Breadcrumb - Desktop Only */}
+                <nav className="hidden lg:block text-xs text-gray-600 mb-4">
+                  <span>Collection</span> <span className="mx-2">·</span>
+                  <span>Ready to Wear</span> <span className="mx-2">·</span>
+                  <span>{product?.name}</span>
+                </nav>
+
                 <div>
                   <h1 className="text-xl lg:text-2xl font-light text-[#292827] mb-2 lg:mb-3">
                     {product?.name}
                   </h1>
-                  <p className="text-base lg:text-lg text-[#292827] mb-4 lg:mb-6">
+                  <p className="text-base lg:text-lg text-black font-light mt-4">
                     {formatPrice(product?.price || 0)}
                   </p>
                 </div>
 
-                      {/* Color Selection - The Row Style */}
-                      {product?.variants && product.variants.length > 0 && (
-                <div>
-                          <p className="text-sm text-[#292827] mb-2">
-                            Color: {selectedVariant?.name || product.variants[0]?.name || 'Color 1'}
-                          </p>
-                          <div className="flex gap-3">
-                    {product.variants.map((variant, index) => (
-                      <button
-                        key={index}
-                        onClick={() => { 
-                          setSelectedVariant(variant); 
-                                  setSelectedImageIndex(0); // Reset to first image when color changes
-                                }}
-                                className={`w-6 h-6 border transition-colors ${
-                                  selectedVariant === variant || (!selectedVariant && index === 0)
-                                    ? 'border-[#292827] border-2' 
-                                    : 'border-gray-300 hover:border-[#292827]'
-                                }`}
-                                style={{ 
-                                  backgroundColor: variant.colorHex || '#000000' // Use admin's chosen color or default to black
-                                }}
-                                title={`Color ${index + 1}`}
-                              />
-                    ))}
+                {/* Color Selection */}
+                {product?.variants && product.variants.length > 0 && (
+                  <div className="space-y-4 pt-6 border-t border-gray-200">
+                    <p className="text-sm text-black">
+                      Color : <span className="font-normal">{selectedVariant?.name || product.variants[0]?.name || 'Select Color'}</span>
+                    </p>
+                    <div className="flex gap-2">
+                      {product.variants.map((variant, index) => (
+                        <button
+                          key={index}
+                          onClick={() => { 
+                            setSelectedVariant(variant); 
+                            setSelectedImageIndex(0);
+                          }}
+                          className={`w-4 h-4 border transition-all duration-200 hover:border-black ${
+                            selectedVariant === variant || (!selectedVariant && index === 0)
+                              ? 'border-black border-2' 
+                              : 'border-gray-300'
+                          }`}
+                          style={{ 
+                            backgroundColor: variant.colorHex || '#000000'
+                          }}
+                          title={variant.name}
+                          aria-label={variant.name}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
                 {/* Size Selection */}
-                <div className="space-y-3 mb-6 lg:mb-8">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm text-[#292827]">
-                      Size: {selectedSize || 'Select Size'}
+                    <p className="text-sm text-black">
+                      {selectedSize ? selectedSize : 'Please select size'}
                     </p>
-                    {/* Size Guide Link - Optional */}
                     {product?.sizeGuide && (
                       <button 
                         onClick={() => setShowSizeGuide(true)}
-                        className="text-sm text-[#292827] underline hover:no-underline transition-colors duration-200 cursor-pointer"
+                        className="text-sm text-black underline hover:no-underline transition-all"
                       >
                         Size Guide
                       </button>
                     )}
                   </div>
                   
-                  {/* Size Selection Button */}
-                  <div className="relative">
-                    <Select value={selectedSize} onValueChange={setSelectedSize}>
-                      <SelectTrigger className="w-full bg-white border border-[#292827] text-[#292827] h-12 justify-between">
-                        <SelectValue placeholder="Select Size" />
-                      </SelectTrigger>
-                      <SelectContent className="z-50 bg-white border border-[#292827] shadow-lg">
-                        {product?.sizes && product.sizes.trim() !== '' ? (
-                          product.sizes.split(',').map((size, index) => (
-                            <SelectItem 
-                              key={index} 
-                              value={size.trim()}
-                              className="hover:bg-gray-100 cursor-pointer"
-                            >
-                              {size.trim()}
-                            </SelectItem>
-                          ))
-                        ) : (
+                  <Select value={selectedSize} onValueChange={setSelectedSize}>
+                    <SelectTrigger className="w-full bg-white border border-black text-black h-12 text-sm font-normal">
+                      <SelectValue placeholder="Select Size" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border border-black">
+                      {product?.sizes && product.sizes.trim() !== '' ? (
+                        product.sizes.split(',').map((size, index) => (
                           <SelectItem 
-                            value="one-size" 
-                            className="hover:bg-gray-100 cursor-pointer"
+                            key={index} 
+                            value={size.trim()}
+                            className="hover:bg-gray-100 cursor-pointer text-sm"
                           >
-                            One Size
+                            {size.trim()}
                           </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                        ))
+                      ) : (
+                        <SelectItem 
+                          value="one-size" 
+                          className="hover:bg-gray-100 cursor-pointer text-sm"
+                        >
+                          One Size
+                        </SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Add to Shopping Bag */}
-                <motion.button 
+                <button 
                   onClick={handleAddToCart}
                   disabled={isAddingToCart || (selectedVariant ? selectedVariant.stock : product.stock) <= 0}
-                  className={`w-full py-3 text-base font-normal rounded-md relative overflow-hidden disabled:opacity-70 ${
+                  className={`w-full py-4 text-sm font-medium tracking-wide transition-colors ${
                     (selectedVariant ? selectedVariant.stock : product.stock) <= 0 
-                      ? 'bg-gray-400 cursor-not-allowed text-white' 
-                      : 'bg-[#292827] hover:bg-[#292827]/90 text-white'
+                      ? 'bg-gray-300 cursor-not-allowed text-gray-500' 
+                      : 'bg-black hover:bg-gray-900 text-white'
                   }`}
-                  whileHover={(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? { 
-                    scale: 1.02,
-                    transition: { duration: 0.2 } 
-                  } : {}}
-                  whileTap={(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? { 
-                    scale: 0.98,
-                    transition: { duration: 0.1 } 
-                  } : {}}
-                  animate={isAddingToCart ? { 
-                    backgroundColor: ["#292827", "#10B981", "#292827"],
-                    transition: { duration: 0.6, ease: "easeInOut" }
-                  } : {}}
                 >
-                  <motion.div
-                    className="flex items-center justify-center space-x-2"
-                    animate={isAddingToCart ? { 
-                      y: [0, -20, 0],
-                      transition: { duration: 0.6, ease: "easeInOut" } 
-                    } : {}}
+                  {isAddingToCart ? 'Adding...' : (selectedVariant ? selectedVariant.stock : product.stock) <= 0 ? 'Sold Out' : 'Add to Shopping Bag'}
+                </button>
+
+                {/* Product Description */}
+                <div className="text-sm text-black leading-relaxed pt-6">
+                  <p className="font-light">{product?.description}</p>
+                </div>
+
+                {/* More Information - Expandable */}
+                <div className="border-t border-gray-200 mt-6">
+                  <button
+                    onClick={() => setShowMoreInfo(!showMoreInfo)}
+                    className="w-full flex items-center justify-between py-5 text-sm text-black hover:opacity-70 transition-opacity"
                   >
-                    {isAddingToCart ? (
-                      <>
-                        <motion.div 
-                          className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        />
-                        <span>Adding...</span>
-                      </>
-                    ) : (
-                      <span>
-                        {(selectedVariant ? selectedVariant.stock : product.stock) <= 0 
-                          ? 'Out of Stock' 
-                          : 'Add to Shopping Bag'
-                        }
-                      </span>
-                    )}
-                  </motion.div>
-                </motion.button>
-                
-                {/* Stock Information */}
-                <div className="text-sm text-gray-600 text-center">
-                  {(selectedVariant ? selectedVariant.stock : product.stock) > 0 ? (
-                    <span>
-                      {(selectedVariant ? selectedVariant.stock : product.stock) <= 5 
-                        ? `Only ${selectedVariant ? selectedVariant.stock : product.stock} left in stock` 
-                        : `${selectedVariant ? selectedVariant.stock : product.stock} in stock`
-                      }
-                    </span>
-                  ) : (
-                    <span className="text-red-600">Currently out of stock</span>
+                    <span>More information +</span>
+                  </button>
+                  
+                  {showMoreInfo && (
+                    <div className="text-sm text-gray-700 space-y-4 pb-4">
+                      {product?.detailedDescription && (
+                        <div>
+                          <h4 className="font-medium mb-2 text-black">Details</h4>
+                          <p>{product.detailedDescription}</p>
+                        </div>
+                      )}
+                      {product?.shippingInfo && (
+                        <div>
+                          <h4 className="font-medium mb-2 text-black">Shipping</h4>
+                          <p>{product.shippingInfo}</p>
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
 
-                {/* Product Description */}
-                <div className="space-y-6">
-                  {/* Main Description */}
-                  <p className="text-sm text-[#292827] leading-relaxed">
-                    {product?.description}
-                  </p>
-
-                  {/* More Information - Expandable */}
-                  <div className="space-y-4">
+                {/* Share - Expandable */}
+                {/* <div className="border-t border-gray-200">
                   <button
-                      onClick={() => setShowMoreInfo(!showMoreInfo)}
-                      className="flex items-center text-sm text-[#292827] hover:underline"
+                    onClick={() => setShowShareMenu(!showShareMenu)}
+                    className="w-full flex items-center justify-between py-5 text-sm text-black hover:opacity-70 transition-opacity"
                   >
-                      <span>More information</span>
-                      <Plus className={`ml-2 h-4 w-4 transition-transform ${showMoreInfo ? 'rotate-45' : ''}`} />
+                    <span>Share +</span>
                   </button>
-                    
-                    {showMoreInfo && (
-                      <div className="text-sm text-[#292827] space-y-6 pl-6">
-                        {product?.detailedDescription && (
-                          <div>
-                            <h4 className="font-medium mb-2 text-[#292827]">Product Details</h4>
-                            <p className="leading-relaxed text-gray-600">{product.detailedDescription}</p>
-                          </div>
-                        )}
-                        {product?.shippingInfo && (
-                          <div>
-                            <h4 className="font-medium mb-2 text-[#292827]">Shipping Information</h4>
-                            <p className="leading-relaxed text-gray-600">{product.shippingInfo}</p>
-                          </div>
-                        )}
-                        {product?.faqs && product.faqs.length > 0 && (
-                          <div>
-                            <h4 className="font-medium mb-2 text-[#292827]">Frequently Asked Questions</h4>
-                            <div className="space-y-3">
-                              {product.faqs.map((faq, index) => (
-                                <div key={index}>
-                                  <p className="font-medium text-[#292827]">{faq.question}</p>
-                                  <p className="leading-relaxed text-gray-600 mt-1">{faq.answer}</p>
-                                </div>
-                              ))}
-                </div>
+                  
+                  {showShareMenu && (
+                    <div className="flex gap-4 pb-4">
+                      <button 
+                        onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank')}
+                        className="text-black hover:opacity-70"
+                      >
+                        <Facebook className="h-5 w-5" />
+                      </button>
+                      <button 
+                        onClick={() => window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(product?.name || '')}`, '_blank')}
+                        className="text-black hover:opacity-70"
+                      >
+                        <Twitter className="h-5 w-5" />
+                      </button>
+                      <button 
+                        onClick={() => window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&description=${encodeURIComponent(product?.name || '')}`, '_blank')}
+                        className="text-black hover:opacity-70"
+                      >
+                        <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378 0 0-.599 2.282-.744 2.84-.282 1.084-1.064 2.456-1.549 3.235C9.584 23.815 10.77 24.001 12.017 24.001c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </div> */}
               </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-
-                  {/* Share - Expandable */}
-              <div className="space-y-4">
-                <button
-                      onClick={() => setShowShareMenu(!showShareMenu)}
-                      className="flex items-center text-sm text-[#292827] hover:underline"
-                >
-                      <span>Share</span>
-                      <Plus className={`ml-2 h-4 w-4 transition-transform ${showShareMenu ? 'rotate-45' : ''}`} />
-                </button>
-                
-                    {showShareMenu && (
-                      <div className="flex space-x-4 pl-6">
-                        <button 
-                          onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank')}
-                          className="text-[#292827] hover:text-[#292827]/70 transition-colors"
-                        >
-                          <Facebook className="h-5 w-5" />
-                        </button>
-                        <button 
-                          onClick={() => window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(product?.name || '')}`, '_blank')}
-                          className="text-[#292827] hover:text-[#292827]/70 transition-colors"
-                        >
-                          <Twitter className="h-5 w-5" />
-                        </button>
-                        <button 
-                          onClick={() => window.open(`https://www.instagram.com/`, '_blank')}
-                          className="text-[#292827] hover:text-[#292827]/70 transition-colors"
-                        >
-                          <Instagram className="h-5 w-5" />
-                        </button>
-                        <button 
-                          onClick={() => window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&description=${encodeURIComponent(product?.name || '')}`, '_blank')}
-                          className="text-[#292827] hover:text-[#292827]/70 transition-colors"
-                        >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378 0 0-.599 2.282-.744 2.84-.282 1.084-1.064 2.456-1.549 3.235C9.584 23.815 10.77 24.001 12.017 24.001c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
-                          </svg>
-                        </button>
-                <button
-                          onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(product?.name + ' ' + window.location.href)}`, '_blank')}
-                          className="text-[#292827] hover:text-[#292827]/70 transition-colors"
-                >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
-                          </svg>
-                </button>
-              </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-          </div>
+            </div>
 
             {/* Complete the Look Section - The Row Style */}
             {allProducts.length > 0 && (
-              <section className="mb-16 py-12">
-                <div className="max-w-7xl mx-auto px-4">
-                  <h2 className="text-2xl font-light text-[#292827] mb-8 text-center">Complete the Look</h2>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                    {allProducts.slice(0, 4).map((relatedProduct) => (
-                      <div
-                        key={relatedProduct._id}
-                        className="cursor-pointer group"
-                        onClick={() => router.push(`/product/${relatedProduct._id}`)}
-                      >
-                        <div className="overflow-hidden mb-3 lg:mb-4">
-                          <img
-                            src={relatedProduct.mainImage}
-                            alt={relatedProduct.name}
-                            className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                          />
-                        </div>
-                        <div className="space-y-1 lg:space-y-2">
-                          <h3 className="text-xs lg:text-sm font-light text-[#292827] leading-tight line-clamp-2">
-                            {relatedProduct.name}
-                          </h3>
-                          <p className="text-xs lg:text-sm text-[#292827] font-medium">
-                            {formatPrice(relatedProduct.price)}
-                          </p>
-                          
-                          {/* Color variants for related products */}
-                          {relatedProduct.variants && relatedProduct.variants.length > 0 && (
-                            <div className="flex gap-1 mt-2">
-                              {relatedProduct.variants.slice(0, 3).map((variant, index) => (
-                                <div
-                                  key={index}
-                                  className="w-3 h-3 border border-gray-300 rounded-full"
-                                  style={{ 
-                                    backgroundColor: variant.colorHex || '#000000'
-                                  }}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
+              <section className="py-16 border-t border-gray-200 mt-16">
+                <h2 className="text-xl lg:text-2xl font-light text-black mb-12 uppercase tracking-wider">Complete the Look</h2>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                  {allProducts.slice(0, 4).map((relatedProduct) => (
+                    <div
+                      key={relatedProduct._id}
+                      className="cursor-pointer group"
+                      onClick={() => router.push(`/product/${relatedProduct._id}`)}
+                    >
+                      {/* Product Image */}
+                      <div className="mb-4 overflow-hidden flex items-center justify-center bg-white">
+                        <img
+                          src={relatedProduct.mainImage}
+                          alt={relatedProduct.name}
+                          className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
                       </div>
-                    ))}
-                  </div>
+                      
+                      {/* Product Info */}
+                      <div className="space-y-2">
+                        <h3 className="text-sm font-light text-black leading-tight line-clamp-2 min-h-[40px]">
+                          {relatedProduct.name}
+                        </h3>
+                        <p className="text-sm text-black font-light">
+                          {formatPrice(relatedProduct.price)}
+                        </p>
+                        
+                        {/* Stock Status */}
+                        {relatedProduct.stock <= 0 && (
+                          <p className="text-xs text-gray-500 italic">Sold Out</p>
+                        )}
+                        
+                        {/* Color Variants */}
+                        {relatedProduct.variants && relatedProduct.variants.length > 0 && (
+                          <div className="flex gap-1.5 pt-1">
+                            {relatedProduct.variants.slice(0, 5).map((variant, index) => (
+                              <div
+                                key={index}
+                                className="w-4 h-4 border border-gray-300"
+                                style={{ 
+                                  backgroundColor: variant.colorHex || '#000000'
+                                }}
+                                title={variant.name}
+                              />
+                            ))}
+                            {relatedProduct.variants.length > 5 && (
+                              <span className="text-xs text-gray-500 self-center">+{relatedProduct.variants.length - 5}</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
             )}

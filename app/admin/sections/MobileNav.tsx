@@ -61,12 +61,12 @@ export function MobileNav({ currentPath }: MobileNavProps) {
       href: "/admin/newsletter", 
       active: currentPath.includes("/admin/newsletter")
     },
-    { 
-      icon: TrendingUp, 
-      label: "Analytics", 
-      href: "/admin/analytics", 
-      active: currentPath === "/admin/analytics"
-    },
+    // { 
+    //   icon: TrendingUp, 
+    //   label: "Analytics", 
+    //   href: "/admin/analytics", 
+    //   active: currentPath === "/admin/analytics"
+    // },
     { 
       icon: DollarSign, 
       label: "Financial", 

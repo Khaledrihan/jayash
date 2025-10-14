@@ -25,7 +25,10 @@ interface ShopWithControlsProps {
 
 export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
   const [currentPage, setCurrentPage] = useState<1 | 2>(1);
-  const [currentFilter, setCurrentFilter] = useState('All');
+  const [currentCategory, setCurrentCategory] = useState('All');
+  const [selectedColor, setSelectedColor] = useState<string>('All');
+  const [selectedSize, setSelectedSize] = useState<string>('All');
+  const [selectedAvailability, setSelectedAvailability] = useState<string>('All');
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [lastRefresh, setLastRefresh] = useState<number>(Date.now());
 
@@ -58,29 +61,70 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
     }
   };
 
-  // Apply category filter logic
+  // Extract unique colors from all products
+  const availableColors = useMemo(() => {
+    const colors = new Set<string>();
+    products.forEach(product => {
+      if (product.variants && product.variants.length > 0) {
+        product.variants.forEach(variant => {
+          if (variant.name) colors.add(variant.name);
+        });
+      }
+    });
+    return ['All', ...Array.from(colors).sort()];
+  }, [products]);
+
+  // Extract unique sizes from all products
+  const availableSizes = useMemo(() => {
+    const sizes = new Set<string>();
+    products.forEach(product => {
+      if (product.sizes) {
+        product.sizes.split(',').forEach(size => {
+          const trimmed = size.trim();
+          if (trimmed) sizes.add(trimmed);
+        });
+      }
+    });
+    return ['All', ...Array.from(sizes).sort()];
+  }, [products]);
+
+  // Apply multi-filter logic (category + color + size + availability)
   const filteredProducts = useMemo(() => {
-    let filtered = products;
-    
-    if (currentFilter === 'All') {
-      // Show all products
-      filtered = products;
-      console.log(`📊 Showing all ${products.length} products`);
-    } else if (['Trousers', 'Outerwear', 'Skirts', 'Tops'].includes(currentFilter)) {
-      // Filter by selected category
-      filtered = products.filter(product => {
-        const hasCategory = product.categories && Array.isArray(product.categories) && product.categories.includes(currentFilter);
-        console.log(`🔍 Product "${product.name}" categories:`, product.categories, 'includes', currentFilter, '?', hasCategory);
-        return hasCategory;
-      });
-      console.log(`📊 Found ${filtered.length} products in "${currentFilter}" category out of ${products.length} total products`);
-    } else {
-      // Fallback for any other filters
-      filtered = products;
-    }
-    
-    return filtered;
-  }, [products, currentFilter]);
+    return products.filter(product => {
+      // Filter by category first
+      if (currentCategory !== 'All') {
+        const hasCategory = product.categories && Array.isArray(product.categories) && product.categories.includes(currentCategory);
+        if (!hasCategory) return false;
+      }
+
+      // Filter by color
+      if (selectedColor !== 'All') {
+        const hasColor = product.variants?.some(variant => variant.name === selectedColor);
+        if (!hasColor) return false;
+      }
+
+      // Filter by size
+      if (selectedSize !== 'All') {
+        const productSizes = product.sizes?.split(',').map(s => s.trim()) || [];
+        if (!productSizes.includes(selectedSize)) return false;
+      }
+
+      // Filter by availability
+      if (selectedAvailability === 'In Stock') {
+        const totalStock = product.variants && product.variants.length > 0
+          ? product.variants.reduce((sum, v) => sum + (v.stock || 0), 0)
+          : product.stock || 0;
+        if (totalStock <= 0) return false;
+      } else if (selectedAvailability === 'Out of Stock') {
+        const totalStock = product.variants && product.variants.length > 0
+          ? product.variants.reduce((sum, v) => sum + (v.stock || 0), 0)
+          : product.stock || 0;
+        if (totalStock > 0) return false;
+      }
+
+      return true;
+    });
+  }, [products, currentCategory, selectedColor, selectedSize, selectedAvailability]);
 
   // Pagination logic
   const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -92,13 +136,26 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
 
   const handlePageChange = (page: 1 | 2) => {
     setCurrentPage(page);
-    console.log('Page changed to:', page);
   };
 
-  const handleFilterChange = (filter: string) => {
-    setCurrentFilter(filter);
-    setCurrentPage(1); // Reset to first page when filtering
-    console.log('Filter changed to:', filter);
+  const handleCategoryChange = (category: string) => {
+    setCurrentCategory(category);
+    setCurrentPage(1);
+  };
+
+  const handleColorChange = (color: string) => {
+    setSelectedColor(color);
+    setCurrentPage(1);
+  };
+
+  const handleSizeChange = (size: string) => {
+    setSelectedSize(size);
+    setCurrentPage(1);
+  };
+
+  const handleAvailabilityChange = (availability: string) => {
+    setSelectedAvailability(availability);
+    setCurrentPage(1);
   };
 
   return (
@@ -112,12 +169,12 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
           <a href="/shop" className="hover:text-black transition-colors">Shop</a>
-          {currentFilter !== 'All' && (
+          {currentCategory !== 'All' && (
             <>
               <svg className="mx-2 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-              <span className="text-black font-medium">{currentFilter}</span>
+              <span className="text-black font-medium">{currentCategory}</span>
             </>
           )}
         </nav>
@@ -150,32 +207,71 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
             </button>
           </div>
           
-          {/* Filter By */}
+          {/* Filter By - With Nested Dropdowns */}
           <div className="flex items-center gap-2">
             <span className="text-neutral-600">Filter By</span>
             <DropdownMenu>
               <DropdownMenuTrigger className="text-black hover:text-neutral-600 transition-colors flex items-center gap-1">
-                {currentFilter}
+                Filters
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                 </svg>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-40">
-                <DropdownMenuItem onClick={() => handleFilterChange('All')}>
-                  All Products
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleFilterChange('Trousers')}>
-                  Trousers
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleFilterChange('Outerwear')}>
-                  Outerwear
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleFilterChange('Skirts')}>
-                  Skirts
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleFilterChange('Tops')}>
-                  Tops
-                </DropdownMenuItem>
+              <DropdownMenuContent align="end" className="w-48">
+                {/* Colors Submenu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="w-full text-left px-2 py-1.5 text-sm hover:bg-gray-100 rounded cursor-pointer flex items-center justify-between">
+                    <span>Colors</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent side="right" className="max-h-60 overflow-y-auto">
+                    {availableColors.map((color) => (
+                      <DropdownMenuItem key={color} onClick={() => handleColorChange(color)}>
+                        {color} {selectedColor === color && '✓'}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                {/* Sizes Submenu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="w-full text-left px-2 py-1.5 text-sm hover:bg-gray-100 rounded cursor-pointer flex items-center justify-between">
+                    <span>Sizes</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent side="right" className="max-h-60 overflow-y-auto">
+                    {availableSizes.map((size) => (
+                      <DropdownMenuItem key={size} onClick={() => handleSizeChange(size)}>
+                        {size} {selectedSize === size && '✓'}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                {/* Availability Submenu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="w-full text-left px-2 py-1.5 text-sm hover:bg-gray-100 rounded cursor-pointer flex items-center justify-between">
+                    <span>Availability</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent side="right">
+                    <DropdownMenuItem onClick={() => handleAvailabilityChange('All')}>
+                      All {selectedAvailability === 'All' && '✓'}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleAvailabilityChange('In Stock')}>
+                      In Stock {selectedAvailability === 'In Stock' && '✓'}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleAvailabilityChange('Out of Stock')}>
+                      Out of Stock {selectedAvailability === 'Out of Stock' && '✓'}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -207,9 +303,9 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
           {['All', 'Trousers', 'Outerwear', 'Skirts', 'Tops'].map((category) => (
             <button
               key={category}
-              onClick={() => handleFilterChange(category)}
+              onClick={() => handleCategoryChange(category)}
               className={`px-4 sm:px-6 py-2 text-sm sm:text-base font-light tracking-wide transition-colors border-b-2 ${
-                currentFilter === category
+                currentCategory === category
                   ? 'text-black border-black'
                   : 'text-neutral-600 border-transparent hover:text-black hover:border-gray-300'
               }`}
@@ -219,10 +315,7 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
           ))}
         </div>
 
-        {/* Current Category Display */}
-        <div className="text-xs text-neutral-500 uppercase tracking-wider">
-          {currentFilter === 'All' ? 'Showing all products' : `Category: ${currentFilter}`}
-        </div>
+      
       </div>
 
       {/* Products Grid - Mobile: 2 cols, Desktop: 4 cols */}
@@ -236,7 +329,6 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
       {filteredProducts.length > PRODUCTS_PER_PAGE && (
         <div className="mt-8 text-center text-sm text-neutral-500">
           Page {currentPage} of {totalPages} • {filteredProducts.length} products
-          {currentFilter !== 'All' && ` (filtered by ${currentFilter})`}
         </div>
       )}
 

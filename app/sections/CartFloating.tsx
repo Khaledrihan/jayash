@@ -44,11 +44,11 @@ const CartFloating = ({ onCartClick }: { onCartClick: () => void }) => {
         </div>
         
         {/* Text - Hidden on very small screens */}
-        <span className="font-semibold text-sm hidden sm:block">Cart</span>
+        <span className="font-semibold text-sm hidden sm:block">Shopping Bag</span>
         
         {/* Hover Effect Arrow */}
         <svg 
-          className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:block" 
+          className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:rotate-180  transition-opacity duration-300 hidden sm:block" 
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
@@ -59,7 +59,7 @@ const CartFloating = ({ onCartClick }: { onCartClick: () => void }) => {
       
       {/* Tooltip - Only show on hover for larger screens */}
       <div className="absolute bottom-full right-0 mb-2 px-3 py-2 bg-black text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden sm:block">
-        {cartState.itemCount > 0 ? `${cartState.itemCount} items in cart` : 'Your cart is empty'}
+        {cartState.itemCount > 0 ? `${cartState.itemCount} items in bag` : 'Your shopping bag is empty'}
         <div className="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black"></div>
       </div>
     </div>

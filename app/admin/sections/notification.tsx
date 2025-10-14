@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Bell, Check, X, Package, AlertCircle, Info } from 'lucide-react';
+import { SideBarNav } from './SideBarNav';
 
 interface Notification {
   _id: string;
@@ -133,22 +134,28 @@ const Notifications = () => {
     if (!stockLevels || stockLevels.length === 0) return null;
     
     return (
-      <div className="mt-2 p-2 bg-gray-800 rounded text-sm">
-        <div className="font-medium text-gray-300 mb-1">Stock Levels:</div>
-        {stockLevels.map((stock, index) => (
-          <div key={index} className="text-gray-400">
-            {stock.productName}
-            {stock.variantName && ` (${stock.variantName})`}: 
-            <span className={`ml-1 ${stock.remainingStock < 5 ? 'text-red-400' : 'text-green-400'}`}>
-              {stock.remainingStock} remaining
-            </span>
-            {stock.totalStock && (
-              <span className="text-gray-500 ml-1">
-                (Total: {stock.totalStock})
+      <div className="mt-3 p-3 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+        <div className="font-semibold text-gray-700 mb-2 text-xs uppercase tracking-wide">Stock Levels:</div>
+        <div className="space-y-1.5">
+          {stockLevels.map((stock, index) => (
+            <div key={index} className="flex items-center justify-between text-sm">
+              <span className="text-gray-900 font-medium">
+                {stock.productName}
+                {stock.variantName && <span className="text-gray-500 ml-1">({stock.variantName})</span>}
               </span>
-            )}
-          </div>
-        ))}
+              <div className="flex items-center gap-2">
+                <span className={`font-semibold ${stock.remainingStock < 5 ? 'text-orange-600' : 'text-green-600'}`}>
+                  {stock.remainingStock} left
+                </span>
+                {stock.totalStock && (
+                  <span className="text-gray-400 text-xs">
+                    / {stock.totalStock}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   };
@@ -165,105 +172,155 @@ const Notifications = () => {
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-white">Notifications</h2>
-        </div>
-        <div className="space-y-3">
-          {[...Array(5)].map((_, i) => (
-            <div key={i} className="bg-gray-800 p-4 rounded-lg animate-pulse">
-              <div className="h-4 bg-gray-700 rounded w-3/4 mb-2"></div>
-              <div className="h-3 bg-gray-700 rounded w-1/2"></div>
+      <div className="flex min-h-screen bg-gray-50">
+        <SideBarNav />
+        <div className="flex-1 p-8 lg:ml-64">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center justify-between mb-8">
+              <h1 className="text-3xl font-light text-gray-900">Notifications</h1>
             </div>
-          ))}
+            <div className="space-y-4">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="bg-white border border-gray-200 p-6 rounded-lg shadow-sm animate-pulse">
+                  <div className="h-5 bg-gray-200 rounded w-3/4 mb-3"></div>
+                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-white">
-          Notifications
-          {unreadCount > 0 && (
-            <span className="ml-2 bg-red-500 text-white text-sm px-2 py-1 rounded-full">
-              {unreadCount}
-            </span>
-          )}
-        </h2>
-        {unreadCount > 0 && (
-          <button
-            onClick={markAllAsRead}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-          >
-            Mark All as Read
-          </button>
-        )}
-      </div>
-
-      {notifications.length === 0 ? (
-        <div className="text-center py-12">
-          <Bell className="h-12 w-12 text-gray-500 mx-auto mb-4" />
-          <p className="text-gray-400">No notifications yet</p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {notifications.map((notification) => (
-            <div
-              key={notification._id}
-              className={`p-4 rounded-lg border transition-all ${
-                notification.isRead
-                  ? 'bg-gray-800 border-gray-700'
-                  : 'bg-gray-900 border-gray-600 shadow-lg'
-              }`}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex items-start space-x-3 flex-1">
-                  {getNotificationIcon(notification.type)}
-                  <div className="flex-1">
-                    <div className="flex items-center space-x-2">
-                      <h3 className={`font-medium ${
-                        notification.isRead ? 'text-gray-300' : 'text-white'
-                      }`}>
-                        {notification.title}
-                      </h3>
-                      {!notification.isRead && (
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                      )}
-                    </div>
-                    <p className={`mt-1 ${
-                      notification.isRead ? 'text-gray-400' : 'text-gray-300'
-                    }`}>
-                      {notification.message}
-                    </p>
-                    
-                    {/* Render stock levels for order notifications */}
-                    {notification.type === 'order' && notification.data?.stockLevels && 
-                      renderStockLevels(notification.data.stockLevels)
-                    }
-                    
-                    <div className="mt-2 text-xs text-gray-500">
-                      {formatDate(notification.createdAt)}
-                    </div>
-                  </div>
-                </div>
-                
-                {!notification.isRead && (
-                  <button
-                    onClick={() => markAsRead(notification._id)}
-                    disabled={markingAsRead.includes(notification._id)}
-                    className="ml-2 p-1 hover:bg-gray-700 rounded transition-colors disabled:opacity-50"
-                    title="Mark as read"
-                  >
-                    <Check className="h-4 w-4 text-gray-400" />
-                  </button>
+    <div className="flex min-h-screen bg-gray-50">
+      <SideBarNav />
+      
+      <div className="flex-1 p-4 lg:p-8 lg:ml-64">
+        <div className="max-w-5xl mx-auto">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-blue-100 rounded-lg">
+                <Bell className="h-6 w-6 text-blue-600" />
+              </div>
+              <div>
+                <h1 className="text-2xl lg:text-3xl font-light text-gray-900">Notifications</h1>
+                {unreadCount > 0 && (
+                  <p className="text-sm text-gray-500 mt-0.5">
+                    {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
+                  </p>
                 )}
               </div>
             </div>
-          ))}
+            
+            {unreadCount > 0 && (
+              <button
+                onClick={markAllAsRead}
+                className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 w-full sm:w-auto justify-center"
+              >
+                <Check className="h-4 w-4" />
+                Mark All as Read
+              </button>
+            )}
+          </div>
+
+          {/* Notifications List */}
+          {notifications.length === 0 ? (
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm text-center py-16 px-6">
+              <div className="flex justify-center mb-4">
+                <div className="p-4 bg-gray-100 rounded-full">
+                  <Bell className="h-12 w-12 text-gray-400" />
+                </div>
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">No notifications yet</h3>
+              <p className="text-gray-500 text-sm">When you receive notifications, they'll appear here</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {notifications.map((notification) => (
+                <div
+                  key={notification._id}
+                  className={`bg-white border rounded-lg shadow-sm transition-all hover:shadow-md ${
+                    notification.isRead
+                      ? 'border-gray-200'
+                      : 'border-blue-200 bg-blue-50/30'
+                  }`}
+                >
+                  <div className="p-4 lg:p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      {/* Left Side - Icon & Content */}
+                      <div className="flex items-start gap-3 lg:gap-4 flex-1 min-w-0">
+                        {/* Icon */}
+                        <div className={`flex-shrink-0 p-2 rounded-lg ${
+                          notification.type === 'order' ? 'bg-green-100' :
+                          notification.type === 'stock' ? 'bg-yellow-100' :
+                          'bg-blue-100'
+                        }`}>
+                          {getNotificationIcon(notification.type)}
+                        </div>
+                        
+                        {/* Content */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start gap-2 mb-1">
+                            <h3 className={`font-semibold text-base ${
+                              notification.isRead ? 'text-gray-500' : 'text-gray-900'
+                            }`}>
+                              {notification.title}
+                            </h3>
+                            {!notification.isRead && (
+                              <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            )}
+                          </div>
+                          
+                          <p className={`text-sm leading-relaxed ${
+                            notification.isRead ? 'text-gray-400' : 'text-gray-700'
+                          }`}>
+                            {notification.message}
+                          </p>
+                          
+                          {/* Stock Levels */}
+                          {notification.type === 'order' && notification.data?.stockLevels && 
+                            renderStockLevels(notification.data.stockLevels)
+                          }
+                          
+                          {/* Timestamp */}
+                          <div className="flex items-center gap-2 mt-3">
+                            <span className="text-xs text-gray-400 font-medium">
+                              {formatDate(notification.createdAt)}
+                            </span>
+                            {notification.type === 'order' && notification.data?.orderId && (
+                              <>
+                                <span className="text-gray-300">•</span>
+                                <span className="text-xs text-gray-400">
+                                  Order #{notification.data.orderId.slice(-6)}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Right Side - Mark as Read Button */}
+                      {!notification.isRead && (
+                        <button
+                          onClick={() => markAsRead(notification._id)}
+                          disabled={markingAsRead.includes(notification._id)}
+                          className="flex-shrink-0 p-2 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50 group"
+                          title="Mark as read"
+                        >
+                          <Check className="h-5 w-5 text-gray-400 group-hover:text-green-600" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

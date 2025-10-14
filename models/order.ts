@@ -19,13 +19,16 @@ export interface IOrder extends Document {
     address: string;
   };
   products: IOrderProduct[];
-  paymentMethod: 'cashOnDelivery' | 'instaPay';
+  paymentMethod: 'cashOnDelivery' | 'instaPay' | 'paymob';
   transactionScreenshot?: string;
   totalAmount: number;
   subtotal: number;
   shippingCost: number;
   codFee?: number;
-  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled' | 'payment_failed' | 'pending_payment' | 'processing';
+  paymentStatus?: 'pending' | 'paid' | 'failed';
+  paymobTransactionId?: string;
+  paymobTransactionData?: any;
   notes?: string;
   orderDate: Date;
   createdAt: Date;
@@ -54,7 +57,7 @@ const OrderSchema = new Schema({
   paymentMethod: {
     type: String,
     required: true,
-    enum: ['cashOnDelivery', 'instaPay']
+    enum: ['cashOnDelivery', 'instaPay', 'paymob']
   },
   transactionScreenshot: { type: String },
   totalAmount: { type: Number, required: true },
@@ -64,9 +67,16 @@ const OrderSchema = new Schema({
   status: {
     type: String,
     required: true,
-    enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],
+    enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled', 'payment_failed', 'pending_payment', 'processing'],
     default: 'pending'
   },
+  paymentStatus: {
+    type: String,
+    enum: ['pending', 'paid', 'failed'],
+    default: 'pending'
+  },
+  paymobTransactionId: { type: String },
+  paymobTransactionData: { type: Schema.Types.Mixed },
   notes: { type: String },
   orderDate: { type: Date, default: Date.now }
 }, {

@@ -12,7 +12,8 @@ import {
   Loader2,
   Menu,
   X,
-  Mail
+  Mail,
+  Globe
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -261,13 +262,15 @@ export function SideBarNav() {
               <span className="text-sm font-medium">Add Product</span>
             </Link>
             
-            <Link
-              href="/admin/add-promo-code"
+            <Link 
+            target="_blank"
+              href="https://ja-yash.com"
+            
               onClick={() => setMobileMenuOpen(false)} // Close mobile menu on navigation
               className="flex items-center space-x-2 w-full px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors duration-200"
             >
-              <Calendar size={16} />
-              <span className="text-sm font-medium">Add Promo</span>
+              <Globe size={16} />
+              <span className="text-sm font-medium">Visit Website</span>
             </Link>
           </div>
         </div>

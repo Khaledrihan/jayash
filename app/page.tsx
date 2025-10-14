@@ -4,6 +4,8 @@ import Header from "./sections/Header";
 import Nav from "./sections/Nav";
 import { Metadata } from "next";
 
+
+
 export const metadata: Metadata = {
   title: "JAYASH - Premium Fashion & Womenswear Store in Egypt",
   description: "Where fashion meets affordability. Shop the latest Fall 2025 Womenswear Collection with fast delivery across Egypt. Quality fashion, affordable prices.",
@@ -46,6 +48,7 @@ export default function Home() {
    <Nav />
    <Header />
    <Footer />
+   
    </>
   );
 }

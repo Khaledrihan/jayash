@@ -183,5 +183,70 @@
     "createdAt": "2025-09-24T17:31:39.798Z",
     "updatedAt": "2025-09-24T17:31:39.798Z",
     "__v": 0
+  },
+  {
+    "name": "hatem",
+    "price": 1000,
+    "originalPrice": 1000,
+    "mainImage": "https://res.cloudinary.com/duwcus2xx/image/upload/v1759414453/jayash/ecommerce/oed7lcllsrq6wsm0nyiv.jpg",
+    "images": [],
+    "videos": [],
+    "description": "hatem?isandiuhbanuhdbn",
+    "promoCode": "",
+    "variants": [
+      {
+        "name": "Forest Green",
+        "stock": 20,
+        "price": 0,
+        "colorHex": "#228B22",
+        "images": [
+          "https://res.cloudinary.com/duwcus2xx/image/upload/v1759414479/jayash/ecommerce/xpg324cupalfftrllcbr.jpg",
+          "https://res.cloudinary.com/duwcus2xx/image/upload/v1759414491/jayash/ecommerce/bh7czvaljqiujreprogh.jpg",
+          "https://res.cloudinary.com/duwcus2xx/image/upload/v1759414501/jayash/ecommerce/opxburrucsckg8rq7ij8.jpg",
+          "https://res.cloudinary.com/duwcus2xx/image/upload/v1759414511/jayash/ecommerce/h1vaq7jdi9yic5xjqxeo.jpg"
+        ],
+        "videos": [],
+        "_id": "68de892b6adc440da03ddd84"
+      }
+    ],
+    "stock": 0,
+    "isActive": true,
+    "isFeatured": false,
+    "order": 0,
+    "sizes": "M, XXXL, L, L, largeGdn",
+    "sizeGuide": "hahahahla hate comn",
+    "showOutOfStockBadge": false,
+    "showPreorderBadge": false,
+    "detailedDescription": "oihsjbn",
+    "shippingInfo": "okijhsb",
+    "faqs": [
+      {
+        "question": "oiuyhg",
+        "answer": "oiuhg",
+        "_id": "68de892b6adc440da03ddd85"
+      }
+    ],
+    "cityPricing": [
+      {
+        "cityName": "Cairo",
+        "governorate": "Cairo",
+        "price": 1000,
+        "shippingCost": 50,
+        "codFee": 25,
+        "isActive": true,
+        "_id": "68de892b6adc440da03ddd86"
+      }
+    ],
+    "categories": [
+      "Tops"
+    ],
+    "_id": "68de892b6adc440da03ddd83",
+    "createdAt": "2025-10-02T14:16:11.122Z",
+    "updatedAt": "2025-10-02T14:16:11.122Z",
+    "__v": 0
   }
 ]
+
+
+
+

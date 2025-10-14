@@ -110,6 +110,7 @@ const Newsletter = () => {
     }
   };
 
+  
   // Table columns definition [[memory:7694889]]
   const columns: ColumnDef<Newsletter>[] = [
     {

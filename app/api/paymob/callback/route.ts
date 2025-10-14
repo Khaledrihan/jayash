@@ -1,0 +1,169 @@
+/**
+ * API Route: Paymob Payment Callback (Webhook)
+ * POST /api/paymob/callback
+ * 
+ * This endpoint receives payment notifications from Paymob
+ * and updates the order status accordingly
+ */
+
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyPaymobHMAC, parsePaymobCallback } from '@/lib/paymob';
+import connectToDatabase from '@/lib/mongodb';
+import Order from '@/models/order';
+
+export async function POST(request: NextRequest) {
+  try {
+    console.log('📨 Received Paymob Callback/Webhook');
+
+    // Parse the callback data
+    const callbackData = await request.json();
+    
+    console.log('📦 Callback Data:', JSON.stringify(callbackData, null, 2));
+
+    // Extract HMAC from query params or body
+    const hmac = callbackData.hmac || request.nextUrl.searchParams.get('hmac');
+
+    if (!hmac) {
+      console.error('❌ HMAC not provided in callback');
+      return NextResponse.json(
+        { success: false, error: 'HMAC not provided' },
+        { status: 400 }
+      );
+    }
+
+    // Verify HMAC to ensure the callback is from Paymob
+    const isValid = verifyPaymobHMAC(callbackData.obj || callbackData, hmac);
+
+    if (!isValid) {
+      console.error('❌ Invalid HMAC - Callback may be fraudulent');
+      return NextResponse.json(
+        { success: false, error: 'Invalid HMAC signature' },
+        { status: 401 }
+      );
+    }
+
+    console.log('✅ HMAC verification passed');
+
+    // Parse callback data
+    const transactionData = parsePaymobCallback(callbackData.obj || callbackData);
+    
+    console.log('💳 Transaction Details:');
+    console.log('  - Transaction ID:', transactionData.transactionId);
+    console.log('  - Merchant Order ID:', transactionData.merchantOrderId);
+    console.log('  - Amount:', transactionData.amount, transactionData.currency);
+    console.log('  - Success:', transactionData.success);
+    console.log('  - Pending:', transactionData.pending);
+    console.log('  - Error Occurred:', transactionData.errorOccurred);
+
+    // Connect to database
+    await connectToDatabase();
+
+    // Find the order by merchant order ID (orderId)
+    const merchantOrderId = transactionData.merchantOrderId;
+    
+    if (!merchantOrderId) {
+      console.error('❌ Merchant Order ID not found in callback');
+      return NextResponse.json(
+        { success: false, error: 'Merchant Order ID not found' },
+        { status: 400 }
+      );
+    }
+
+    // Find order in database
+    const order = await Order.findOne({ orderId: merchantOrderId });
+
+    if (!order) {
+      console.error('❌ Order not found:', merchantOrderId);
+      return NextResponse.json(
+        { success: false, error: 'Order not found' },
+        { status: 404 }
+      );
+    }
+
+    console.log('📦 Found Order:', order.orderId);
+
+    // Update order based on transaction status
+    let newStatus = order.status;
+    let paymentStatus = 'pending';
+
+    if (transactionData.success && !transactionData.pending) {
+      // Payment successful
+      newStatus = 'processing'; // Or 'confirmed'
+      paymentStatus = 'paid';
+      console.log('✅ Payment Successful!');
+    } else if (transactionData.errorOccurred) {
+      // Payment failed
+      newStatus = 'payment_failed';
+      paymentStatus = 'failed';
+      console.log('❌ Payment Failed!');
+    } else if (transactionData.pending) {
+      // Payment pending
+      newStatus = 'pending_payment';
+      paymentStatus = 'pending';
+      console.log('⏳ Payment Pending...');
+    }
+
+    // Update order in database
+    order.status = newStatus;
+    order.paymentStatus = paymentStatus;
+    order.paymobTransactionId = transactionData.transactionId;
+    order.paymobTransactionData = {
+      transactionId: transactionData.transactionId,
+      amount: transactionData.amount,
+      currency: transactionData.currency,
+      success: transactionData.success,
+      pending: transactionData.pending,
+      errorOccurred: transactionData.errorOccurred,
+      paymentMethod: transactionData.paymentMethod,
+      cardType: transactionData.cardType,
+      maskedPan: transactionData.maskedPan,
+      createdAt: transactionData.createdAt,
+      callbackReceivedAt: new Date().toISOString(),
+    };
+
+    await order.save();
+
+    console.log('💾 Order updated successfully');
+    console.log('  - New Status:', newStatus);
+    console.log('  - Payment Status:', paymentStatus);
+
+    // Return success response
+    return NextResponse.json({
+      success: true,
+      message: 'Callback processed successfully',
+      orderId: order.orderId,
+      status: newStatus,
+    });
+
+  } catch (error: any) {
+    console.error('❌ Error processing Paymob callback:', error);
+    
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message || 'Failed to process callback',
+      },
+      { status: 500 }
+    );
+  }
+}
+
+// Also handle GET requests (some callbacks might be GET)
+export async function GET(request: NextRequest) {
+  console.log('📨 Received Paymob Callback via GET');
+  
+  // Extract query parameters
+  const searchParams = request.nextUrl.searchParams;
+  const callbackData: any = {};
+  
+  // Convert URL params to object
+  searchParams.forEach((value, key) => {
+    callbackData[key] = value;
+  });
+  
+  console.log('📦 Callback Data (GET):', callbackData);
+  
+  // Create a new request with the data as JSON body for processing
+  return POST(request);
+}
+

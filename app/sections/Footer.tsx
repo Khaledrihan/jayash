@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { ChevronRight, Instagram } from 'lucide-react'
-import Image from 'next/image'
-import logoImage from "@/public/images/logo-image.png"
+
 
 export default function Footer() {
+  const inputRef =useRef <HTMLInputElement>(null);
   const [email, setEmail] = useState('')
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false)
   // Loading state for form submission
@@ -16,13 +16,17 @@ export default function Footer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
+    if(inputRef.current){
+      inputRef.current.focus();
+    }
     // Check if email and privacy agreement are provided
     if (!email || !agreedToPrivacy) {
       setMessage('Please fill in your email and agree to the privacy policy')
       setMessageType('error')
       return
     }
+
 
     // Set loading state
     setIsSubmitting(true)
@@ -79,6 +83,8 @@ export default function Footer() {
               <input
                 type="email"
                 value={email}
+                ref={inputRef}
+                autoFocus
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 className="flex-1 px-0 py-3 text-sm border-0 border-b border-gray-300 focus:border-black focus:outline-none bg-transparent placeholder-gray-500"
@@ -216,7 +222,7 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-12 mt-12 border-t border-gray-100">
-          <div className="flex items-center space-x-8 mb-4 md:mb-0">
+          {/* <div className="flex items-center space-x-8 mb-4 md:mb-0">
             <Image
               src={logoImage}
               alt="JAYASH"
@@ -224,7 +230,7 @@ export default function Footer() {
               width={100}
               height={100}
             />
-          </div>
+          </div> */}
 
           <div className="text-xs text-gray-500">
             JAYASH © 2025 All Right Reserved 

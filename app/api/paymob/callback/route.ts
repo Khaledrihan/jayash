@@ -310,6 +310,7 @@ export async function POST(request: NextRequest) {
 // Also handle GET requests (some callbacks might be GET)
 export async function GET(request: NextRequest) {
   console.log('📨 Received Paymob Callback via GET');
+  console.log('🌐 Full URL:', request.url);
   
   // Extract query parameters
   const searchParams = request.nextUrl.searchParams;
@@ -322,8 +323,14 @@ export async function GET(request: NextRequest) {
   
   console.log('📦 Callback Data (GET):', callbackData);
   
-  // Create a new request with the data as JSON body for processing
-  return POST(request);
+  // Return a simple test response for GET requests
+  return NextResponse.json({
+    success: true,
+    message: 'Paymob webhook endpoint is accessible',
+    timestamp: new Date().toISOString(),
+    method: 'GET',
+    receivedParams: Object.fromEntries(searchParams)
+  });
 }
 
 

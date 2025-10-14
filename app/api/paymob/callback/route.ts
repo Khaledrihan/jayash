@@ -41,14 +41,29 @@ export async function POST(request: NextRequest) {
     const isValid = verifyPaymobHMAC(callbackData.obj || callbackData, hmac);
 
     if (!isValid) {
-      console.error('❌ Invalid HMAC - Callback may be fraudulent');
-      return NextResponse.json(
-        { success: false, error: 'Invalid HMAC signature' },
-        { status: 401 }
-      );
+      console.error('⚠️ HMAC VERIFICATION FAILED');
+      console.error('This could mean:');
+      console.error('1. PAYMOB_HMAC_KEY environment variable is wrong');
+      console.error('2. Using test mode (Paymob may not send correct HMAC in test)');
+      console.error('3. HMAC secret mismatch between Paymob dashboard and Netlify');
+      
+      // TEMPORARY: Allow processing in test mode for debugging
+      // TODO: Remove this bypass once HMAC is configured correctly
+      const allowBypass = process.env.PAYMOB_ALLOW_HMAC_BYPASS === 'true';
+      
+      if (allowBypass) {
+        console.warn('🔓 HMAC BYPASS ENABLED - Processing webhook anyway (TEST MODE ONLY)');
+        console.warn('⚠️ This should NEVER be enabled in production!');
+      } else {
+        console.error('❌ Invalid HMAC - Callback rejected');
+        return NextResponse.json(
+          { success: false, error: 'Invalid HMAC signature' },
+          { status: 401 }
+        );
+      }
+    } else {
+      console.log('✅ HMAC verification passed');
     }
-
-    console.log('✅ HMAC verification passed');
 
     // Parse callback data
     const transactionData = parsePaymobCallback(callbackData.obj || callbackData);

@@ -242,7 +242,12 @@ export function verifyPaymobHMAC(
       .update(concatenatedString)
       .digest('hex');
 
-    console.log('🔐 HMAC Verification:', calculatedHmac === receivedHmac ? 'VALID ✅' : 'INVALID ❌');
+    console.log('🔐 HMAC Verification Debug:');
+    console.log('   HMAC Secret (first 8 chars):', PAYMOB_CONFIG.hmacSecret?.substring(0, 8) + '...');
+    console.log('   Concatenated String Length:', concatenatedString.length);
+    console.log('   Calculated HMAC:', calculatedHmac);
+    console.log('   Received HMAC:', receivedHmac);
+    console.log('   Match:', calculatedHmac === receivedHmac ? 'VALID ✅' : 'INVALID ❌');
     
     return calculatedHmac === receivedHmac;
   } catch (error) {

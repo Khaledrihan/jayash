@@ -329,6 +329,7 @@ export default function CheckoutPage() {
         console.log('💳 Processing Paymob payment...');
         
         // Create a temporary order first to get orderId
+        // IMPORTANT: For Paymob, don't deduct stock yet - wait for payment confirmation
         const tempOrderData = {
           customer: {
             name: `${formData.firstName.trim()} ${formData.lastName.trim()}`,
@@ -354,12 +355,13 @@ export default function CheckoutPage() {
           totalAmount: totalWithShipping,
           subtotal: refreshedSubtotal,
           shippingCost: shippingCost,
-          codFee: 0,
+          codFee: 0, // No COD fee for online payment
           promoCode: appliedPromo ? appliedPromo.code : '',
           discountAmount: discountAmount,
-          notes: formData.notes.trim(),
+          notes: formData.notes.trim() + '\n[Paymob Payment - Stock will be deducted upon payment confirmation]',
           status: 'pending_payment',
           paymentStatus: 'pending',
+          skipStockDeduction: true, // Don't deduct stock until payment confirmed
           orderDate: new Date().toISOString()
         };
 
@@ -382,6 +384,25 @@ export default function CheckoutPage() {
 
         console.log('✅ Order created:', orderData.order.orderId);
 
+        // Prepare items array for Paymob (must include shipping and fees!)
+        const paymobItems = [
+          // Product items
+          ...state.items.map((item: any) => ({
+            name: item.name,
+            price: refreshedPrices[item.id] || item.price,
+            quantity: item.quantity,
+          })),
+          // Add shipping as a separate item (required by Paymob)
+          {
+            name: 'Shipping Fee',
+            price: shippingCost,
+            quantity: 1,
+          }
+        ];
+
+        // Add COD fee as item if applicable (Paymob doesn't charge COD for online payment)
+        // Note: COD fee should be 0 for online payments
+        
         // Create Paymob payment intention
         const paymobResponse = await fetch('/api/paymob/create-intention', {
           method: 'POST',
@@ -401,11 +422,7 @@ export default function CheckoutPage() {
               city: formData.city,
               governorate: selectedGovernorate?.governorate || ''
             },
-            items: state.items.map((item: any) => ({
-              name: item.name,
-              price: refreshedPrices[item.id] || item.price,
-              quantity: item.quantity,
-            })),
+            items: paymobItems,
           }),
         });
 

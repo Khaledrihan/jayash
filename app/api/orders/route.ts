@@ -199,9 +199,17 @@ export async function POST(request: NextRequest) {
     }
 
     // 🔥 CRITICAL: Validate and deduct stock before creating order
-    console.log('🔍 Validating and deducting stock atomically...');
+    // Skip stock deduction for Paymob orders (will be deducted after payment confirmation)
+    const shouldSkipStockDeduction = orderData.skipStockDeduction === true || orderData.paymentMethod === 'paymob';
+    
+    if (shouldSkipStockDeduction) {
+      console.log('⏭️ Skipping stock deduction for Paymob order - will deduct after payment confirmation');
+    } else {
+      console.log('🔍 Validating and deducting stock atomically...');
+    }
     
     // Validate and deduct stock for each product in the order using atomic operations
+    if (!shouldSkipStockDeduction) {
     for (const orderProduct of orderData.products) {
       const product = await Product.findById(orderProduct.productId);
       
@@ -439,8 +447,11 @@ export async function POST(request: NextRequest) {
         }
       }
     }
+    } // End of stock deduction block
 
-    console.log('✅ Stock validation and deduction completed successfully');
+    if (!shouldSkipStockDeduction) {
+      console.log('✅ Stock validation and deduction completed successfully');
+    }
 
     // Save order to database
     const savedOrder = await Order.create(newOrder);

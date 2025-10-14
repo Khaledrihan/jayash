@@ -85,11 +85,13 @@ export async function POST(request: NextRequest) {
     // Update order based on transaction status
     let newStatus = order.status;
     let paymentStatus: 'pending' | 'paid' | 'failed' = 'pending';
+    let shouldDeductStock = false;
 
     if (transactionData.success && !transactionData.pending) {
       // Payment successful
       newStatus = 'processing'; // Or 'confirmed'
       paymentStatus = 'paid';
+      shouldDeductStock = true;
       console.log('✅ Payment Successful!');
     } else if (transactionData.errorOccurred) {
       // Payment failed
@@ -101,6 +103,73 @@ export async function POST(request: NextRequest) {
       newStatus = 'pending_payment';
       paymentStatus = 'pending';
       console.log('⏳ Payment Pending...');
+    }
+
+    // Deduct stock if payment was successful and stock hasn't been deducted yet
+    if (shouldDeductStock && order.paymentStatus !== 'paid') {
+      console.log('📦 Payment confirmed - deducting stock now...');
+      
+      try {
+        const Product = (await import('../../../../models/product')).default;
+        
+        for (const orderProduct of order.products) {
+          const product = await Product.findById(orderProduct.productId);
+          
+          if (!product) {
+            console.error(`❌ Product not found: ${orderProduct.productId}`);
+            continue;
+          }
+
+          // Deduct stock based on whether product has variants
+          if (orderProduct.size || orderProduct.color) {
+            // Deduct from specific variant
+            const variantName = orderProduct.size || orderProduct.color;
+            const updateResult = await Product.findOneAndUpdate(
+              {
+                _id: product._id,
+                'variants.name': variantName,
+                'variants.stock': { $gte: orderProduct.quantity }
+              },
+              {
+                $inc: {
+                  'variants.$.stock': -orderProduct.quantity,
+                  stock: -orderProduct.quantity
+                }
+              },
+              { new: true }
+            );
+
+            if (updateResult) {
+              console.log(`✅ Deducted ${orderProduct.quantity} from variant ${variantName} of ${product.name}`);
+            } else {
+              console.error(`❌ Failed to deduct stock for variant ${variantName} of ${product.name}`);
+            }
+          } else {
+            // Deduct from main stock
+            const updateResult = await Product.findOneAndUpdate(
+              {
+                _id: product._id,
+                stock: { $gte: orderProduct.quantity }
+              },
+              {
+                $inc: { stock: -orderProduct.quantity }
+              },
+              { new: true }
+            );
+
+            if (updateResult) {
+              console.log(`✅ Deducted ${orderProduct.quantity} from ${product.name}`);
+            } else {
+              console.error(`❌ Failed to deduct stock for ${product.name}`);
+            }
+          }
+        }
+        
+        console.log('✅ Stock deduction completed after payment confirmation');
+      } catch (stockError) {
+        console.error('❌ Error deducting stock:', stockError);
+        // Don't fail the callback if stock deduction fails
+      }
     }
 
     // Update order in database

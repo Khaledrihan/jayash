@@ -316,7 +316,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error: error.message || 'Failed to process callback',
-      },
+      }, 
       { status: 500 }
     );
   }

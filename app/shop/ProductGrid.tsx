@@ -43,7 +43,7 @@ export function ProductGrid({ initialProducts = [] }: ProductGridProps) {
         {/* Loading skeleton */}
         {Array.from({ length: 8 }).map((_, index) => (
           <div key={index} className="animate-pulse">
-            <div className="bg-neutral-200 aspect-square rounded mb-4"></div>
+            <div className="bg-neutral-200 aspect-[3/4] rounded mb-4"></div>
             <div className="space-y-2">
               <div className="h-4 bg-neutral-200 rounded w-3/4"></div>
               <div className="h-4 bg-neutral-200 rounded w-1/2"></div>

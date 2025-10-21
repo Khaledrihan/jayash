@@ -5,7 +5,6 @@ import { useAnimate } from "framer-motion";
 import { useSession, signOut, signIn } from "next-auth/react";
 import { useCart } from "../../Contexts/CartContext";
 import { CartSidebar } from "../../components/CartSidebar";
-import CartFloating from "./CartFloating";
 import Image from "next/image"
 import Link from "next/link"
 import logoImage from "@/public/images/logo-image.png"
@@ -20,6 +19,7 @@ export default function Header() {
   const [navScope, navAnimate] = useAnimate();
   const [mounted, setMounted] = useState(false);
   const { data: session, status } = useSession();
+  const { state } = useCart();
 
   // Initialize
   useEffect(() => {
@@ -344,8 +344,8 @@ export default function Header() {
 
           {/* Right Actions - Mobile: Account only, Desktop: Search + Login */}
           <div className="flex items-center space-x-0 flex-1 justify-end">
-            {/* Mobile Account Only */}
-            <div className="lg:hidden flex items-center">
+            {/* Mobile Account & Cart */}
+            <div className="lg:hidden flex items-center space-x-2">
               {/* Mobile Account/Auth */}
               {session ? (
                 <div className="flex items-center space-x-1">
@@ -371,6 +371,18 @@ export default function Header() {
                Sign In
                 </button>
               )}
+              
+              {/* Mobile Shopping Bag */}
+              <button
+                className="relative text-sm text-black hover:opacity-70 transition-colors duration-300 hover:bg-gray-100 rounded px-2 py-1 cursor-pointer"
+                onClick={() => setCartSidebarOpen(true)}
+                aria-label="Shopping bag"
+              >
+                Shopping Bag
+                {state.itemCount > 0 && (
+                  <span className="ml-1">({state.itemCount})</span>
+                )}
+              </button>
             </div>
             
             {/* Desktop Actions */}
@@ -382,6 +394,19 @@ export default function Header() {
                  aria-label="Search products"
                >
                  Search
+                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+               </button>
+               
+               {/* Desktop Shopping Bag */}
+               <button
+                 className="relative text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap group cursor-pointer flex items-center gap-1"
+                 onClick={() => setCartSidebarOpen(true)}
+                 aria-label="Shopping bag"
+               >
+                 <span className="relative">Shopping Bag</span>
+                 {state.itemCount > 0 && (
+                   <span className="text-xs">({state.itemCount})</span>
+                 )}
                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
                </button>
                
@@ -416,9 +441,6 @@ export default function Header() {
         </div>
         
       </header>
-      
-      {/* Floating Cart Button */}
-      <CartFloating onCartClick={() => setCartSidebarOpen(true)} />
       
       {/* Cart Sidebar */}
       <CartSidebar 

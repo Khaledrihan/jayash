@@ -53,7 +53,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className="group cursor-pointer" onClick={handleProductClick}>
-      <div className="relative mb-4 bg-neutral-100 aspect-square overflow-hidden">
+      <div className="relative mb-4 bg-white aspect-[3/4] overflow-hidden flex items-center justify-center">
         {status && (
           <div className="absolute top-3 left-3 z-10">
             <Badge
@@ -69,7 +69,7 @@ export function ProductCard({ product }: ProductCardProps) {
           src={product.mainImage}
           alt={product.name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          className="object-contain group-hover:scale-105 transition-transform duration-300"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
         />
       </div>

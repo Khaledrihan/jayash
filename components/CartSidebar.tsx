@@ -71,7 +71,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
         <>
           {/* Backdrop */}
           <motion.div
-            className="fixed inset-0 bg-black/50 z-50"
+            className="fixed inset-0 bg-black/50 z-[10000]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -80,7 +80,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
 
           {/* Desktop Sidebar */}
           <motion.div
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-xl z-50 hidden lg:block"
+            className="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-xl z-[10001] hidden lg:block"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -215,7 +215,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
 
           {/* Mobile Fullscreen */}
           <motion.div
-            className="fixed inset-0 bg-white z-50 lg:hidden"
+            className="fixed inset-0 bg-white z-[10001] lg:hidden"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}

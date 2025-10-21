@@ -5,6 +5,10 @@ import dbConnect from '../../../lib/mongodb';
 import Product from '../../../models/product';
 import { apiCache } from '../../../lib/cache';
 
+// Configure route for optimal performance
+export const dynamic = 'force-dynamic'; // Allow dynamic rendering
+export const revalidate = 60; // Revalidate every 60 seconds
+
 // File path for storing products (fallback only)
 const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
 
@@ -20,12 +24,15 @@ export async function GET(request: NextRequest) {
     const cachedProducts = apiCache.get<any[]>(cacheKey);
     if (cachedProducts && Array.isArray(cachedProducts)) {
       console.log('⚡ LIGHTNING FAST: Products served from cache!');
-      return NextResponse.json({
+      const response = NextResponse.json({
         success: true,
         products: cachedProducts,
         count: cachedProducts.length,
         cached: true
       });
+      // Add cache headers for browser caching
+      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+      return response;
     }
 
     console.log('🛍️ Cache miss - fetching from MongoDB...');
@@ -55,15 +62,18 @@ export async function GET(request: NextRequest) {
         console.log(`📦 Product: ${product.name}, Categories: ${product.categories}, IsActive: ${product.isActive}`);
       });
 
-      // ⚡ CACHE IT: Store for 30 seconds for fast updates while maintaining performance
-      apiCache.set(cacheKey, activeProducts, 3000); // 3 second cache for faster updates
+      // ⚡ CACHE IT: Store for 60 seconds for optimal performance
+      apiCache.set(cacheKey, activeProducts, 60000); // 60 second cache for better performance
 
-      return NextResponse.json({
+      const response = NextResponse.json({
         success: true,
         products: activeProducts,
         count: activeProducts.length,
         cached: false
       });
+      // Add cache headers for browser caching
+      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+      return response;
 
     } catch (mongoError) {
       console.error('❌ MongoDB error, using JSON fallback:', mongoError);

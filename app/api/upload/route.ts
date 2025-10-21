@@ -59,11 +59,11 @@ export async function POST(request: NextRequest) {
     });
 
     // Check file size limits (serverless functions have limits)
-    if (fileSizeMB > 10) { // 10MB limit for server uploads
+    if (fileSizeMB > 100) { // 100MB limit for server uploads
       return NextResponse.json(
         { 
           success: false, 
-          error: `File too large (${fileSizeMB.toFixed(1)}MB). Server uploads limited to 10MB. For videos, please configure Cloudinary direct uploads.`,
+          error: `File too large (${fileSizeMB.toFixed(1)}MB). Server uploads limited to 100MB. For videos, please configure Cloudinary direct uploads.`,
           details: 'Check CLOUDINARY_SETUP.md for configuration instructions'
         },
         { status: 413 }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Warn about video uploads via server
-    if (isVideo && fileSizeMB > 5) {
+    if (isVideo && fileSizeMB > 50) {
       console.warn('⚠️ Large video uploaded via server route - recommend Cloudinary direct upload');
     }
 

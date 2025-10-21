@@ -50,8 +50,8 @@ const ProductDetail = () => {
       try {
         console.log('🔍 Fetching product details for ID:', params.id);
         
-        // Fetch current product with cache-busting to get latest prices
-        const productResponse = await fetch(`/api/products/${params.id}?t=${Date.now()}`);
+        // Fetch current product (browser will cache via API Cache-Control headers)
+        const productResponse = await fetch(`/api/products/${params.id}`);
         
         if (productResponse.ok) {
           const productData = await productResponse.json();
@@ -82,39 +82,16 @@ const ProductDetail = () => {
           router.push('/');
         }
 
-        // Fetch all products (regular + featured) for the equipment section
+        // Fetch all products for the "Complete the Look" section (browser will cache)
         console.log('🛍️ Fetching all products for equipment section...');
         const allProductsResponse = await fetch('/api/products');
-        const featuredProductsResponse = await fetch('/api/products?featured=true');
 
         if (allProductsResponse.ok) {
           const allProductsData = await allProductsResponse.json();
-          const featuredProductsData = featuredProductsResponse.ok ? await featuredProductsResponse.json() : { products: [] };
-
-          console.log('📦 Regular products fetched:', allProductsData.products?.length || 0);
-          console.log('⭐ Featured products fetched:', featuredProductsData.products?.length || 0);
-
-          // Combine regular and featured products, removing duplicates
-          const regularProducts = allProductsData.products || [];
-          const featuredProducts = featuredProductsData.products || [];
-
-          // Create a map to avoid duplicates
-          const productMap = new Map();
-
-          // Add regular products
-          regularProducts.forEach((product: Product) => {
-            productMap.set(product._id, product);
-          });
-
-          // Add featured products (will override if duplicate)
-          featuredProducts.forEach((product: Product) => {
-            productMap.set(product._id, product);
-          });
-
-          // Convert back to array
-          const combinedProducts = Array.from(productMap.values());
-          console.log('🔄 Combined products total:', combinedProducts.length);
-          setAllProducts(combinedProducts);
+          const allProducts = allProductsData.products || [];
+          
+          console.log('📦 Products fetched:', allProducts.length);
+          setAllProducts(allProducts);
         }
       } catch (error) {
         console.error('❌ Error fetching data:', error);

@@ -17,6 +17,18 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  // Configure API route body size limit to support large file uploads (100MB)
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '100mb',
+    },
+  },
+  // For API routes (Pages Router style)
+  api: {
+    bodyParser: {
+      sizeLimit: '100mb',
+    },
+  } as any,
 };
 
 export default nextConfig;

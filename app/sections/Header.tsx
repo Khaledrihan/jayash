@@ -1,19 +1,19 @@
 'use client'
 
 import Image from "next/image"
-import headerImage from "@/public/images/header-image.jpg"
+import anotherImage from "@/public/images/another-image.jpg"
 import Link from "next/link"
 
-export default function HeaderSection() {
+export default function anotherSection() {
   return (
     <section className="relative w-full pt-16 sm:pt-20 lg:pt-0">
       {/* Container with balanced gutters for laptop */}
       <div className="max-w-[1400px] lg:mt-30 mx-auto px-8 lg:px-12 xl:px-16">
         <div className="relative h-[60vh] sm:h-[65vh] lg:h-[100vh]">
-          {/* Header Image - Balanced with side spaces */}
+          {/* another Image - Balanced with side spaces */}
           <Image
-            src={headerImage}
-            alt="Header Image"
+            src={anotherImage}
+            alt="another Image"
             fill
             className="object-contain"
           />

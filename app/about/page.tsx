@@ -34,7 +34,6 @@ const useCounter = (end: number, duration = 5000, shouldStart = false) => {
 };
 
 const AboutPage = () => {
-  const [showLoader, setShowLoader] = useState(true);
   const [startCounting, setStartCounting] = useState(false);
   const statsRef = React.useRef(null);
   const isStatsInView = useInView(statsRef, { once: true, amount: 0.3 });
@@ -46,19 +45,11 @@ const AboutPage = () => {
 
   // Start counting when stats come into view
   useEffect(() => {
-    if (isStatsInView && !showLoader && !hasStarted) {
+    if (isStatsInView && !hasStarted) {
       setStartCounting(true);
       setHasStarted(true);
     }
-  }, [isStatsInView, showLoader, hasStarted]);
-
-  const handleLoaderComplete = () => {
-    setShowLoader(false);
-    // Start counting with a small delay after loader completes as fallback
-    setTimeout(() => {
-      setStartCounting(true);
-    }, 500);
-  };
+  }, [isStatsInView, hasStarted]);
 
   
 
@@ -103,17 +94,10 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Who's JAYASH?
+             About JAYASH
             </motion.h1>
             
-            <motion.h2 
-              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-            Who's the designer?
-            </motion.h2>
+            
             
             <motion.div 
               className="max-w-4xl mx-auto mb-8 lg:mb-12 px-4"
@@ -134,6 +118,14 @@ beauty of precision.
 
               </p>
             </motion.div>
+            <motion.h2 
+              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+            About the designer
+            </motion.h2>
             <motion.div 
               className="max-w-4xl mx-auto mb-8 lg:mb-12 px-4"
               initial={{ opacity: 0, y: 30 }}
@@ -154,31 +146,7 @@ precision, and emotion — pieces that speak softly yet leave a lasting impressi
             </motion.div>
           </div>
 
-          {/* Video Section */}
-          <motion.div 
-            className="w-full max-w-6xl mx-auto px-0 lg:px-4 mb-12 lg:mb-20"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-          >
-            <div className="relative aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/9] overflow-hidden shadow-2xl rounded-lg">
-              <video
-                className="w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls={false}
-                preload="auto"
-              >
-                <source src="/videos/about.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-              
-              {/* Video Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-transparent pointer-events-none"></div>
-            </div>
-          </motion.div>
+        
         </div>
       </section>
       </div>

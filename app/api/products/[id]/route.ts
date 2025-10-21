@@ -5,6 +5,10 @@ import { productCache } from '../../../../lib/cache';
 import { promises as fs } from 'fs';
 import path from 'path';
 
+// Configure route for optimal performance
+export const dynamic = 'force-dynamic';
+export const revalidate = 60; // Revalidate every 60 seconds
+
 // GET - Fetch single product by ID
 export async function GET(
   request: NextRequest,
@@ -19,11 +23,14 @@ export async function GET(
     const cachedProduct = productCache.get<any>(cacheKey);
     if (cachedProduct) {
       console.log('⚡ LIGHTNING FAST: Product served from cache!');
-      return NextResponse.json({
+      const response = NextResponse.json({
         success: true,
         product: cachedProduct,
         cached: true
       });
+      // Add aggressive cache headers for browser caching
+      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+      return response;
     }
     
     console.log('🔍 Cache miss, fetching from DB:', productId);
@@ -50,11 +57,14 @@ export async function GET(
       
       console.log('✅ Product cached for ultra-fast future requests:', (product as any).name);
       
-      return NextResponse.json({
+      const response = NextResponse.json({
         success: true,
         product: product,
         cached: false
       });
+      // Add aggressive cache headers for browser caching
+      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+      return response;
       
     } catch (mongoError) {
       console.error('❌ MongoDB error, using file fallback for product detail:', mongoError);

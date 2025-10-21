@@ -5,7 +5,6 @@ import { ChevronRight, Instagram } from 'lucide-react'
 
 
 export default function Footer() {
-  const inputRef =useRef <HTMLInputElement>(null);
   const [email, setEmail] = useState('')
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false)
   // Loading state for form submission
@@ -17,9 +16,7 @@ export default function Footer() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    if(inputRef.current){
-      inputRef.current.focus();
-    }
+    
     // Check if email and privacy agreement are provided
     if (!email || !agreedToPrivacy) {
       setMessage('Please fill in your email and agree to the privacy policy')
@@ -83,8 +80,6 @@ export default function Footer() {
               <input
                 type="email"
                 value={email}
-                ref={inputRef}
-                autoFocus
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 className="flex-1 px-0 py-3 text-sm border-0 border-b border-gray-300 focus:border-black focus:outline-none bg-transparent placeholder-gray-500"

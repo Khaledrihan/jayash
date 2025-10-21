@@ -3,12 +3,16 @@ import Nav from "../sections/Nav";
 import Footer from "../sections/Footer";
 import { ShopWithControls } from "./ShopWithControls";
 
-// Server-side data fetching
+// Configure route for optimal performance
+export const dynamic = 'force-dynamic';
+export const revalidate = 60; // Revalidate every 60 seconds
+
+// Server-side data fetching with optimized caching
 async function getProducts(): Promise<Product[]> {
   try {
     const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
     const response = await fetch(`${baseUrl}/api/products`, {
-      cache: 'no-store', // Always fetch fresh data
+      next: { revalidate: 60 }, // Cache for 60 seconds, then revalidate in background
     });
 
     if (!response.ok) {

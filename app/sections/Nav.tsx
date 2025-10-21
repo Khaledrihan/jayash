@@ -397,18 +397,7 @@ export default function Header() {
                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
                </button>
                
-               {/* Desktop Shopping Bag */}
-               <button
-                 className="relative text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap group cursor-pointer flex items-center gap-1"
-                 onClick={() => setCartSidebarOpen(true)}
-                 aria-label="Shopping bag"
-               >
-                 <span className="relative">Shopping Bag</span>
-                 {state.itemCount > 0 && (
-                   <span className="text-xs">({state.itemCount})</span>
-                 )}
-                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-               </button>
+             
                
                {/* Desktop Account/Auth */}
                {session ? (
@@ -435,7 +424,20 @@ export default function Header() {
                 Sign In
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
                  </button>
+                 
                )}
+                 {/* Desktop Shopping Bag */}
+                 <button
+                 className="relative text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap group cursor-pointer flex items-center gap-1"
+                 onClick={() => setCartSidebarOpen(true)}
+                 aria-label="Shopping bag"
+               >
+                 <span className="relative">Shopping Bag</span>
+                 {state.itemCount > 0 && (
+                   <span className="text-xs">({state.itemCount})</span>
+                 )}
+                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+               </button>
             </div>
           </div>
         </div>

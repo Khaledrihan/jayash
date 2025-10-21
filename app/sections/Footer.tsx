@@ -67,70 +67,10 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="bg-white border-t border-gray-100">
-      {/* Newsletter Section */}
+    <footer id="footer" className="bg-white border-t border-gray-100 mt-20">
+      {/* Footer Links */}
       <div className="max-w-6xl mx-auto px-6 py-16 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl font-normal text-black mb-8 tracking-wide">
-            Subscribe to our Newsletter
-          </h2>
-
-          <form onSubmit={handleSubmit} className="max-w-md mx-auto">
-            <div className="flex">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
-                className="flex-1 px-0 py-3 text-sm border-0 border-b border-gray-300 focus:border-black focus:outline-none bg-transparent placeholder-gray-500"
-                required
-                suppressHydrationWarning
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="ml-4 p-3 hover:opacity-70 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
-                aria-label="Subscribe"
-                suppressHydrationWarning
-              >
-                {isSubmitting ? (
-                  <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <ChevronRight className="w-4 h-4 text-black" strokeWidth={1} />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-start mt-6 text-xs text-gray-600">
-              <input
-                type="checkbox"
-                id="privacy"
-                checked={agreedToPrivacy}
-                onChange={(e) => setAgreedToPrivacy(e.target.checked)}
-                className="mt-1 mr-2 w-3 h-3"
-                required
-              />
-              <label htmlFor="privacy" className="text-left leading-relaxed">
-                I have read and understood the{' '}
-                <a href="/privacy" className="underline hover:no-underline">
-                  Privacy Policy
-                </a>
-              </label>
-            </div>
-
-            {/* Message display for success/error feedback */}
-            {message && (
-              <div className={`mt-4 text-center text-sm ${
-                messageType === 'success' ? 'text-green-600' : 'text-red-600'
-              }`}>
-                {message}
-              </div>
-            )}
-          </form>
-        </div>
-
-        {/* Footer Links */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pt-12 border-t border-gray-100">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Column 1 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
@@ -197,21 +137,62 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 - Multi-Currency/Country Selection */}
+          {/* Column 4 - Newsletter */}
           <div>
-            <div className="space-y-4">
-              <div>
-                <label className="text-xs text-gray-500 uppercase tracking-wider block mb-2">
-                  Multi-Currency Support:
-                </label>
-                <div className="text-sm text-gray-400 py-2 border-b border-gray-300">
-                  Coming Soon
-                </div>
-                <p className="text-xs text-gray-400 mt-2">
-                  USD & EGP currency options will be available soon
-                </p>
+            <h3 className="text-sm font-medium text-black mb-4">Subscribe to our Newsletter</h3>
+            
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="flex">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="flex-1 px-0 py-2 text-xs border-0 border-b border-gray-300 focus:border-black focus:outline-none bg-transparent placeholder-gray-500"
+                  required
+                  suppressHydrationWarning
+                />
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="ml-2 p-2 hover:opacity-70 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  aria-label="Subscribe"
+                  suppressHydrationWarning
+                >
+                  {isSubmitting ? (
+                    <div className="w-3 h-3 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <ChevronRight className="w-3 h-3 text-black" strokeWidth={1} />
+                  )}
+                </button>
               </div>
-            </div>
+
+              <div className="flex items-start text-xs text-gray-600">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  checked={agreedToPrivacy}
+                  onChange={(e) => setAgreedToPrivacy(e.target.checked)}
+                  className="mt-1 mr-2 w-3 h-3"
+                  required
+                />
+                <label htmlFor="privacy" className="text-left leading-relaxed">
+                  I agree to the{' '}
+                  <a href="/privacy" className="underline hover:no-underline">
+                    Privacy Policy
+                  </a>
+                </label>
+              </div>
+
+              {/* Message display for success/error feedback */}
+              {message && (
+                <div className={`text-xs ${
+                  messageType === 'success' ? 'text-green-600' : 'text-red-600'
+                }`}>
+                  {message}
+                </div>
+              )}
+            </form>
           </div>
         </div>
 

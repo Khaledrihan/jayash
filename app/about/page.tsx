@@ -84,7 +84,7 @@ const AboutPage = () => {
           {/* Hero Text */}
           <div className="text-center mb-8 lg:mb-16 w-full">
             <motion.h1 
-              className="text-4xl sm:text-5xl md:text-5xl lg:text-8xl xl:text-9xl font-black uppercase leading-none mb-4 lg:mb-8 w-full"
+              className="text-2xl sm:text-2xl md:text-2xl lg:text-2xl xl:text-2xl font-black uppercase leading-none mb-4 lg:mb-8 w-full"
               style={{ 
                 letterSpacing: '0.1em',
                 wordBreak: 'keep-all',
@@ -119,7 +119,7 @@ beauty of precision.
               </p>
             </motion.div>
             <motion.h2 
-              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
+              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-2xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}

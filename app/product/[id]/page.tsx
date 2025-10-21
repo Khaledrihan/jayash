@@ -631,10 +631,17 @@ const ProductDetail = () => {
                           {formatPrice(relatedProduct.price)}
                         </p>
                         
-                        {/* Stock Status */}
-                        {relatedProduct.stock <= 0 && (
-                          <p className="text-xs text-gray-500 italic">Sold Out</p>
-                        )}
+                        {/* Stock Status - Check variants first, then main stock */}
+                        {(() => {
+                          // Calculate total stock: if product has variants, sum their stock, otherwise use main stock
+                          const totalStock = relatedProduct.variants && relatedProduct.variants.length > 0
+                            ? relatedProduct.variants.reduce((sum, variant) => sum + (variant.stock || 0), 0)
+                            : relatedProduct.stock || 0;
+                          
+                          return totalStock <= 0 && (
+                            <p className="text-xs text-gray-500 italic">Sold Out</p>
+                          );
+                        })()}
                         
                         {/* Color Variants */}
                         {relatedProduct.variants && relatedProduct.variants.length > 0 && (

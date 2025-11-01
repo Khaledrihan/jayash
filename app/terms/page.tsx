@@ -17,33 +17,65 @@ const ThankYouPage = () => {
           
           <div className="max-w-2xl mx-auto space-y-6 text-black  transition-colors duration-300">
             <p>
-            Governing Law & Jurisdiction
-   These terms are governed by Egyptian law, and any disputes shall be brought before the courts of Cairo.
+            Effective Date: October 2025 <br/>
 <br />
-2. Who May Use the Site
-   The site is open to all visitors aged 12 and above.
-   <br />
-3. Customer Responsibilities
+Welcome to ja-yash.com. The Site is owned and operated by Jayash. By accessing or using this Site,
+you agree to the following terms and conditions. Please read them carefully before using or making a
+purchase. <br/>
+<br/>
+1. General Terms <br/>
 
-    Provide *accurate information* when registering and placing orders.
-    Ensure *payment for all purchases.
+By using our Site, you agree to these Terms of Use and all applicable laws. If you do not agree, please do
+not use the site. We may update or modify these Terms at any time without prior notice. Continued use of
+the Site after changes means you accept those revisions. <br/>
+
     <br />
-4. JAYASH'S Rights
+2. Eligibility <br/>
 
-    Modify prices at any time.
-    Discontinue products or services without prior notice.
-    Update or change any policy as needed.
+You must be at least 16 years old to make a purchase on our site. By placing an order, you confirm that
+all information provided is accurate and complete. <br/>
     <br />
-5. Intellectual Property
-   All text, images, logos, and other content on the site are proprietary to JAYASH and may not be used without prior written permission.
-<br />
-6. Limitation of Liability
-   JAYASH is not liable for any direct or indirect damages arising from use of the site or products, except as provided for in the Returns Policy.
-<br />
-7. Dispute Resolution
-   We strive to resolve any disputes amicably through negotiation. If this fails, parties may seek alternative dispute resolution or arbitration under Egyptian law.
+3.  Products and Availability <br/>
 
+All products on ja-yash.com are subject to availability. We reserve the right to modify, limit, or discontinue
+items at any time without notice. Prices are displayed in the currency indicated on the Site and may
+change without notice. <br/>
+<br />
+4. Orders and Payments <br/>
+When you place an order, you agree to provide accurate billing, shipping, and payment details. Orders
+are subject to confirmation and acceptance. Jayash reserves the right to cancel or refuse any order at our
+discretion, including for suspected fraud or unauthorized activity. <br/>
+<br />
+5.  Shipping and Returns<br/>
+We offer international shipping. Delivery times and costs vary by region and are displayed during
+checkout.
+For information on returns, please refer to our Return Policy available on the Site. <br/>
 
+<br />
+6. Intellectual Property<br/>
+All content on this Site—including designs, images, logos, text, graphics, and photography—is the
+property of Jayash and protected under international copyright and trademark laws. You may not
+reproduce, distribute, or use any material from the Site without our prior written consent. <br/>
+<br />
+
+<br />
+7. User Account<br/>
+If you create an account on ja-yash.com, you are responsible for maintaining its confidentiality and for all
+activity under your credentials. We reserve the right to suspend or terminate accounts that violate these
+Terms or involve fraudulent behavior.<br/>
+
+<br />
+8. Limitation of Liability<br/>
+While we strive to ensure accuracy and reliability, Jayash is not responsible for any indirect, incidental, or
+consequential damages arising from the use or inability to use our Site or products.<br/>
+<br />
+9. Govering Law<br/>
+These Terms are governed by and construed in accordance with the laws of Egypt, without regard to
+conflict of law principles.<br/>
+<br />
+10.Contact<br/>
+For any questions about these Terms, please contact our customer care team at:
+support@ja-yash.com.<br/>
             </p>
             
          

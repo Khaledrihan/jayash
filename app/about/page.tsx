@@ -108,11 +108,13 @@ const AboutPage = () => {
               <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80">
               Jayash is a luxury fashion house redefining contemporary modestwear through a bold,
 avant-garde lens. Founded by Jana Yamani Shehstawi, the brand stands at the intersection of
-art and design—where form, texture, and restraint meet to create timeless expression.{" "}
-                <span className="text-black font-semibold">Each piece is hand-tailored by skilled artisans</span> - , crafted with precision, intention, and individuality.
+art and design—where form, texture, and restraint meet to create timeless expression.
+<br />
+Each piece is hand-tailored by skilled artisans, crafted with precision, intention, and individuality.
 Produced in limited editions of twenty, every garment bears an engraved number on its label—a
 mark of authenticity and rarity. Once released, a design is never reproduced, preserving the
 integrity and exclusivity of every creation.
+<br />
 Jayash is not just worn—it is experienced. A study in quiet power, refined rebellion, and the
 beauty of precision.
 
@@ -136,9 +138,11 @@ beauty of precision.
               Jana is an Egyptian designer whose vision is shaped by the duality of her heritage and her
 years spent in Europe. It was there that her curiosity for fashion evolved into a lifelong pursuit of
 design, leading her to study the craft and refine her artistic voice{" "}
-                <span className="text-black font-semibold">After winning the Concept Award at the Paloma Fashion Show in Barcelona,</span> Jana set out to
+<br />
+                Jana set out to
 create a brand that reflects the dialogue between cultures — merging the depth and modesty of
 her Egyptian roots with the progressive, avant-garde sensibility of European fashion.
+<br />
 Through Jayash, she translates her experiences into garments that embody authenticity,
 precision, and emotion — pieces that speak softly yet leave a lasting impression.
 

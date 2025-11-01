@@ -12,65 +12,116 @@ const ThankYouPage = () => {
     <>
       <Nav />
       <main className="min-h-screen bg-white pt-20 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black transition-colors duration-300">LEGAL & POLICY</h1>
+        <div className="max-w-7xl mx-auto px-4 py-16 ">
+          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black transition-colors duration-300 text-center">LEGAL & POLICY</h1>
           
           <div className="max-w-2xl mx-auto space-y-6 text-black transition-colors duration-300">
-            <p>
-            Legal & Policy
-            Jayash  respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, store, and protect your data when you visit or interact with our website and services.
- 
-  <br />
-<br />
-1. Information We Collect
-We may collect personal information including, but not limited to: name, email address, phone number, payment details, and other information necessary to provide our services or improve your experience.
-  <br />
-2. Use of Your Information
-Your data is used solely to:
-
-Process and fulfill your orders
-
-Communicate with you regarding your account, orders, or inquiries
-
-Improve our services and website functionality
-
-Comply with legal obligations
-<br />
-3. Data Protection
-Jayash implements strict security measures to protect your personal information from unauthorized access, disclosure, or alteration
-<br />
-4. Sharing of Information
-We do not sell, trade, or rent your personal information to third parties. We may share data with trusted service providers strictly for operational purposes, under confidentiality agreements.
-<br />
-5. Your Rights
-You have the right to access, correct, or request deletion of your personal information at any time by contacting us at <a href="mailto:JAYASH@gmail.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">JAYASH@gmail.com</a>
-<br />
-
-6. Cookies and Tracking
-Our website may use cookies and similar technologies to enhance your browsing experience. You can manage your cookie preferences in your browser settings.
-<br/>
-7. Changes to this Policy
-We may update this policy periodically. Continued use of our services indicates your acceptance of any changes.
+            {/* Intro paragraph - centered */}
+            <p className='text-center'>
+            
+              <br /><br />
+              Jayash values your privacy and is committed to protecting your personal information. This Privacy Policy
+              explains how we collect, use, and safeguard information when you visit our website ja-yash.com (the
+              "Site") or interact with us online
             </p>
             
-         
-       
+            {/* Section 1 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">1. Information We Collect:</h3>
+              <p className="text-center">
+              We collect information you provide directly to us, such as when you:<br/> ● Create an account
+<br/>● Place an order
+<br/>● Subscribe to our newsletter
+<br/>● Contact our customer care team 
+<br/> This may include your name, email address, shipping and billing details, and payment information.
+We also collect certain technical information automatically, including your IP address, browser type, and
+usage data, to help us improve our Site’s performance and user experience.
+              </p>
+            </div>
+             {/* Section 2 */}
+             <div className="space-y-2">
+              <h3 className="text-left font-medium">2. How We Use Your Information
+              </h3>
+              <p className="text-center">
+              Your information is used to:
+              <br/> ● Process and fulfill orders
+
+<br/>● Communicate with you about purchases and updates
+<br/>● Improve our website and services
+<br/>● Send marketing communications (only with your consent)
+<br />●  Comply with legal obligations and prevent fraud
+ 
+<br/> 
+              </p>
+            </div>
             
-            {/* Navigation buttons */}
            
-            <p>
-            You agree to use our website for lawful purposes only. Any misuse, including fraud, unauthorized access, or infringement of intellectual property, is strictly prohibited.            </p>
-            <p className="text-sm">
+            
+            {/* Section 3 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">3.  Sharing Your Information
+              </h3>
+              <p className="text-center">
+              We do not sell your personal data. We only share information with trusted service providers who help us
+operate our website, process payments, and deliver orders—always under strict confidentiality
+agreements.
+              </p>
+            </div>
+            
+            {/* Section 4 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">4. International Access
+              </h3>
+              <p className="text-center">
+              As Jayash serves a global audience, your information may be processed in different countries.
+Regardless of location, we apply the same level of care and protection to your data.
+              </p>
+            </div>
+            
+            {/* Section 5 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">5.Data Security</h3>
+              <p className="text-center">
+              We use industry-standard measures to protect your information from unauthorized access, misuse, or
+              disclosure. However, no system is entirely secure, and you share your information at your own risk.              </p>
+            </div>
+            
+            {/* Section 6 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">6. Your Rights</h3>
+              <p className="text-center">
+              You have the right to access, correct, or delete your personal data at any time. To make a request or
+update your preferences, contact us at customercar@ja-yash.com. You may also unsubscribe from our
+communications at any time.
+              </p>
+            </div>
+            
+            {/* Section 7 */}
+            <div className="space-y-2">
+              <h3 className="text-left font-medium">7. Changes to this Policy</h3>
+              <p className="text-center">
+                We may update this policy periodically. Continued use of our services indicates your acceptance of any changes.
+              </p>
+            </div>
+            
+            {/* Additional paragraphs - centered */}
+            <p className="text-center">
+              You agree to use our website for lawful purposes only. Any misuse, including fraud, unauthorized access, or infringement of intellectual property, is strictly prohibited.
+            </p>
+            
+            <p className="text-sm text-center">
               If you have any questions, feel free to contact us.
             </p>
           </div>
 
-          <Link 
-            href="/"
-            className="inline-block mt-12 px-8 py-4 bg-black text-white hover:bg-gray-900 transition-colors duration-300"
-          >
-            Back to Home
-          </Link>
+          <div className="text-center mt-12">
+            <Link 
+              href="/"
+              className="inline-block px-8 py-4 bg-black text-white hover:bg-gray-900 transition-colors duration-300"
+            >
+              Back to Home
+            </Link>
+          </div>
         </div>
         <Footer />
       </main>

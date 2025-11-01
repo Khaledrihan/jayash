@@ -76,7 +76,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
                 <a href="/about" className="hover:text-black transition-colors">
-                  About the Brand
+                  About
                 </a>
               </li>
               
@@ -86,9 +86,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://instagram.com/jayash.official" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
+                <a href="https://instagram.com/ja.ya.sh" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
                   <Instagram className="w-4 h-4 mr-2" strokeWidth={1} />
-                  Instagram
+                 Social
                 </a>
               </li>
             </ul>

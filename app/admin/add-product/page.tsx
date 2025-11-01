@@ -218,7 +218,7 @@ const AddProductPage = () => {
                   <label className="block text-sm font-medium text-black mb-3">Product Categories</label>
                   <p className="text-xs text-gray-500 mb-4">Select which categories this product belongs to</p>
                   <div className="grid grid-cols-2 gap-3">
-                    {['Trousers', 'Outerwear', 'Skirts', 'Tops'].map((category) => (
+                    {['New Arrivals', 'Outerwear', 'Jackets', 'Sweatshirts', 'Tops', 'Dresses', 'Skirts', 'Pants & Shorts'].map((category) => (
                       <label
                         key={category}
                         className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors"

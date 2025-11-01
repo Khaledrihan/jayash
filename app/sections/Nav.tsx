@@ -18,6 +18,10 @@ export default function Header() {
   const [isSearching, setIsSearching] = useState(false);
   const [navScope, navAnimate] = useAnimate();
   const [mounted, setMounted] = useState(false);
+  const [shopDropdownOpen, setShopDropdownOpen] = useState(false);
+  const [mobileShopOpen, setMobileShopOpen] = useState(false);
+  const [mobileReadyToWearOpen, setMobileReadyToWearOpen] = useState(false);
+  const [dropdownCloseTimer, setDropdownCloseTimer] = useState<NodeJS.Timeout | null>(null);
   const { data: session, status } = useSession();
   const { state } = useCart();
 
@@ -25,6 +29,15 @@ export default function Header() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (dropdownCloseTimer) {
+        clearTimeout(dropdownCloseTimer);
+      }
+    };
+  }, [dropdownCloseTimer]);
 
   // Handle dynamic styling after mount to prevent hydration mismatch
   useEffect(() => {
@@ -123,6 +136,8 @@ export default function Header() {
   const handleClickMobileNavItem = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setIsOpen(false);
+    setMobileShopOpen(false);
+    setMobileReadyToWearOpen(false);
     const url = new URL(e.currentTarget.href);
 
     if (typeof window === 'undefined') return;
@@ -152,6 +167,27 @@ export default function Header() {
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
+    // Reset mobile dropdowns when closing menu
+    if (isOpen) {
+      setMobileShopOpen(false);
+      setMobileReadyToWearOpen(false);
+    }
+  };
+
+  // Handle shop dropdown with delay
+  const handleShopMouseEnter = () => {
+    if (dropdownCloseTimer) {
+      clearTimeout(dropdownCloseTimer);
+      setDropdownCloseTimer(null);
+    }
+    setShopDropdownOpen(true);
+  };
+
+  const handleShopMouseLeave = () => {
+    const timer = setTimeout(() => {
+      setShopDropdownOpen(false);
+    }, 300); // 300ms delay before closing
+    setDropdownCloseTimer(timer);
   };
 
   // Search functionality
@@ -247,7 +283,7 @@ export default function Header() {
             </div>
           </Link>
           <Link
-            href="/shop"
+            href="/collections"
             className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
             data-nav-item="true"
             onClick={handleClickMobileNavItem}
@@ -259,19 +295,165 @@ export default function Header() {
               </span>
             </div>
           </Link>
-          <Link
-            href="/shop"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
-            data-nav-item="true"
-            onClick={handleClickMobileNavItem}
-          >
-            <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
-              <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
-              <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
-              Shop
-              </span>
-            </div>
-          </Link>
+          
+          {/* Shop - Collapsible Menu */}
+          <div className="border-t border-gray-300 opacity-0 -translate-x-8" data-nav-item="true">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setMobileShopOpen(!mobileShopOpen);
+              }}
+              className="text-black py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center"
+            >
+              <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center relative">
+                <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
+                <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
+                  Shop
+                </span>
+                <span className="absolute right-8 text-2xl transition-transform duration-300" style={{ transform: mobileShopOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
+                  +
+                </span>
+              </div>
+            </button>
+            
+            {/* Shop Submenu */}
+            {mobileShopOpen && (
+              <div className="bg-gray-50">
+                {/* New Arrivals */}
+                <Link
+                  href="/shop?category=New Arrivals"
+                  className="text-black border-t border-gray-200 py-4 sm:py-5 block bg-gray-50 w-full transition-all duration-300 hover:bg-gray-100 text-center"
+                  onClick={handleClickMobileNavItem}
+                >
+                  <span className="text-lg sm:text-xl font-normal">
+                    New Arrivals
+                  </span>
+                </Link>
+                
+                {/* Ready to Wear - Nested Collapsible */}
+                <div className="border-t border-gray-200">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setMobileReadyToWearOpen(!mobileReadyToWearOpen);
+                    }}
+                    className="text-black py-4 sm:py-5 bg-gray-50 w-full transition-all duration-300 hover:bg-gray-100 text-center relative"
+                  >
+                    <span className="text-lg sm:text-xl font-normal">
+                      Ready to Wear
+                    </span>
+                    <span className="absolute right-8 text-xl transition-transform duration-300" style={{ transform: mobileReadyToWearOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
+                      +
+                    </span>
+                  </button>
+                  
+                  {/* Ready to Wear Submenu */}
+                  {mobileReadyToWearOpen && (
+                    <div className="bg-white">
+                      <Link
+                        href="/shop?category=Outerwear"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Outerwear
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Jackets"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Jackets
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Sweatshirts"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Sweatshirts
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Tops"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Tops
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Dresses"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Dresses
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Skirts"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Skirts
+                        </span>
+                      </Link>
+                      <Link
+                        href="/shop?category=Pants & Shorts"
+                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
+                        onClick={handleClickMobileNavItem}
+                      >
+                        <span className="text-base sm:text-lg font-light">
+                          Pants & Shorts
+                        </span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+          
+          {/* Sign In - Mobile */}
+          {!session ? (
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                signIn('google');
+              }}
+              className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+              data-nav-item="true"
+            >
+              <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
+                <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
+                <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
+                  Sign In
+                </span>
+              </div>
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                signOut();
+              }}
+              className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+              data-nav-item="true"
+            >
+              <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
+                <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
+                <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
+                  Sign Out ({session.user?.name?.split(' ')[0] || session.user?.email?.split('@')[0]})
+                </span>
+              </div>
+            </button>
+          )}
         </nav>
       </div>
 
@@ -292,15 +474,15 @@ export default function Header() {
 
           {/* Left Navigation - Hide on mobile, show on desktop */}
           <nav className="hidden lg:flex items-center space-x-8 xl:space-x-10 flex-1 pl-22 ">
-            <Link href="/" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
+            {/* <Link href="/" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
               Home
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-            </Link>
+            </Link> */}
             <Link href="/about" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
               About
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
-            <Link 
+            {/* <Link 
               href="#footer" 
               className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" 
               data-dynamic-color="true"
@@ -314,18 +496,104 @@ export default function Header() {
             >
               Get in Touch
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-            <Link href="/shop" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
+            </Link> */}
+            <Link href="/collections" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
               Collections
              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
-            <Link href="/shop" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
-             Shop
-             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-          
-          
-           
+            
+            {/* Shop Dropdown - Simple List */}
+            <div 
+              className="relative"
+              onMouseEnter={handleShopMouseEnter}
+              onMouseLeave={handleShopMouseLeave}
+            >
+              <button className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group">
+                Shop
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              </button>
+              
+              {/* Shop Dropdown Menu - All Categories */}
+              {shopDropdownOpen && (
+                <div 
+                  className="absolute left-0 top-full mt-2 w-52 bg-white shadow-lg border border-gray-200 py-3 z-50"
+                  onMouseEnter={handleShopMouseEnter}
+                  onMouseLeave={handleShopMouseLeave}
+                >
+                  {/* View All */}
+                  <Link 
+                    href="/shop"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-normal"
+                  >
+                    View All
+                  </Link>
+                  
+                  {/* New Arrivals */}
+                  <Link 
+                    href="/shop?category=New Arrivals"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    New Arrivals
+                  </Link>
+                  
+                  {/* Outerwear */}
+                  <Link 
+                    href="/shop?category=Outerwear"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Outerwear
+                  </Link>
+                  
+                  {/* Jackets */}
+                  <Link 
+                    href="/shop?category=Jackets"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Jackets
+                  </Link>
+                  
+                  {/* Sweatshirts */}
+                  <Link 
+                    href="/shop?category=Sweatshirts"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Sweatshirts
+                  </Link>
+                  
+                  {/* Tops */}
+                  <Link 
+                    href="/shop?category=Tops"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Tops
+                  </Link>
+                  
+                  {/* Dresses */}
+                  <Link 
+                    href="/shop?category=Dresses"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Dresses
+                  </Link>
+                  
+                  {/* Skirts */}
+                  <Link 
+                    href="/shop?category=Skirts"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Skirts
+                  </Link>
+                  
+                  {/* Pants & Shorts */}
+                  <Link 
+                    href="/shop?category=Pants & Shorts"
+                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  >
+                    Pants & Shorts
+                  </Link>
+                </div>
+              )}
+            </div>
           </nav>
 
 
@@ -342,45 +610,25 @@ export default function Header() {
           </Link>
           </div>
 
-          {/* Right Actions - Mobile: Account only, Desktop: Search + Login */}
+          {/* Right Actions - Mobile: Cart only, Desktop: Search + Login + Cart */}
           <div className="flex items-center space-x-0 flex-1 justify-end">
-            {/* Mobile Account & Cart */}
-            <div className="lg:hidden flex items-center space-x-2">
-              {/* Mobile Account/Auth */}
-              {session ? (
-                <div className="flex items-center space-x-1">
-                  <span className="text-xs font-medium max-w-[60px] truncate text-black">
-                    {session.user?.name?.split(' ')[0] || session.user?.email?.split('@')[0]}
-                  </span>
-                  <button
-                    className="text-black hover:opacity-70 transition-colors duration-300 p-1 hover:bg-gray-100 rounded cursor-pointer"
-                    onClick={() => signOut()}
-                    aria-label="Sign out"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" className="w-4 h-4 fill-current">
-                      <path fillRule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clipRule="evenodd" />
-                    </svg>
-                  </button>
-                </div>
-              ) : (
-                <button
-                  className="text-sm text-black hover:opacity-70 transition-colors duration-300 hover:bg-gray-100 rounded px-2 py-1 cursor-pointer"
-                  onClick={() => signIn('google')}
-                  aria-label="Sign in with Google"
-                >
-               Sign In
-                </button>
-              )}
-              
-              {/* Mobile Shopping Bag */}
+            {/* Mobile Cart Only */}
+            <div className="lg:hidden flex items-center">
+              {/* Mobile Shopping Bag - Icon Only */}
               <button
-                className="relative text-sm text-black hover:opacity-70 transition-colors duration-300 hover:bg-gray-100 rounded px-2 py-1 cursor-pointer"
+                className="relative p-2 text-black hover:opacity-70 transition-colors duration-300 cursor-pointer"
                 onClick={() => setCartSidebarOpen(true)}
                 aria-label="Shopping bag"
               >
-                Shopping Bag
+                {/* Shopping bag icon */}
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                {/* Item count badge */}
                 {state.itemCount > 0 && (
-                  <span className="ml-1">({state.itemCount})</span>
+                  <span className="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                    {state.itemCount}
+                  </span>
                 )}
               </button>
             </div>

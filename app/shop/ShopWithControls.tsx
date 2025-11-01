@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Product } from "@/models/product";
 import { ProductCard } from "./ProductCard";
 import Link from "next/link";
@@ -24,13 +25,24 @@ interface ShopWithControlsProps {
 }
 
 export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
+  const searchParams = useSearchParams();
+  const categoryFromUrl = searchParams.get('category');
+  
   const [currentPage, setCurrentPage] = useState<1 | 2>(1);
-  const [currentCategory, setCurrentCategory] = useState('All');
+  const [currentCategory, setCurrentCategory] = useState(categoryFromUrl || 'All');
   const [selectedColor, setSelectedColor] = useState<string>('All');
   const [selectedSize, setSelectedSize] = useState<string>('All');
   const [selectedAvailability, setSelectedAvailability] = useState<string>('All');
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [lastRefresh, setLastRefresh] = useState<number>(Date.now());
+  
+  // Update category when URL changes
+  useEffect(() => {
+    if (categoryFromUrl) {
+      setCurrentCategory(categoryFromUrl);
+      setCurrentPage(1);
+    }
+  }, [categoryFromUrl]);
 
   // Products per page - Show more products per page
   const PRODUCTS_PER_PAGE = 12;
@@ -295,16 +307,16 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
       {/* Category Navigation */}
       <div className="text-center mb-12">
         <h1 className="text-2xl font-light tracking-wide text-black mb-6">
-          Collection
+          Shop
         </h1>
         
         {/* Category Buttons */}
         <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-4 mb-8">
-          {['All', 'Trousers', 'Outerwear', 'Skirts', 'Tops'].map((category) => (
+          {['All', 'New Arrivals', 'Outerwear', 'Jackets', 'Sweatshirts', 'Tops', 'Dresses', 'Skirts', 'Pants & Shorts'].map((category) => (
             <button
               key={category}
               onClick={() => handleCategoryChange(category)}
-              className={`px-4 sm:px-6 py-2 text-sm sm:text-base font-light tracking-wide transition-colors border-b-2 ${
+              className={`px-4 sm:px-6 py-2 text-xs  font-light tracking-wide transition-colors border-b-2 ${
                 currentCategory === category
                   ? 'text-black border-black'
                   : 'text-neutral-600 border-transparent hover:text-black hover:border-gray-300'

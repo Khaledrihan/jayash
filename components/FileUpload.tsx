@@ -34,12 +34,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
     setUploading(true);
 
     try {
-      // Prefer direct unsigned upload to Cloudinary (avoids serverless file size limits)
-      // Temporarily force server upload by disabling direct upload
-      const cloudName = null; // (process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME as string) || (process.env.CLOUDINARY_CLOUD_NAME as unknown as string);
-      const uploadPreset = null; // (process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET as string) || (process.env.CLOUDINARY_UPLOAD_PRESET as unknown as string);
-      const folder = 'jayash/ecommerce'; // (process.env.NEXT_PUBLIC_CLOUDINARY_FOLDER as string) || 'alkadyy-intro';
-
+      // Detect if file is video
       const isVideo = file.type.startsWith('video/') || 
                    file.name.toLowerCase().includes('.mp4') ||
                    file.name.toLowerCase().includes('.mov') ||
@@ -56,81 +51,34 @@ const FileUpload: React.FC<FileUploadProps> = ({
         fileSize: `${(file.size / 1024 / 1024).toFixed(2)}MB`
       });
 
-      if (cloudName && uploadPreset) {
-        const form = new FormData();
-        form.append('file', file);
-        form.append('upload_preset', uploadPreset);
-        form.append('folder', folder);
-        
-        // For unsigned uploads, we can only use basic parameters
-        // The resource_type is determined by the upload preset, not manually set
-
-        console.log('🚀 Uploading directly to Cloudinary...', { cloudName, uploadPreset, resourceType, folder });
-        const cloudinaryUrl = `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`;
-        const cloudRes = await fetch(cloudinaryUrl, { method: 'POST', body: form });
-        const cloudData = await cloudRes.json();
-        
-        console.log('📡 Cloudinary response:', {
-          status: cloudRes.status,
-          ok: cloudRes.ok,
-          data: cloudData
-        });
-        
-        if (cloudRes.ok && cloudData.secure_url) {
-          console.log('✅ Direct upload success:', cloudData.secure_url);
-          console.log('🎥 Direct upload - passing isVideo:', isVideo);
-          onUpload(cloudData.secure_url, isVideo);
-          alert('✅ Video/Image uploaded successfully!');
-          return;
-        } else {
-          console.warn('⚠️ Direct upload failed, falling back to server route', {
-            error: cloudData.error,
-            message: cloudData.error?.message,
-            fullResponse: cloudData
-          });
-          if (isVideo) {
-            throw new Error(`❌ Video upload failed: ${cloudData.error?.message || 'Cloudinary direct upload required for videos'}. Please check Cloudinary configuration.`);
-          }
-        }
-      } else {
-        const missingVars = [];
-        if (!cloudName) missingVars.push('NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME');
-        if (!uploadPreset) missingVars.push('NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET');
-        
-        console.warn('⚠️ Cloudinary unsigned preset not configured:', missingVars);
-        
-        if (isVideo) {
-          throw new Error(`❌ Video uploads require Cloudinary configuration. Missing: ${missingVars.join(', ')}. Please check CLOUDINARY_SETUP.md for setup instructions.`);
-        }
-        
-        console.log('📝 Using server upload route for images...');
-      }
-
-      // Fallback: server-side upload (works for small files)
+      // Upload to S3
+      console.log('☁️ Uploading to S3...');
       const formData = new FormData();
       formData.append('file', file);
-      const response = await fetch('/api/upload', { method: 'POST', body: formData });
-      console.log('📡 Fallback upload status:', response.status);
-      const data = await response.json().catch(() => ({} as any));
-      if (response.ok && data.url) {
+      
+      const response = await fetch('/api/s3-upload', { 
+        method: 'POST', 
+        body: formData 
+      });
+      
+      console.log('📡 S3 upload status:', response.status);
+      const data = await response.json();
+      
+      if (response.ok && data.success && data.url) {
         // Determine if it's a video based on resource_type or file type
-        const isVideo = data.resource_type === 'video' || 
-                       file.type.startsWith('video/') ||
-                       data.url.includes('.mp4') || 
-                       data.url.includes('.mov') || 
-                       data.url.includes('.webm');
+        const uploadedIsVideo = data.resource_type === 'video' || isVideo;
         
-        console.log('🎥 Upload complete:', { 
+        console.log('✅ Upload complete:', { 
           url: data.url, 
           resource_type: data.resource_type, 
           file_type: file.type, 
-          isVideo 
+          isVideo: uploadedIsVideo 
         });
         
-        onUpload(data.url, isVideo);
-        alert('File uploaded successfully!');
+        onUpload(data.url, uploadedIsVideo);
+        alert(`✅ ${uploadedIsVideo ? 'Video' : 'Image'} uploaded successfully!`);
       } else {
-        throw new Error(data?.details || data?.error || `Upload failed with status ${response.status}`);
+        throw new Error(data?.error || `Upload failed with status ${response.status}`);
       }
     } catch (error) {
       console.error('💥 Error uploading file:', error);

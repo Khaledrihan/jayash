@@ -234,7 +234,7 @@ export default function Header() {
   return (
     <div className="overflow-x-hidden w-full">
       {/* Mobile Sliding Navigation - Show on mobile, hide on desktop */}
-      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-hidden z-40 bg-white transition-colors duration-300 text-center" ref={navScope}>
+      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-y-auto z-40 bg-white transition-colors duration-300 text-center" ref={navScope}>
         <nav className="mt-24 sm:mt-28 flex flex-col w-full text-center">
           <Link
             href="/"
@@ -262,7 +262,7 @@ export default function Header() {
               </span>
             </div>
           </Link>
-          <Link
+          {/* <Link
             href="#footer"
             className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
             data-nav-item="true"
@@ -281,7 +281,7 @@ export default function Header() {
                 Get in Touch
               </span>
             </div>
-          </Link>
+          </Link> */}
           <Link
             href="/collections"
             className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
@@ -359,15 +359,7 @@ export default function Header() {
                           Outerwear
                         </span>
                       </Link>
-                      <Link
-                        href="/shop?category=Jackets"
-                        className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
-                        onClick={handleClickMobileNavItem}
-                      >
-                        <span className="text-base sm:text-lg font-light">
-                          Jackets
-                        </span>
-                      </Link>
+
                       <Link
                         href="/shop?category=Sweatshirts"
                         className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
@@ -544,14 +536,7 @@ export default function Header() {
                     Outerwear
                   </Link>
                   
-                  {/* Jackets */}
-                  <Link 
-                    href="/shop?category=Jackets"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Jackets
-                  </Link>
-                  
+              
                   {/* Sweatshirts */}
                   <Link 
                     href="/shop?category=Sweatshirts"

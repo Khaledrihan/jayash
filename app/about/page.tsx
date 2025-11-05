@@ -84,7 +84,7 @@ const AboutPage = () => {
           {/* Hero Text */}
           <div className="text-center mb-8 lg:mb-16 w-full">
             <motion.h1 
-              className="text-2xl sm:text-2xl md:text-2xl lg:text-2xl xl:text-2xl font-black uppercase leading-none mb-4 lg:mb-8 w-full"
+              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-2xl font-bold uppercase tracking-wider mb-4 lg:mb-8"
               style={{ 
                 letterSpacing: '0.1em',
                 wordBreak: 'keep-all',
@@ -106,17 +106,21 @@ const AboutPage = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80">
-              Jayash is a luxury fashion house redefining contemporary modestwear through a bold,
-avant-garde lens. Founded by Jana Yamani Shehstawi, the brand stands at the intersection of
-art and design—where form, texture, and restraint meet to create timeless expression.
+              Jayash is a luxury fashion house defined by restraint, structure, and form. Founded by Jana
+Yamani Shehstawi, the brand exists at the intersection of art and design—where silhouette and
+texture create a language of timeless expression.
 <br />
-Each piece is hand-tailored by skilled artisans, crafted with precision, intention, and individuality.
-Produced in limited editions of twenty, every garment bears an engraved number on its label—a
-mark of authenticity and rarity. Once released, a design is never reproduced, preserving the
-integrity and exclusivity of every creation.
+Each piece is hand-tailored by artisans, conceived with intention and clarity. Produced in limited
+editions of fifty, every garment is individually numbered, preserving its rarity and integrity. Once
+released, a design is never reproduced. <br/>
+
 <br />
-Jayash is not just worn—it is experienced. A study in quiet power, refined rebellion, and the
-beauty of precision.
+Jayash operates as an atelier, where each piece is made to order—crafted slowly, with precision
+and purpose. <br />
+
+<br /> 
+An exploration of quiet power and refined rebellion, Jayash is not simply worn. It is experienced
+
 
               </p>
             </motion.div>

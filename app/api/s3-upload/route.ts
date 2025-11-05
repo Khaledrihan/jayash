@@ -74,13 +74,25 @@ export async function POST(request: NextRequest) {
     const resourceType = isVideo ? 'video' : 'image';
     console.log(`📹 Detected file type: ${resourceType}`);
 
-    // Generate unique filename
+    // Generate unique filename with sanitization
     const timestamp = Date.now();
     const randomString = Math.random().toString(36).substring(2, 15);
-    const fileExtension = file.name.split('.').pop();
+    
+    // Extract and sanitize file extension
+    const fileExtension = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    
+    // Sanitize the original filename (remove spaces and special chars)
+    const sanitizedOriginalName = file.name
+      .replace(/\s+/g, '-')  // Replace spaces with hyphens
+      .replace(/[^a-zA-Z0-9._-]/g, '')  // Remove special characters
+      .substring(0, 50);  // Limit length
+    
+    // Create S3-safe filename
     const fileName = `${resourceType}s/${timestamp}-${randomString}.${fileExtension}`;
 
     console.log('📝 Generated S3 key:', fileName);
+    console.log('📝 Original filename:', file.name);
+    console.log('📝 Sanitized filename:', sanitizedOriginalName);
 
     // Convert file to buffer
     const arrayBuffer = await file.arrayBuffer();
@@ -128,10 +140,30 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     console.error('❌ S3 upload error:', error);
+    
+    // Provide more helpful error messages
+    let errorMessage = 'Failed to upload file';
+    if (error instanceof Error) {
+      errorMessage = error.message;
+      
+      // Check for common AWS errors
+      if (errorMessage.includes('ENOTFOUND')) {
+        errorMessage = 'Cannot connect to AWS S3. Please check your AWS_REGION setting.';
+      } else if (errorMessage.includes('InvalidAccessKeyId')) {
+        errorMessage = 'Invalid AWS Access Key. Please check your ALKADY_AWS_ACCESS_KEY_ID.';
+      } else if (errorMessage.includes('SignatureDoesNotMatch')) {
+        errorMessage = 'Invalid AWS Secret Key. Please check your ALKADY_AWS_SECRET_ACCESS_KEY.';
+      } else if (errorMessage.includes('NoSuchBucket')) {
+        errorMessage = 'S3 Bucket not found. Please check your ALKADY_AWS_S3_BUCKET_NAME.';
+      } else if (errorMessage.includes('AccessDenied')) {
+        errorMessage = 'Access denied to S3 bucket. Please check your IAM permissions.';
+      }
+    }
+    
     return NextResponse.json(
       { 
         success: false, 
-        error: `Failed to upload file: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        error: errorMessage,
         details: error instanceof Error ? error.stack : undefined
       },
       { status: 500 }

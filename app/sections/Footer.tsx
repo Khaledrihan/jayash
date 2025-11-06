@@ -72,38 +72,41 @@ export default function Footer() {
     <footer id="footer" className="bg-white border-t border-gray-100 mt-20">
       {/* Footer Links */}
       <div className="max-w-6xl mx-auto px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-12">
-          {/* Column 1 - Language */}
-          <div>
-            <p className="text-xs text-gray-500 mb-4">{t('footer.chooseLanguage')}</p>
-            <select
-              id="language"
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
-            >
-              <option value="en">English</option>
-              <option value="ar">العربية</option>
-              <option value="es">Español</option>
-            </select>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-12">
+          {/* Column 1 - Language & Country Combined */}
+          <div className="space-y-6">
+            {/* Language */}
+            <div>
+              <p className="text-xs text-gray-500 mb-4">{t('footer.chooseLanguage')}</p>
+              <select
+                id="language"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
+              >
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+                <option value="es">Español</option>
+              </select>
+            </div>
 
-          {/* Column 2 - Country */}
-          <div>
-            <p className="text-xs text-gray-500 mb-4">{t('footer.selectCountry')}</p>
-            <select
-              id="country"
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
-            >
-              <option value="en">United States</option>
-              <option value="ar">Egypt</option>
-              <option value="es">Spain</option>
-            </select>
+            {/* Country */}
+            <div>
+              <p className="text-xs text-gray-500 mb-4">{t('footer.selectCountry')}</p>
+              <select
+                id="country"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
+              >
+                <option value="en">United States</option>
+                <option value="ar">Egypt</option>
+                <option value="es">Spain</option>
+              </select>
+            </div>
           </div>
           
-          {/* Column 3 */}
+          {/* Column 2 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -126,7 +129,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 */}
+          {/* Column 3 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -148,7 +151,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 5 */}
+          {/* Column 4 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -169,7 +172,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 6 - Newsletter */}
+          {/* Column 5 - Newsletter */}
           <div>
             <h3 className="text-sm font-medium text-black mb-4">{t('footer.newsletter')}</h3>
             

@@ -198,49 +198,38 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Language & Country Selector */}
+        {/* Language & Country Selector - Minimal Style */}
         <div className="pt-12 mt-12 border-t border-gray-100">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Language Selector */}
             <div>
-              <label htmlFor="language" className="block text-xs font-medium text-gray-700 mb-2">
-                {t('footer.chooseLanguage')}
-              </label>
+              <p className="text-xs text-gray-500 mb-3">{t('footer.chooseLanguage')}</p>
               <select
                 id="language"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white"
+                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
               >
                 <option value="en">English</option>
-                <option value="ar">العربية (Arabic)</option>
-                <option value="es">Español (Spanish)</option>
+                <option value="ar">العربية</option>
+                <option value="es">Español</option>
               </select>
             </div>
 
-            {/* Country Selector (reflects currency) */}
+            {/* Country Selector */}
             <div>
-              <label htmlFor="country" className="block text-xs font-medium text-gray-700 mb-2">
-                {t('footer.selectCountry')}
-              </label>
+              <p className="text-xs text-gray-500 mb-3">{t('footer.selectCountry')}</p>
               <select
                 id="country"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white"
+                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
               >
-                <option value="en">United States ({currencyConfig.en.code})</option>
-                <option value="ar">Egypt ({currencyConfig.ar.code})</option>
-                <option value="es">Spain ({currencyConfig.es.code})</option>
+                <option value="en">United States</option>
+                <option value="ar">Egypt</option>
+                <option value="es">Spain</option>
               </select>
             </div>
-          </div>
-          
-          {/* Current Currency Display */}
-          <div className="mt-4 text-xs text-gray-600">
-            {locale === 'en' && 'Currency: US Dollar ($)'}
-            {locale === 'ar' && 'العملة: الجنيه المصري (E£)'}
-            {locale === 'es' && 'Moneda: Euro (€)'}
           </div>
         </div>
 

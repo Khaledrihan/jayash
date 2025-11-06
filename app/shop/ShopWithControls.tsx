@@ -227,7 +227,7 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
               <DropdownMenuTrigger className="text-black hover:text-neutral-600 transition-colors flex items-center gap-1">
                 +
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-44 max-h-[70vh] overflow-y-auto overflow-x-hidden">
+              <DropdownMenuContent align="end" className="w-44 max-h-[70vh] overflow-y-auto overflow-x-hidden bg-white">
                 {/* Main View */}
                 {filterView === 'main' && (
                   <div className="animate-in fade-in slide-in-from-left-4 duration-200">

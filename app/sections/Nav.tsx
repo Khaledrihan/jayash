@@ -24,6 +24,7 @@ export default function Header() {
   const [mobileReadyToWearOpen, setMobileReadyToWearOpen] = useState(false);
   const [desktopReadyToWearOpen, setDesktopReadyToWearOpen] = useState(false);
   const [dropdownCloseTimer, setDropdownCloseTimer] = useState<NodeJS.Timeout | null>(null);
+  const [readyToWearCloseTimer, setReadyToWearCloseTimer] = useState<NodeJS.Timeout | null>(null);
   const { data: session, status } = useSession();
   const { state } = useCart();
   const { t, locale } = useTranslation();
@@ -33,14 +34,17 @@ export default function Header() {
     setMounted(true);
   }, []);
 
-  // Cleanup timer on unmount
+  // Cleanup timers on unmount
   useEffect(() => {
     return () => {
       if (dropdownCloseTimer) {
         clearTimeout(dropdownCloseTimer);
       }
+      if (readyToWearCloseTimer) {
+        clearTimeout(readyToWearCloseTimer);
+      }
     };
-  }, [dropdownCloseTimer]);
+  }, [dropdownCloseTimer, readyToWearCloseTimer]);
 
   // Handle dynamic styling after mount to prevent hydration mismatch
   useEffect(() => {
@@ -192,6 +196,22 @@ export default function Header() {
       setShopDropdownOpen(false);
     }, 300); // 300ms delay before closing
     setDropdownCloseTimer(timer);
+  };
+
+  // Handle Ready to Wear nested submenu with delay
+  const handleReadyToWearMouseEnter = () => {
+    if (readyToWearCloseTimer) {
+      clearTimeout(readyToWearCloseTimer);
+      setReadyToWearCloseTimer(null);
+    }
+    setDesktopReadyToWearOpen(true);
+  };
+
+  const handleReadyToWearMouseLeave = () => {
+    const timer = setTimeout(() => {
+      setDesktopReadyToWearOpen(false);
+    }, 400); // 400ms delay - slightly longer for nested menu
+    setReadyToWearCloseTimer(timer);
   };
 
   // Search functionality
@@ -527,8 +547,8 @@ export default function Header() {
                   {/* Ready to Wear - Submenu */}
                   <div 
                     className="relative"
-                    onMouseEnter={() => setDesktopReadyToWearOpen(true)}
-                    onMouseLeave={() => setDesktopReadyToWearOpen(false)}
+                    onMouseEnter={handleReadyToWearMouseEnter}
+                    onMouseLeave={handleReadyToWearMouseLeave}
                   >
                     <div className="px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-normal cursor-pointer flex items-center justify-between">
                       Ready to Wear
@@ -537,7 +557,11 @@ export default function Header() {
                     
                     {/* Ready to Wear Submenu */}
                     {desktopReadyToWearOpen && (
-                      <div className="absolute left-full top-0 ml-1 w-52 bg-white shadow-lg border border-gray-200 py-3">
+                      <div 
+                        className="absolute left-full top-0 ml-1 w-52 bg-white shadow-lg border border-gray-200 py-3"
+                        onMouseEnter={handleReadyToWearMouseEnter}
+                        onMouseLeave={handleReadyToWearMouseLeave}
+                      >
                         {/* New Arrivals */}
                         <Link 
                           href="/shop?category=New Arrivals"

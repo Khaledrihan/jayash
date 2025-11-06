@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Nav from '../sections/Nav';
 import { useCart } from '../../Contexts/CartContext';
+import { useTranslation } from '../../lib/TranslationContext';
 
 interface CartItem {
   id: string;
@@ -89,6 +90,7 @@ const EGYPTIAN_GOVERNORATES: City[] = [
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { convertPrice } = useTranslation();
   
   // All hooks must be called at the top level - BEFORE any conditional logic
   const [formData, setFormData] = useState<FormData>({
@@ -881,7 +883,7 @@ export default function CheckoutPage() {
                       .filter(city => city.isActive)
                       .map((city) => (
                         <option key={city._id} value={city.cityName} className="bg-white text-black">
-                          {city.governorate} (L.E {city.shippingCost})
+                          {city.governorate} ({convertPrice(city.shippingCost)})
                         </option>
                       ))}
                   </select>
@@ -923,7 +925,7 @@ export default function CheckoutPage() {
                     <p className="text-green-400 text-sm mt-1">
                       ✅ Applied: {appliedPromo.discountType === 'percentage'
                         ? `${appliedPromo.discountValue}% off`
-                        : `L.E ${appliedPromo.discountValue} off`}
+                        : `${convertPrice(appliedPromo.discountValue)} off`}
                       {appliedPromo.description && ` - ${appliedPromo.description}`}
                     </p>
                   )}
@@ -979,7 +981,7 @@ export default function CheckoutPage() {
                       </p>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <p className="text-black font-medium text-sm sm:text-base">L.E {((refreshedPrices[item.id] || item.price) * item.quantity).toFixed(0)}</p>
+                      <p className="text-black font-medium text-sm sm:text-base">{convertPrice((refreshedPrices[item.id] || item.price) * item.quantity)}</p>
                     </div>
                   </div>
                 ))}
@@ -988,29 +990,29 @@ export default function CheckoutPage() {
               <div className="border-t border-gray-300 pt-4 space-y-3 bg-gray-50 p-4 rounded-lg">
                 <div className="flex justify-between text-sm sm:text-base">
                   <span className="text-black">Subtotal</span>
-                  <span className="text-black font-medium">L.E {refreshedSubtotal.toFixed(0)}</span>
+                  <span className="text-black font-medium">{convertPrice(refreshedSubtotal)}</span>
                 </div>
                 {appliedPromo && (
                   <div className="flex justify-between text-green-600 text-sm sm:text-base">
                     <span> Discount ({appliedPromo.code})</span>
-                    <span className="font-medium">- L.E {discountAmount.toFixed(0)}</span>
+                    <span className="font-medium">- {convertPrice(discountAmount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm sm:text-base">
                   <span className="text-black"> Shipping</span>
                   <span className="text-black font-medium">
-                    {selectedGovernorate ? `L.E ${shippingCost}` : 'Select a governorate'}
+                    {selectedGovernorate ? convertPrice(shippingCost) : 'Select a governorate'}
                   </span>
                 </div>
                 {formData.paymentMethod === 'cashOnDelivery' && finalCodFee > 0 && (
                   <div className="flex justify-between text-sm sm:text-base">
                     <span className="text-black"> Cash on Delivery Fee</span>
-                    <span className="text-black font-medium">L.E {finalCodFee}</span>
+                    <span className="text-black font-medium">{convertPrice(finalCodFee)}</span>
                   </div>
                 )}
                 <div className="flex justify-between font-bold text-lg sm:text-xl pt-3 border-t border-gray-300">
                   <span className="text-black"> Total</span>
-                  <span className="text-black">L.E {totalWithShipping.toFixed(0)}</span>
+                  <span className="text-black">{convertPrice(totalWithShipping)}</span>
                 </div>
               </div>
             </div>

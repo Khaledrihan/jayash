@@ -4,9 +4,11 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Nav from '../sections/Nav'
+import { useTranslation } from '../../lib/TranslationContext'
 
 function ThankYouContent() {
   const router = useRouter()
+  const { convertPrice } = useTranslation()
   const [orderId, setOrderId] = useState<string | null>(null)
   const [orderDetails, setOrderDetails] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -100,7 +102,7 @@ function ThankYouContent() {
                     <span className="font-medium">Payment Method:</span> {orderDetails.paymentMethod === 'cashOnDelivery' ? 'Cash on Delivery' : 'InstaPay'}
                   </p>
                   <p className="text-black">
-                    <span className="font-medium">Total Amount:</span> L.E {orderDetails.totalAmount?.toLocaleString()}
+                    <span className="font-medium">Total Amount:</span> {convertPrice(orderDetails.totalAmount || 0)}
                   </p>
                 </div>
               </div>

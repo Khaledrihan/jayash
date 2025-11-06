@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useCart } from '../Contexts/CartContext';
+import { useTranslation } from '../lib/TranslationContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -13,6 +14,7 @@ interface CartSidebarProps {
 
 export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
   const { state: cartState, updateQuantity, removeItem } = useCart();
+  const { convertPrice } = useTranslation();
   const router = useRouter();
   const [refreshedPrices, setRefreshedPrices] = useState<Record<string, number>>({});
 
@@ -172,7 +174,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
                           {/* Price */}
                           <div className="text-right">
                             <p className="text-sm font-medium text-black">
-                              {((refreshedPrices[item.id] || item.price) * item.quantity).toLocaleString()} L.E
+                              {convertPrice((refreshedPrices[item.id] || item.price) * item.quantity)}
                             </p>
                           </div>
                         </div>
@@ -197,7 +199,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-base font-medium text-black">Subtotal</span>
                   <span className="text-base font-medium text-black">
-                    {subtotal.toLocaleString()} L.E
+                    {convertPrice(subtotal)}
                   </span>
                 </div>
                 <p className="text-xs text-gray-500 mb-4">
@@ -307,7 +309,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
                           {/* Price */}
                           <div className="text-right">
                             <p className="text-base font-medium text-black">
-                              {((refreshedPrices[item.id] || item.price) * item.quantity).toLocaleString()} L.E
+                              {convertPrice((refreshedPrices[item.id] || item.price) * item.quantity)}
                             </p>
                           </div>
                         </div>
@@ -332,7 +334,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-lg font-medium text-black">Subtotal</span>
                   <span className="text-lg font-medium text-black">
-                    {subtotal.toLocaleString()} L.E
+                    {convertPrice(subtotal)}
                   </span>
                 </div>
                 <p className="text-sm text-gray-500 mb-6">

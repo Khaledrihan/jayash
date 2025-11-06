@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { ChevronRight, Instagram } from 'lucide-react'
-import { useTranslation, type Locale, currencyConfig } from '../../lib/TranslationContext'
+import { useTranslation, type Locale, type CurrencyCode, currencyConfig } from '../../lib/TranslationContext'
 
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
   // Success/error messages
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState<'success' | 'error' | ''>('')
-  const { t, locale, setLocale, currency } = useTranslation()
+  const { t, locale, setLocale, currencyCode, setCurrency, currency } = useTranslation()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -90,18 +90,18 @@ export default function Footer() {
               </select>
             </div>
 
-            {/* Country */}
+            {/* Country (Currency Selection) */}
             <div>
               <p className="text-xs text-gray-500 mb-4">{t('footer.selectCountry')}</p>
               <select
                 id="country"
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as Locale)}
+                value={currencyCode}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
                 className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
               >
-                <option value="en">United States</option>
-                <option value="ar">Egypt</option>
-                <option value="es">Spain</option>
+                <option value="USD">United States</option>
+                <option value="EGP">Egypt</option>
+                <option value="EUR">Spain</option>
               </select>
             </div>
           </div>

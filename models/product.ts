@@ -48,7 +48,7 @@ export interface Product {
   }>;
 
   // Product categories
-  categories?: string[]; // Array of category names: ['Trousers', 'Outerwear', 'Skirts', 'Tops']
+  categories?: string[]; // Array of category names: ['New Arrivals', 'Outerwear', 'Sweatshirts', 'Tops', 'Dresses', 'Skirts', 'Pants & Shorts']
 
   createdAt?: Date;
   updatedAt?: Date;
@@ -199,7 +199,7 @@ const ProductSchema = new mongoose.Schema({
   // Product categories - admin can select multiple categories
   categories: [{
     type: String,
-    enum: ['Trousers', 'Outerwear', 'Skirts', 'Tops'], // Predefined categories
+    enum: ['New Arrivals', 'Outerwear', 'Sweatshirts', 'Tops', 'Dresses', 'Skirts', 'Pants & Shorts'], // All available categories
     required: false
   }],
 }, {

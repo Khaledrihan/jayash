@@ -8,12 +8,32 @@ import arMessages from '../messages/ar.json';
 import esMessages from '../messages/es.json';
 
 export type Locale = 'en' | 'ar' | 'es';
+export type CurrencyCode = 'EGP' | 'USD' | 'EUR';
 
-// Currency configuration
+// Currency configuration - BASE IS EGP (Egyptian Pound)
+// Admin sets all prices in EGP, we convert to other currencies
 export const currencyConfig = {
-  en: { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1 },
-  ar: { code: 'EGP', symbol: 'E£', name: 'Egyptian Pound', rate: 30.9 },
-  es: { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.93 }
+  EGP: { 
+    code: 'EGP', 
+    symbol: 'E£', 
+    name: 'Egyptian Pound', 
+    rate: 1, // Base currency
+    country: 'Egypt'
+  },
+  USD: { 
+    code: 'USD', 
+    symbol: '$', 
+    name: 'US Dollar', 
+    rate: 1 / 47.25, // 1 USD = 47.25 EGP, so to convert EGP to USD we divide by 47.25
+    country: 'United States'
+  },
+  EUR: { 
+    code: 'EUR', 
+    symbol: '€', 
+    name: 'Euro', 
+    rate: 1 / 54.56, // 1 EUR = 54.56 EGP, so to convert EGP to EUR we divide by 54.56
+    country: 'Spain'
+  }
 } as const;
 
 type Messages = typeof enMessages;
@@ -21,9 +41,11 @@ type Messages = typeof enMessages;
 interface TranslationContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  currencyCode: CurrencyCode;
+  setCurrency: (currency: CurrencyCode) => void;
   t: (key: string) => string;
   messages: Messages;
-  currency: typeof currencyConfig[Locale];
+  currency: typeof currencyConfig[CurrencyCode];
   convertPrice: (price: number) => string;
 }
 
@@ -36,14 +58,16 @@ const messages: Record<Locale, Messages> = {
 };
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
-  // Initialize locale from localStorage or default to 'en'
+  // Initialize locale and currency from localStorage
   const [locale, setLocaleState] = useState<Locale>('en');
+  const [currencyCode, setCurrencyState] = useState<CurrencyCode>('EGP');
   const [mounted, setMounted] = useState(false);
 
-  // Load locale from localStorage on mount
+  // Load locale and currency from localStorage on mount
   useEffect(() => {
     setMounted(true);
     if (typeof window !== 'undefined') {
+      // Load language
       const savedLocale = localStorage.getItem('locale') as Locale;
       if (savedLocale && ['en', 'ar', 'es'].includes(savedLocale)) {
         setLocaleState(savedLocale);
@@ -51,9 +75,16 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
         document.documentElement.dir = savedLocale === 'ar' ? 'rtl' : 'ltr';
         document.documentElement.lang = savedLocale;
       }
+      
+      // Load currency (separate from language)
+      const savedCurrency = localStorage.getItem('currency') as CurrencyCode;
+      if (savedCurrency && ['EGP', 'USD', 'EUR'].includes(savedCurrency)) {
+        setCurrencyState(savedCurrency);
+      }
     }
   }, []);
 
+  // Set language only
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
     if (typeof window !== 'undefined') {
@@ -61,6 +92,14 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
       // Set document direction for Arabic
       document.documentElement.dir = newLocale === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = newLocale;
+    }
+  };
+
+  // Set currency only (independent from language)
+  const setCurrency = (newCurrency: CurrencyCode) => {
+    setCurrencyState(newCurrency);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('currency', newCurrency);
     }
   };
 
@@ -76,18 +115,27 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     return value || key;
   };
 
-  // Get currency for current locale
-  const currency = currencyConfig[locale];
+  // Get currency configuration
+  const currency = currencyConfig[currencyCode];
 
-  // Convert price based on currency rate
-  const convertPrice = (price: number): string => {
-    const converted = price * currency.rate;
+  // Convert price from EGP (base) to selected currency
+  const convertPrice = (priceInEGP: number): string => {
+    const converted = priceInEGP * currency.rate;
     return `${currency.symbol}${converted.toFixed(2)}`;
   };
 
   // Always provide the context, even during SSR
   return (
-    <TranslationContext.Provider value={{ locale, setLocale, t, messages: messages[locale], currency, convertPrice }}>
+    <TranslationContext.Provider value={{ 
+      locale, 
+      setLocale, 
+      currencyCode, 
+      setCurrency, 
+      t, 
+      messages: messages[locale], 
+      currency, 
+      convertPrice 
+    }}>
       {children}
     </TranslationContext.Provider>
   );

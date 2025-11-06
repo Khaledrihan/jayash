@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Product } from "@/models/product";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "@/lib/TranslationContext";
 
 interface ProductCardProps {
   product: Product;
@@ -11,10 +12,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
+  const { convertPrice } = useTranslation();
 
-  // Format price to match JAYASH style (€X,XXX.00)
+  // Format price using currency converter
   const formatPrice = (price: number) => {
-    return `€${price.toLocaleString("de-DE")},00`;
+    return convertPrice(price);
   };
 
   // Get status based on stock and admin settings

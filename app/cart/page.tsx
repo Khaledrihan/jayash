@@ -4,10 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '../sections/Nav';
 import { useCart } from '../../Contexts/CartContext';
+import { useTranslation } from '../../lib/TranslationContext';
 
 const CartPage = () => {
   const router = useRouter();
   const { state: cartState, updateQuantity, removeItem, clearCart } = useCart();
+  const { convertPrice } = useTranslation();
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshedPrices, setRefreshedPrices] = useState<Record<string, number>>({});
 
@@ -130,7 +132,7 @@ const CartPage = () => {
               {/* Debug Info */}
               <div className="flex items-center gap-4">
                 <div className="text-sm text-gray-600">
-                  Items: {cartState.itemCount} | Total: L.E {cartState.total.toLocaleString()}
+                  Items: {cartState.itemCount} | Total: {convertPrice(cartState.total)}
                 </div>
                 
               </div>
@@ -188,7 +190,7 @@ const CartPage = () => {
                           
                           {/* Price - Show on mobile */}
                           <p className="text-black font-bold text-sm sm:hidden">
-                            {((refreshedPrices[item.id] || item.price) * item.quantity).toLocaleString()} L.E
+                            {convertPrice((refreshedPrices[item.id] || item.price) * item.quantity)}
                           </p>
                         </div>
                       </div>
@@ -237,7 +239,7 @@ const CartPage = () => {
                         {/* Price - Desktop only */}
                         <div className="hidden sm:block text-right">
                           <div className="text-black font-bold text-base">
-                            {((refreshedPrices[item.id] || item.price) * item.quantity).toLocaleString()} L.E
+                            {convertPrice((refreshedPrices[item.id] || item.price) * item.quantity)}
                           </div>
                         </div>
                         
@@ -274,7 +276,7 @@ const CartPage = () => {
                   <div className="space-y-4 mb-6">
                     <div className="flex justify-between">
                       <span>Subtotal</span>
-                      <span className="font-medium">L.E {subtotal.toLocaleString()}</span>
+                      <span className="font-medium">{convertPrice(subtotal)}</span>
                     </div>
                     
                     <div className="flex justify-between">
@@ -285,7 +287,7 @@ const CartPage = () => {
                     <div className="border-t border-gray-300 pt-4">
                       <div className="flex justify-between text-lg font-bold">
                         <span>Total</span>
-                        <span>L.E {total.toLocaleString()}</span>
+                        <span>{convertPrice(total)}</span>
                       </div>
                     </div>
                   </div>

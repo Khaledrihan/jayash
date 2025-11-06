@@ -5,18 +5,15 @@ import { useParams, useRouter } from 'next/navigation';
 import { Product } from '../../../models/product';
 import Nav from '../../sections/Nav';
 import { useCart } from '../../../Contexts/CartContext';
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from '../../../lib/TranslationContext';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
-import { Plus, Share2, Facebook, Twitter, Instagram } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Footer from '@/app/sections/Footer';
 
 const ProductDetail = () => {
   const params = useParams();
   const router = useRouter();
+  const { convertPrice } = useTranslation();
   const [product, setProduct] = useState<Product | null>(null);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -224,9 +221,9 @@ const ProductDetail = () => {
   };
 
 
-  // Format price to match The Row style
+  // Format price using currency converter
   const formatPrice = (price: number) => {
-    return `${price.toLocaleString("en-US")} L.E`;
+    return convertPrice(price);
   };
 
 

@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
         hostname: 'duwcus2xx.cloudinary.com', // Your specific cloud name
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'alkady.s3.us-east-1.amazonaws.com', // AWS S3
+        port: '',
+        pathname: '/**',
       }
     ],
   },

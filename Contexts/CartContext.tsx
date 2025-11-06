@@ -140,17 +140,107 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     itemCount: 0
   });
 
-  // Load cart from localStorage on mount
-  useEffect(() => {
+  // Validate cart items against database
+  const validateCartItems = async (items: CartItem[]): Promise<CartItem[]> => {
     try {
-      const savedCart = localStorage.getItem('cart');
-      if (savedCart) {
-        const items = JSON.parse(savedCart);
-        dispatch({ type: 'LOAD_CART', payload: items });
+      // Get all product IDs from cart
+      const productIds = [...new Set(items.map(item => item.id))];
+      
+      if (productIds.length === 0) return [];
+
+      // Fetch products from database to validate they still exist and are active
+      const response = await fetch('/api/products');
+      if (!response.ok) {
+        console.error('Failed to validate cart items');
+        return items; // Return original items if validation fails
       }
+
+      const allProducts = await response.json();
+      
+      // Filter cart items to only include products that:
+      // 1. Still exist in database
+      // 2. Are active (isActive = true)
+      // 3. Have stock available
+      const validItems = items.filter(cartItem => {
+        const product = allProducts.find((p: any) => p._id === cartItem.id);
+        
+        if (!product) {
+          console.log(`Product ${cartItem.id} no longer exists - removing from cart`);
+          return false;
+        }
+
+        if (!product.isActive) {
+          console.log(`Product ${cartItem.id} is inactive - removing from cart`);
+          return false;
+        }
+
+        // Check if variant exists and has stock
+        if (cartItem.variant) {
+          const variant = product.variants?.find((v: any) => v.name === cartItem.variant?.name);
+          if (!variant || variant.stock === 0) {
+            console.log(`Variant ${cartItem.variant.name} for product ${cartItem.id} is out of stock - removing from cart`);
+            return false;
+          }
+          
+          // Update quantity if it exceeds available stock
+          if (cartItem.quantity > variant.stock) {
+            console.log(`Reducing quantity for ${cartItem.name} from ${cartItem.quantity} to ${variant.stock}`);
+            cartItem.quantity = variant.stock;
+          }
+        } else {
+          // Check main product stock
+          if (product.stock === 0) {
+            console.log(`Product ${cartItem.id} is out of stock - removing from cart`);
+            return false;
+          }
+          
+          // Update quantity if it exceeds available stock
+          if (cartItem.quantity > product.stock) {
+            console.log(`Reducing quantity for ${cartItem.name} from ${cartItem.quantity} to ${product.stock}`);
+            cartItem.quantity = product.stock;
+          }
+        }
+
+        return true;
+      });
+
+      // Log if any items were removed
+      if (validItems.length < items.length) {
+        console.log(`Removed ${items.length - validItems.length} invalid item(s) from cart`);
+      }
+
+      return validItems;
     } catch (error) {
-      console.error('Error loading cart from localStorage:', error);
+      console.error('Error validating cart items:', error);
+      return items; // Return original items if validation fails
     }
+  };
+
+  // Load cart from localStorage on mount and validate
+  useEffect(() => {
+    const loadAndValidateCart = async () => {
+      try {
+        const savedCart = localStorage.getItem('cart');
+        if (savedCart) {
+          const items = JSON.parse(savedCart);
+          
+          // Validate items against database
+          const validItems = await validateCartItems(items);
+          
+          // Load only valid items
+          dispatch({ type: 'LOAD_CART', payload: validItems });
+          
+          // Update localStorage with valid items
+          if (validItems.length !== items.length) {
+            localStorage.setItem('cart', JSON.stringify(validItems));
+          }
+        }
+      } catch (error) {
+        console.error('Error loading cart from localStorage:', error);
+      }
+    };
+
+    loadAndValidateCart();
   }, []);
 
   // Save cart to localStorage whenever state changes

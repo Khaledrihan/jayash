@@ -8,6 +8,7 @@ import { CartSidebar } from "../../components/CartSidebar";
 import Image from "next/image"
 import Link from "next/link"
 import logoImage from "@/public/images/logo-image.png"
+import { useTranslation } from "../../lib/TranslationContext";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +25,7 @@ export default function Header() {
   const [dropdownCloseTimer, setDropdownCloseTimer] = useState<NodeJS.Timeout | null>(null);
   const { data: session, status } = useSession();
   const { state } = useCart();
+  const { t, locale } = useTranslation();
 
   // Initialize
   useEffect(() => {
@@ -258,7 +260,7 @@ export default function Header() {
             <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
               <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
               <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
-                About
+                {t('nav.about')}
               </span>
             </div>
           </Link>
@@ -291,7 +293,7 @@ export default function Header() {
             <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
               <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
               <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
-               Collections
+               {t('nav.collections')}
               </span>
             </div>
           </Link>
@@ -308,7 +310,7 @@ export default function Header() {
               <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center relative">
                 <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
                 <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
-                  Shop
+                  {t('nav.shop')}
                 </span>
                 <span className="absolute right-8 text-2xl transition-transform duration-300" style={{ transform: mobileShopOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
                   +
@@ -425,7 +427,7 @@ export default function Header() {
               <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
                 <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
                 <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
-                  Sign In
+                  {t('nav.signIn')}
                 </span>
               </div>
             </button>
@@ -471,7 +473,7 @@ export default function Header() {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link> */}
             <Link href="/about" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
-              About
+              {t('nav.about')}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
             {/* <Link 
@@ -490,7 +492,7 @@ export default function Header() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link> */}
             <Link href="/collections" className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group" data-dynamic-color="true">
-              Collections
+              {t('nav.collections')}
              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
             
@@ -501,7 +503,7 @@ export default function Header() {
               onMouseLeave={handleShopMouseLeave}
             >
               <button className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group">
-                Shop
+                {t('nav.shop')}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
               </button>
               
@@ -654,7 +656,7 @@ export default function Header() {
                    onClick={() => signIn('google')}
                    aria-label="Sign in with Google"
                  >
-                Sign In
+                {t('nav.signIn')}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
                  </button>
                  
@@ -665,7 +667,7 @@ export default function Header() {
                  onClick={() => setCartSidebarOpen(true)}
                  aria-label="Shopping bag"
                >
-                 <span className="relative">Shopping Bag</span>
+                 <span className="relative">{t('nav.shoppingBag')}</span>
                  {state.itemCount > 0 && (
                    <span className="text-xs">({state.itemCount})</span>
                  )}

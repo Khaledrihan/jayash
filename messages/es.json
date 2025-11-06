@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "about": "Acerca de",
+    "collections": "Colecciones",
+    "shop": "Tienda",
+    "brand": "JAYASH",
+    "search": "Buscar",
+    "signIn": "Iniciar sesión",
+    "shoppingBag": "Bolsa de compras"
+  },
+  "banner": {
+    "fall2025": "Compra la colección de moda femenina otoño 2025"
+  },
+  "footer": {
+    "about": "Acerca de",
+    "contactUs": "Contáctanos",
+    "social": "Redes sociales",
+    "shipping": "Envíos",
+    "returnPolicy": "Política de devoluciones",
+    "startReturn": "Iniciar una devolución",
+    "legalPrivacy": "Legal y privacidad",
+    "terms": "Términos",
+    "faq": "Preguntas frecuentes",
+    "newsletter": "Suscríbete a nuestro boletín",
+    "emailPlaceholder": "Tu dirección de correo electrónico",
+    "privacyAgree": "Acepto la política de privacidad",
+    "copyright": "JAYASH © 2025 Todos los derechos reservados",
+    "chooseLanguage": "Elegir idioma:",
+    "selectCountry": "Seleccionar país:"
+  },
+  "about": {
+    "title": "Acerca de JAYASH",
+    "description": "Jayash es una casa de moda de lujo definida por la contención, la estructura y la forma. Fundada por Jana Yamani Shehstawi, la marca existe en la intersección entre el arte y el diseño, donde la silueta y la textura crean un lenguaje de expresión atemporal.\n\nCada pieza está confeccionada a mano por artesanos, concebida con intención y claridad. Producida en ediciones limitadas de cincuenta unidades, cada prenda está numerada individualmente, preservando su rareza e integridad. Una vez lanzado, un diseño nunca se reproduce.\n\nJayash funciona como un atelier, donde cada pieza se realiza por encargo, elaborada lentamente con precisión y propósito.\n\nUna exploración del poder silencioso y la rebeldía refinada, Jayash no solo se lleva puesta, se experimenta.",
+    "designerTitle": "Acerca de la diseñadora",
+    "designerDescription": "Jana es una diseñadora egipcia cuya visión está moldeada por la dualidad de su herencia y sus años vividos en Europa. Fue allí donde su curiosidad por la moda se transformó en una búsqueda de por vida del diseño, llevándola a estudiar el oficio y perfeccionar su voz artística.\n\nJana se propuso crear una marca que refleje el diálogo entre culturas, fusionando la profundidad y modestia de sus raíces egipcias con la sensibilidad progresiva y vanguardista de la moda europea.\n\nA través de Jayash, traduce sus experiencias en prendas que encarnan autenticidad, precisión y emoción — piezas que hablan suavemente pero dejan una impresión duradera."
+  }
+}
+

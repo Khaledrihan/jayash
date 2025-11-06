@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "../Contexts/CartContext";
 import SessionWrapper from "../components/providers/session-provider";
+import { TranslationProvider } from "../lib/TranslationContext";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -99,9 +100,11 @@ export default function RootLayout({
         style={{ fontFamily: 'Century Gothic, Arial, Helvetica, sans-serif' }}
       >
         <SessionWrapper>
-          <CartProvider>
-            {children}
-          </CartProvider>
+          <TranslationProvider>
+            <CartProvider>
+              {children}
+            </CartProvider>
+          </TranslationProvider>
         </SessionWrapper>
       </body>
     </html>

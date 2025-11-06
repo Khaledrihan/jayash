@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { ChevronRight, Instagram } from 'lucide-react'
+import { useTranslation, type Locale, currencyConfig } from '../../lib/TranslationContext'
 
 
 export default function Footer() {
@@ -12,6 +13,7 @@ export default function Footer() {
   // Success/error messages
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState<'success' | 'error' | ''>('')
+  const { t, locale, setLocale, currency } = useTranslation()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -76,19 +78,19 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
                 <a href="/about" className="hover:text-black transition-colors">
-                  About
+                  {t('footer.about')}
                 </a>
               </li>
               
               <li>
                 <a href="mailto:info@jayash.com" className="hover:text-black transition-colors">
-                  Contact Us
+                  {t('footer.contactUs')}
                 </a>
               </li>
               <li>
                 <a href="https://instagram.com/ja.ya.sh" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
                   <Instagram className="w-4 h-4 mr-2" strokeWidth={1} />
-                 Social
+                 {t('footer.social')}
                 </a>
               </li>
             </ul>
@@ -99,17 +101,17 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
                 <a href="/shipping" className="hover:text-black transition-colors">
-                  Shipping
+                  {t('footer.shipping')}
                 </a>
               </li>
               <li>
                 <a href="/refund" className="hover:text-black transition-colors">
-                  Return Policy
+                  {t('footer.returnPolicy')}
                 </a>
               </li>
               <li>
                 <a href="/return" className="hover:text-black transition-colors">
-                  Start a Return
+                  {t('footer.startReturn')}
                 </a>
               </li>
              
@@ -121,17 +123,17 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
                 <a href="/privacy" className="hover:text-black transition-colors">
-                  Legal & Privacy
+                  {t('footer.legalPrivacy')}
                 </a>
               </li>
               <li>
                 <a href="/terms" className="hover:text-black transition-colors">
-                 Terms
+                 {t('footer.terms')}
                 </a>
               </li>
               <li>
                 <a href="/faq" className="hover:text-black transition-colors">
-                  FAQ
+                  {t('footer.faq')}
                 </a>
               </li>
             </ul>
@@ -139,7 +141,7 @@ export default function Footer() {
 
           {/* Column 4 - Newsletter */}
           <div>
-            <h3 className="text-sm font-medium text-black mb-4">Subscribe to our Newsletter</h3>
+            <h3 className="text-sm font-medium text-black mb-4">{t('footer.newsletter')}</h3>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex">
@@ -147,7 +149,7 @@ export default function Footer() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
+                  placeholder={t('footer.emailPlaceholder')}
                   className="flex-1 px-0 py-2 text-xs border-0 border-b border-gray-300 focus:border-black focus:outline-none bg-transparent placeholder-gray-500"
                   required
                   suppressHydrationWarning
@@ -177,7 +179,7 @@ export default function Footer() {
                   required
                 />
                 <label htmlFor="privacy" className="text-left leading-relaxed">
-                  I agree to the{' '}
+                  {t('footer.privacyAgree').split('Privacy Policy')[0]}
                   <a href="/privacy" className="underline hover:no-underline">
                     Privacy Policy
                   </a>
@@ -196,24 +198,57 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-12 mt-12 border-t border-gray-100">
-          {/* <div className="flex items-center space-x-8 mb-4 md:mb-0">
-            <Image
-              src={logoImage}
-              alt="JAYASH"
-              className="h-60"
-              width={100}
-              height={100}
-            />
-          </div> */}
+        {/* Language & Country Selector */}
+        <div className="pt-12 mt-12 border-t border-gray-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-md">
+            {/* Language Selector */}
+            <div>
+              <label htmlFor="language" className="block text-xs font-medium text-gray-700 mb-2">
+                {t('footer.chooseLanguage')}
+              </label>
+              <select
+                id="language"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white"
+              >
+                <option value="en">English</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="es">Español (Spanish)</option>
+              </select>
+            </div>
 
-          <div className="text-xs text-gray-500">
-            JAYASH © 2025 All Right Reserved 
+            {/* Country Selector (reflects currency) */}
+            <div>
+              <label htmlFor="country" className="block text-xs font-medium text-gray-700 mb-2">
+                {t('footer.selectCountry')}
+              </label>
+              <select
+                id="country"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white"
+              >
+                <option value="en">United States ({currencyConfig.en.code})</option>
+                <option value="ar">Egypt ({currencyConfig.ar.code})</option>
+                <option value="es">Spain ({currencyConfig.es.code})</option>
+              </select>
+            </div>
           </div>
-          {/* <div className="text-xs text-gray-500">
-            Site Credit: <a href="https:///" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">Ahmed Ibrahim</a>
-          </div> */}
+          
+          {/* Current Currency Display */}
+          <div className="mt-4 text-xs text-gray-600">
+            {locale === 'en' && 'Currency: US Dollar ($)'}
+            {locale === 'ar' && 'العملة: الجنيه المصري (E£)'}
+            {locale === 'es' && 'Moneda: Euro (€)'}
+          </div>
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 mt-8">
+          <div className="text-xs text-gray-500">
+            {t('footer.copyright')}
+          </div>
         </div>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
 import Nav from '../sections/Nav';
 import Footer from '../sections/Footer';
+import { useTranslation } from '../../lib/TranslationContext';
 
 // Animated Counter Hook
 const useCounter = (end: number, duration = 5000, shouldStart = false) => {
@@ -38,6 +39,7 @@ const AboutPage = () => {
   const statsRef = React.useRef(null);
   const isStatsInView = useInView(statsRef, { once: true, amount: 0.3 });
   const [hasStarted, setHasStarted] = useState(false);
+  const { t } = useTranslation();
   
   const count140 = useCounter(140, 5000, startCounting);
   const count30 = useCounter(30, 5000, startCounting);
@@ -94,7 +96,7 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-             About JAYASH
+             {t('about.title')}
             </motion.h1>
             
             
@@ -105,23 +107,8 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80">
-              Jayash is a luxury fashion house defined by restraint, structure, and form. Founded by Jana
-Yamani Shehstawi, the brand exists at the intersection of art and design—where silhouette and
-texture create a language of timeless expression.
-<br />
-Each piece is hand-tailored by artisans, conceived with intention and clarity. Produced in limited
-editions of fifty, every garment is individually numbered, preserving its rarity and integrity. Once
-released, a design is never reproduced. <br/>
-
-<br />
-Jayash operates as an atelier, where each piece is made to order—crafted slowly, with precision
-and purpose. <br />
-
-<br /> 
-An exploration of quiet power and refined rebellion, Jayash is not simply worn. It is experienced
-
-
+              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+                {t('about.description')}
               </p>
             </motion.div>
             <motion.h2 
@@ -130,7 +117,7 @@ An exploration of quiet power and refined rebellion, Jayash is not simply worn. 
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-            About the designer
+            {t('about.designerTitle')}
             </motion.h2>
             <motion.div 
               className="max-w-4xl mx-auto mb-8 lg:mb-12 px-4"
@@ -138,18 +125,8 @@ An exploration of quiet power and refined rebellion, Jayash is not simply worn. 
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80">
-              Jana is an Egyptian designer whose vision is shaped by the duality of her heritage and her
-years spent in Europe. It was there that her curiosity for fashion evolved into a lifelong pursuit of
-design, leading her to study the craft and refine her artistic voice{" "}
-<br />
-                Jana set out to
-create a brand that reflects the dialogue between cultures — merging the depth and modesty of
-her Egyptian roots with the progressive, avant-garde sensibility of European fashion.
-<br />
-Through Jayash, she translates her experiences into garments that embody authenticity,
-precision, and emotion — pieces that speak softly yet leave a lasting impression.
-
+              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+                {t('about.designerDescription')}
               </p>
             </motion.div>
           </div>

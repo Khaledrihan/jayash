@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "about": "About",
+    "collections": "Collections",
+    "shop": "Shop",
+    "brand": "JAYASH",
+    "search": "Search",
+    "signIn": "Sign In",
+    "shoppingBag": "Shopping Bag"
+  },
+  "banner": {
+    "fall2025": "shop the fall 2025 womenswear collection"
+  },
+  "footer": {
+    "about": "About",
+    "contactUs": "Contact Us",
+    "social": "Social",
+    "shipping": "Shipping",
+    "returnPolicy": "Return Policy",
+    "startReturn": "Start a Return",
+    "legalPrivacy": "Legal & Privacy",
+    "terms": "Terms",
+    "faq": "FAQ",
+    "newsletter": "Subscribe to our Newsletter",
+    "emailPlaceholder": "Your email address",
+    "privacyAgree": "I agree to the Privacy Policy",
+    "copyright": "JAYASH © 2025 All Right Reserved",
+    "chooseLanguage": "Choose language:",
+    "selectCountry": "Select country:"
+  },
+  "about": {
+    "title": "About JAYASH",
+    "description": "Jayash is a luxury fashion house defined by restraint, structure, and form. Founded by Jana Yamani Shehstawi, the brand exists at the intersection of art and design—where silhouette and texture create a language of timeless expression.\n\nEach piece is hand-tailored by artisans, conceived with intention and clarity. Produced in limited editions of fifty, every garment is individually numbered, preserving its rarity and integrity. Once released, a design is never reproduced.\n\nJayash operates as an atelier, where each piece is made to order—crafted slowly, with precision and purpose.\n\nAn exploration of quiet power and refined rebellion, Jayash is not simply worn. It is experienced.",
+    "designerTitle": "About the designer",
+    "designerDescription": "Jana is an Egyptian designer whose vision is shaped by the duality of her heritage and her years spent in Europe. It was there that her curiosity for fashion evolved into a lifelong pursuit of design, leading her to study the craft and refine her artistic voice.\n\nJana set out to create a brand that reflects the dialogue between cultures — merging the depth and modesty of her Egyptian roots with the progressive, avant-garde sensibility of European fashion.\n\nThrough Jayash, she translates her experiences into garments that embody authenticity, precision, and emotion — pieces that speak softly yet leave a lasting impression."
+  }
+}
+

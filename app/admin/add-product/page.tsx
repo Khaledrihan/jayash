@@ -308,7 +308,6 @@ const AddProductPage = () => {
                                 { name: 'White', hex: '#FFFFFF' },
                                 { name: 'Gray', hex: '#808080' },
                                 { name: 'Light Gray', hex: '#D3D3D3' },
-                                { name: 'Brown', hex: '#8B4513' },
                                 { name: 'Tan', hex: '#D2B48C' },
                                 { name: 'Navy', hex: '#000080' },
                                 { name: 'Blue', hex: '#4169E1' },
@@ -319,7 +318,19 @@ const AddProductPage = () => {
                                 { name: 'Burgundy', hex: '#800020' },
                                 { name: 'Maroon', hex: '#800000' },
                                 { name: 'Camel', hex: '#C19A6B' },
-                                { name: 'Charcoal', hex: '#36454F' }
+                                { name: 'Charcoal', hex: '#36454F' },
+                                { name: 'Charcoal Slate', hex: '#36454F' },
+{ name: 'Stone Beige', hex: '#D1BFA3' },
+{ name: 'Rich Espresso', hex: '#3B2F2F' },
+{ name: 'Porcelain', hex: '#FBE8EB' },
+{ name: 'Pure White', hex: '#FFFFFF' },
+{ name: 'Midnight Black', hex: '#000000' },
+{ name: 'Olive Drab', hex: '#6B8E23' },
+{ name: 'Camel Tan', hex: '#C19A6B' },
+{ name: 'Off White', hex: '#FAF9F6' },
+{ name: 'Brown', hex: '#654321'} 
+
+
                               ].map((color) => (
                                 <button
                                   key={color.name}

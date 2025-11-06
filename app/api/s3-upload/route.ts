@@ -138,24 +138,31 @@ export async function POST(request: NextRequest) {
       message: 'File uploaded successfully to S3',
     });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('❌ S3 upload error:', error);
+    console.error('❌ Error name:', error?.name);
+    console.error('❌ Error message:', error?.message);
+    console.error('❌ Error code:', error?.code);
+    console.error('❌ Full error:', JSON.stringify(error, null, 2));
     
     // Provide more helpful error messages
     let errorMessage = 'Failed to upload file';
+    let errorDetails = '';
+    
     if (error instanceof Error) {
       errorMessage = error.message;
+      errorDetails = error.stack || '';
       
       // Check for common AWS errors
       if (errorMessage.includes('ENOTFOUND')) {
         errorMessage = 'Cannot connect to AWS S3. Please check your AWS_REGION setting.';
-      } else if (errorMessage.includes('InvalidAccessKeyId')) {
+      } else if (errorMessage.includes('InvalidAccessKeyId') || (error as any).code === 'InvalidAccessKeyId') {
         errorMessage = 'Invalid AWS Access Key. Please check your ALKADY_AWS_ACCESS_KEY_ID.';
-      } else if (errorMessage.includes('SignatureDoesNotMatch')) {
+      } else if (errorMessage.includes('SignatureDoesNotMatch') || (error as any).code === 'SignatureDoesNotMatch') {
         errorMessage = 'Invalid AWS Secret Key. Please check your ALKADY_AWS_SECRET_ACCESS_KEY.';
-      } else if (errorMessage.includes('NoSuchBucket')) {
+      } else if (errorMessage.includes('NoSuchBucket') || (error as any).code === 'NoSuchBucket') {
         errorMessage = 'S3 Bucket not found. Please check your ALKADY_AWS_S3_BUCKET_NAME.';
-      } else if (errorMessage.includes('AccessDenied')) {
+      } else if (errorMessage.includes('AccessDenied') || (error as any).code === 'AccessDenied') {
         errorMessage = 'Access denied to S3 bucket. Please check your IAM permissions.';
       }
     }
@@ -164,7 +171,9 @@ export async function POST(request: NextRequest) {
       { 
         success: false, 
         error: errorMessage,
-        details: error instanceof Error ? error.stack : undefined
+        errorCode: error?.code || 'UNKNOWN',
+        errorName: error?.name || 'Unknown Error',
+        details: errorDetails
       },
       { status: 500 }
     );

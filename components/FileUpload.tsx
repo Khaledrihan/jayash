@@ -19,6 +19,60 @@ const FileUpload: React.FC<FileUploadProps> = ({
 }) => {
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+
+  // Compress image before uploading
+  const compressImage = async (file: File): Promise<File> => {
+    // Only compress images, not videos
+    if (!file.type.startsWith('image/')) {
+      return file;
+    }
+
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target?.result as string;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+
+          // Resize if image is too large (max 1920px width)
+          const maxWidth = 1920;
+          if (width > maxWidth) {
+            height = (height * maxWidth) / width;
+            width = maxWidth;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(img, 0, 0, width, height);
+
+          // Convert to blob with 85% quality
+          canvas.toBlob(
+            (blob) => {
+              if (blob) {
+                const compressedFile = new File([blob], file.name, {
+                  type: 'image/jpeg',
+                  lastModified: Date.now(),
+                });
+                console.log(`🗜️ Compressed: ${(file.size / 1024 / 1024).toFixed(2)}MB → ${(compressedFile.size / 1024 / 1024).toFixed(2)}MB`);
+                resolve(compressedFile);
+              } else {
+                resolve(file);
+              }
+            },
+            'image/jpeg',
+            0.85
+          );
+        };
+      };
+    });
+  };
 
   // Handle file selection
   const handleFileSelect = async (file: File) => {
@@ -34,57 +88,111 @@ const FileUpload: React.FC<FileUploadProps> = ({
     setUploading(true);
 
     try {
+      // Compress image before uploading
+      const processedFile = await compressImage(file);
       // Detect if file is video
-      const isVideo = file.type.startsWith('video/') || 
-                   file.name.toLowerCase().includes('.mp4') ||
-                   file.name.toLowerCase().includes('.mov') ||
-                   file.name.toLowerCase().includes('.avi') ||
-                   file.name.toLowerCase().includes('.webm');
+      const isVideo = processedFile.type.startsWith('video/') || 
+                   processedFile.name.toLowerCase().includes('.mp4') ||
+                   processedFile.name.toLowerCase().includes('.mov') ||
+                   processedFile.name.toLowerCase().includes('.avi') ||
+                   processedFile.name.toLowerCase().includes('.webm');
       
       const resourceType = isVideo ? 'video' : 'image';
 
       console.log('📹 File type check:', {
-        fileName: file.name,
-        fileType: file.type,
+        fileName: processedFile.name,
+        fileType: processedFile.type,
         isVideo: isVideo,
         resourceType: resourceType,
-        fileSize: `${(file.size / 1024 / 1024).toFixed(2)}MB`
+        fileSize: `${(processedFile.size / 1024 / 1024).toFixed(2)}MB`
       });
 
-      // Upload to S3
-      console.log('☁️ Uploading to S3...');
-      const formData = new FormData();
-      formData.append('file', file);
-      
-      const response = await fetch('/api/s3-upload', { 
-        method: 'POST', 
-        body: formData 
+      // STEP 1: Get presigned URL from our API
+      console.log('🔑 Requesting presigned URL...');
+      const presignedResponse = await fetch('/api/s3-presigned-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: processedFile.name,
+          fileType: processedFile.type,
+          fileSize: processedFile.size
+        })
       });
+
+      if (!presignedResponse.ok) {
+        const errorData = await presignedResponse.json();
+        throw new Error(errorData?.error || 'Failed to get upload URL');
+      }
+
+      const { presignedUrl, publicUrl, resourceType: uploadResourceType } = await presignedResponse.json();
+      console.log('✅ Got presigned URL');
+      console.log('🔗 Public URL will be:', publicUrl);
+
+      // STEP 2: Upload directly to S3 using presigned URL with progress tracking
+      console.log('☁️ Uploading directly to S3...');
+      const uploadStartTime = Date.now();
       
-      console.log('📡 S3 upload status:', response.status);
-      const data = await response.json();
-      
-      if (response.ok && data.success && data.url) {
-        // Determine if it's a video based on resource_type or file type
-        const uploadedIsVideo = data.resource_type === 'video' || isVideo;
+      // Use XMLHttpRequest for progress tracking
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
         
-        console.log('✅ Upload complete:', { 
-          url: data.url, 
-          resource_type: data.resource_type, 
-          file_type: file.type, 
-          isVideo: uploadedIsVideo 
+        // Track upload progress
+        xhr.upload.addEventListener('progress', (event) => {
+          if (event.lengthComputable) {
+            const percentComplete = Math.round((event.loaded / event.total) * 100);
+            setUploadProgress(percentComplete);
+            console.log(`📊 Upload progress: ${percentComplete}%`);
+          }
         });
         
-        onUpload(data.url, uploadedIsVideo);
-        alert(`✅ ${uploadedIsVideo ? 'Video' : 'Image'} uploaded successfully!`);
-      } else {
-        throw new Error(data?.error || `Upload failed with status ${response.status}`);
-      }
+        // Handle completion
+        xhr.addEventListener('load', () => {
+          if (xhr.status === 200) {
+            resolve();
+          } else {
+            reject(new Error(`S3 upload failed: ${xhr.statusText}`));
+          }
+        });
+        
+        // Handle errors
+        xhr.addEventListener('error', () => {
+          reject(new Error('Network error during upload'));
+        });
+        
+        xhr.addEventListener('abort', () => {
+          reject(new Error('Upload cancelled'));
+        });
+        
+        // Start upload
+        xhr.open('PUT', presignedUrl);
+        xhr.setRequestHeader('Content-Type', processedFile.type);
+        xhr.send(processedFile);
+      });
+
+      const uploadDuration = ((Date.now() - uploadStartTime) / 1000).toFixed(2);
+      console.log(`⚡ Upload completed in ${uploadDuration} seconds`);
+
+      // Determine if it's a video
+      const uploadedIsVideo = uploadResourceType === 'video' || isVideo;
+      
+      console.log('✅ Upload complete:', { 
+        url: publicUrl,
+        resource_type: uploadResourceType,
+        file_type: file.type,
+        isVideo: uploadedIsVideo,
+        duration: `${uploadDuration}s`
+      });
+      
+      onUpload(publicUrl, uploadedIsVideo);
+      alert(`✅ ${uploadedIsVideo ? 'Video' : 'Image'} uploaded successfully in ${uploadDuration}s!`);
+      
     } catch (error) {
       console.error('💥 Error uploading file:', error);
-      alert(`Error uploading file: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+      alert(`❌ Error uploading file: ${errorMsg}\n\nCheck browser console (F12) for more details.`);
     } finally {
       setUploading(false);
+      setUploadProgress(0);
     }
   };
 
@@ -137,9 +245,21 @@ const FileUpload: React.FC<FileUploadProps> = ({
         onDragLeave={handleDragLeave}
       >
         {uploading ? (
-          <div className="flex items-center justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
-            <span className="ml-2 text-black dark:text-white">Uploading...</span>
+          <div className="space-y-4">
+            <div className="flex items-center justify-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+              <span className="ml-2 text-black dark:text-white">Uploading... {uploadProgress}%</span>
+            </div>
+            {/* Progress Bar */}
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+              <div 
+                className="bg-blue-500 h-full transition-all duration-300 ease-out"
+                style={{ width: `${uploadProgress}%` }}
+              />
+            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+              Please wait, this may take a minute for large files...
+            </p>
           </div>
         ) : currentUrl ? (
           <div>

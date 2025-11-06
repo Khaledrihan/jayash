@@ -72,8 +72,38 @@ export default function Footer() {
     <footer id="footer" className="bg-white border-t border-gray-100 mt-20">
       {/* Footer Links */}
       <div className="max-w-6xl mx-auto px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Column 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-12">
+          {/* Column 1 - Language */}
+          <div>
+            <p className="text-xs text-gray-500 mb-4">{t('footer.chooseLanguage')}</p>
+            <select
+              id="language"
+              value={locale}
+              onChange={(e) => setLocale(e.target.value as Locale)}
+              className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+
+          {/* Column 2 - Country */}
+          <div>
+            <p className="text-xs text-gray-500 mb-4">{t('footer.selectCountry')}</p>
+            <select
+              id="country"
+              value={locale}
+              onChange={(e) => setLocale(e.target.value as Locale)}
+              className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
+            >
+              <option value="en">United States</option>
+              <option value="ar">Egypt</option>
+              <option value="es">Spain</option>
+            </select>
+          </div>
+          
+          {/* Column 3 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -96,7 +126,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2 */}
+          {/* Column 4 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -118,7 +148,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3 */}
+          {/* Column 5 */}
           <div>
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
@@ -139,7 +169,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 - Newsletter */}
+          {/* Column 6 - Newsletter */}
           <div>
             <h3 className="text-sm font-medium text-black mb-4">{t('footer.newsletter')}</h3>
             
@@ -198,43 +228,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Language & Country Selector - Minimal Style */}
-        <div className="pt-12 mt-12 border-t border-gray-100">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Language Selector */}
-            <div>
-              <p className="text-xs text-gray-500 mb-3">{t('footer.chooseLanguage')}</p>
-              <select
-                id="language"
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as Locale)}
-                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
-              >
-                <option value="en">English</option>
-                <option value="ar">العربية</option>
-                <option value="es">Español</option>
-              </select>
-            </div>
-
-            {/* Country Selector */}
-            <div>
-              <p className="text-xs text-gray-500 mb-3">{t('footer.selectCountry')}</p>
-              <select
-                id="country"
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as Locale)}
-                className="text-sm text-gray-600 hover:text-black transition-colors bg-transparent border-none focus:outline-none cursor-pointer"
-              >
-                <option value="en">United States</option>
-                <option value="ar">Egypt</option>
-                <option value="es">Spain</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
         {/* Bottom Footer */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 mt-8">
+        <div className="flex flex-col md:flex-row justify-between items-center pt-12 mt-12 border-t border-gray-100">
           <div className="text-xs text-gray-500">
             {t('footer.copyright')}
           </div>

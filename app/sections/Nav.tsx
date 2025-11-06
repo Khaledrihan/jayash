@@ -145,8 +145,9 @@ export default function Header() {
 
     if (typeof window === 'undefined') return;
 
-    // Handle navigation
-    if (url.pathname !== window.location.pathname) {
+    // Handle navigation - check BOTH pathname AND search params (query strings)
+    const currentUrl = new URL(window.location.href);
+    if (url.pathname !== currentUrl.pathname || url.search !== currentUrl.search) {
       window.location.href = url.href;
       return;
     }

@@ -22,6 +22,7 @@ export default function Header() {
   const [shopDropdownOpen, setShopDropdownOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [mobileReadyToWearOpen, setMobileReadyToWearOpen] = useState(false);
+  const [desktopReadyToWearOpen, setDesktopReadyToWearOpen] = useState(false);
   const [dropdownCloseTimer, setDropdownCloseTimer] = useState<NodeJS.Timeout | null>(null);
   const { data: session, status } = useSession();
   const { state } = useCart();
@@ -507,7 +508,7 @@ export default function Header() {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
               </button>
               
-              {/* Shop Dropdown Menu - All Categories */}
+              {/* Shop Dropdown Menu - Nested with Ready to Wear */}
               {shopDropdownOpen && (
                 <div 
                   className="absolute left-0 top-full mt-2 w-52 bg-white shadow-lg border border-gray-200 py-3 z-50"
@@ -522,62 +523,78 @@ export default function Header() {
                     View All
                   </Link>
                   
-                  {/* New Arrivals */}
-                  <Link 
-                    href="/shop?category=New Arrivals"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                  {/* Ready to Wear - Submenu */}
+                  <div 
+                    className="relative"
+                    onMouseEnter={() => setDesktopReadyToWearOpen(true)}
+                    onMouseLeave={() => setDesktopReadyToWearOpen(false)}
                   >
-                    New Arrivals
-                  </Link>
-                  
-                  {/* Outerwear */}
-                  <Link 
-                    href="/shop?category=Outerwear"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Outerwear
-                  </Link>
-                  
-              
-                  {/* Sweatshirts */}
-                  <Link 
-                    href="/shop?category=Sweatshirts"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Sweatshirts
-                  </Link>
-                  
-                  {/* Tops */}
-                  <Link 
-                    href="/shop?category=Tops"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Tops
-                  </Link>
-                  
-                  {/* Dresses */}
-                  <Link 
-                    href="/shop?category=Dresses"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Dresses
-                  </Link>
-                  
-                  {/* Skirts */}
-                  <Link 
-                    href="/shop?category=Skirts"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Skirts
-                  </Link>
-                  
-                  {/* Pants & Shorts */}
-                  <Link 
-                    href="/shop?category=Pants & Shorts"
-                    className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
-                  >
-                    Pants & Shorts
-                  </Link>
+                    <div className="px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-normal cursor-pointer flex items-center justify-between">
+                      Ready to Wear
+                      <span className="text-xs">→</span>
+                    </div>
+                    
+                    {/* Ready to Wear Submenu */}
+                    {desktopReadyToWearOpen && (
+                      <div className="absolute left-full top-0 ml-1 w-52 bg-white shadow-lg border border-gray-200 py-3">
+                        {/* New Arrivals */}
+                        <Link 
+                          href="/shop?category=New Arrivals"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          New Arrivals
+                        </Link>
+                        
+                        {/* Outerwear */}
+                        <Link 
+                          href="/shop?category=Outerwear"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Outerwear
+                        </Link>
+                        
+                        {/* Sweatshirts */}
+                        <Link 
+                          href="/shop?category=Sweatshirts"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Sweatshirts
+                        </Link>
+                        
+                        {/* Tops */}
+                        <Link 
+                          href="/shop?category=Tops"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Tops
+                        </Link>
+                        
+                        {/* Dresses */}
+                        <Link 
+                          href="/shop?category=Dresses"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Dresses
+                        </Link>
+                        
+                        {/* Skirts */}
+                        <Link 
+                          href="/shop?category=Skirts"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Skirts
+                        </Link>
+                        
+                        {/* Pants & Shorts */}
+                        <Link 
+                          href="/shop?category=Pants & Shorts"
+                          className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
+                        >
+                          Pants & Shorts
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>

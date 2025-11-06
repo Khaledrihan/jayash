@@ -119,7 +119,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="https://instagram.com/ja.ya.sh" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
-                  <Instagram className="w-4 h-4 mr-2" strokeWidth={1} />
+                 
                  {t('footer.social')}
                 </a>
               </li>

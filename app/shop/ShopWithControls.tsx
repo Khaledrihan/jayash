@@ -37,6 +37,16 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
   const [lastRefresh, setLastRefresh] = useState<number>(Date.now());
   const [filterView, setFilterView] = useState<'main' | 'colors' | 'sizes' | 'availability'>('main');
   
+  // Debug: Log all products and their categories on mount
+  useEffect(() => {
+    console.log('🛍️ All products loaded:', initialProducts.length);
+    initialProducts.forEach(p => {
+      if (p.categories && p.categories.length > 0) {
+        console.log(`   - ${p.name}: categories =`, p.categories);
+      }
+    });
+  }, [initialProducts]);
+  
   // Update category when URL changes
   useEffect(() => {
     if (categoryFromUrl) {
@@ -106,7 +116,16 @@ export function ShopWithControls({ initialProducts }: ShopWithControlsProps) {
     return products.filter(product => {
       // Filter by category first
       if (currentCategory !== 'All') {
-        const hasCategory = product.categories && Array.isArray(product.categories) && product.categories.includes(currentCategory);
+        const hasCategory = product.categories && Array.isArray(product.categories) && 
+          product.categories.some(cat => 
+            cat.trim().toLowerCase() === currentCategory.trim().toLowerCase()
+          );
+        
+        // Debug logging for category filtering
+        if (!hasCategory && product.categories && product.categories.length > 0) {
+          console.log(`Product "${product.name}" categories:`, product.categories, `Looking for: "${currentCategory}"`);
+        }
+        
         if (!hasCategory) return false;
       }
 

@@ -57,9 +57,11 @@ export async function GET(request: NextRequest) {
         .lean(); // 🚀 3x faster queries with lean()
       console.log('⚡ Found', activeProducts.length, featuredOnly ? 'featured' : 'active', 'products LIGHTNING FAST!');
       
-      // Debug product categories
+      // Debug product categories with detailed info
       activeProducts.forEach(product => {
-        console.log(`📦 Product: ${product.name}, Categories: ${product.categories}, IsActive: ${product.isActive}`);
+        console.log(`📦 Product: ${product.name}`);
+        console.log(`   Categories:`, JSON.stringify(product.categories));
+        console.log(`   IsActive: ${product.isActive}`);
       });
 
       // ⚡ CACHE IT: Store for 60 seconds for optimal performance

@@ -194,7 +194,8 @@ export default function Header() {
   const handleShopMouseLeave = () => {
     const timer = setTimeout(() => {
       setShopDropdownOpen(false);
-    }, 300); // 300ms delay before closing
+      setDesktopReadyToWearOpen(false); // Also close nested menu
+    }, 500); // 500ms delay - longer and more stable
     setDropdownCloseTimer(timer);
   };
 
@@ -204,13 +205,17 @@ export default function Header() {
       clearTimeout(readyToWearCloseTimer);
       setReadyToWearCloseTimer(null);
     }
+    if (dropdownCloseTimer) {
+      clearTimeout(dropdownCloseTimer);
+      setDropdownCloseTimer(null);
+    }
     setDesktopReadyToWearOpen(true);
   };
 
   const handleReadyToWearMouseLeave = () => {
     const timer = setTimeout(() => {
       setDesktopReadyToWearOpen(false);
-    }, 400); // 400ms delay - slightly longer for nested menu
+    }, 600); // 600ms delay - very stable for nested menu
     setReadyToWearCloseTimer(timer);
   };
 
@@ -558,7 +563,7 @@ export default function Header() {
                     {/* Ready to Wear Submenu */}
                     {desktopReadyToWearOpen && (
                       <div 
-                        className="absolute left-full top-0 ml-1 w-52 bg-white shadow-lg border border-gray-200 py-3"
+                        className="absolute left-full top-0 -ml-1 w-52 bg-white shadow-lg border border-gray-200 py-3"
                         onMouseEnter={handleReadyToWearMouseEnter}
                         onMouseLeave={handleReadyToWearMouseLeave}
                       >

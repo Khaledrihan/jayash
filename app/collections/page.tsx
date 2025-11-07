@@ -30,7 +30,7 @@ const CollectionsPage = () => {
     {
       id: 1,
       title: "AW25 (Paris)",
-      date: "November 11, 2025",
+      date: "November , 2025",
       image: ParisOneImage,
       href: "/collections/paris"
     },

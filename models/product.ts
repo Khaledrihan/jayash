@@ -197,9 +197,9 @@ const ProductSchema = new mongoose.Schema({
   }],
 
   // Product categories - admin can select multiple categories
+  // Note: No enum validation to allow flexibility and backward compatibility
   categories: [{
     type: String,
-    enum: ['New Arrivals', 'Outerwear', 'Sweatshirts', 'Tops', 'Dresses', 'Skirts', 'Pants & Shorts'], // All available categories
     required: false
   }],
 }, {

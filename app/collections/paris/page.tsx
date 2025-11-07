@@ -8,8 +8,11 @@ import Image from 'next/image';
 // Import collection images - replace with actual Paris collection images
 import ParisOneImage from '@/public/images/parisOne-image.jpg'; 
 import ParisTwoImage from '@/public/images/parisTwo-image.jpg';
-import ParisThreeImage from '@/public/images/parisThree-image.jpg';
+import ParisThreeIage from '@/public/images/parisThree-iage.jpg';
 import ParisFourImage from '@/public/images/parisFour-image.jpg';
+import ParisFiveImage from '@/public/images/parisFive-image.jpg';
+import ParisSixImage from '@/public/images/parisSix-image.jpg';
+import ParisSevenImage from '@/public/images/parisSeven-image.jpg';
 import Footer from '@/app/sections/Footer';
 
 // Paris collection page component
@@ -28,8 +31,11 @@ const ParisCollectionPage = () => {
   const galleryImages = [
     { id: 1, image: ParisOneImage },
     { id: 2, image: ParisTwoImage },
-    { id: 3, image: ParisThreeImage },
+    { id: 3, image: ParisThreeIage },
     { id: 4, image: ParisFourImage },
+    { id: 5, image: ParisFiveImage },
+    {id: 6, image: ParisSixImage},
+    { id: 7, image: ParisSevenImage },
   ];
 
   return (

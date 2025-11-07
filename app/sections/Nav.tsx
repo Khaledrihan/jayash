@@ -569,6 +569,10 @@ export default function Header() {
                         >
                           New Arrivals
                         </Link>
+                        <Link href="/shop"
+                        className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light">
+                        View All
+                        </Link>
                         
                         {/* Outerwear */}
                         <Link 

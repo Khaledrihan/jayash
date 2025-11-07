@@ -1,7 +1,7 @@
 'use client'
 
 import Image from "next/image"
-import anotherImage from "@/public/images/another-image.jpg"
+import MainPictureImage from "@/public/images/MainPicture-image.jpg"
 import Link from "next/link"
 
 export default function anotherSection() {
@@ -12,7 +12,7 @@ export default function anotherSection() {
         <div className="relative h-[60vh] sm:h-[65vh] lg:h-[100vh]">
           {/* another Image - Balanced with side spaces */}
           <Image
-            src={anotherImage}
+            src={MainPictureImage}
             alt="another Image"
             fill
             className="object-contain"

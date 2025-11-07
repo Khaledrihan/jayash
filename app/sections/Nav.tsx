@@ -426,7 +426,7 @@ export default function Header() {
                         </span>
                       </Link>
                       <Link
-                        href="/shop?category=Pants & Shorts"
+                        href="/shop?category=Pants%20%26%20Shorts"
                         className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
                         onClick={handleClickMobileNavItem}
                       >
@@ -621,7 +621,7 @@ export default function Header() {
                         
                         {/* Pants & Shorts */}
                         <Link 
-                          href="/shop?category=Pants & Shorts"
+                          href="/shop?category=Pants%20%26%20Shorts"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
                           Pants & Shorts

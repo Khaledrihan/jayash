@@ -9,7 +9,7 @@ export default function anotherSection() {
     <section className="relative w-full pt-16 sm:pt-20 lg:pt-0">
       {/* Container with balanced gutters for laptop */}
       <div className="max-w-[1400px] lg:mt-30 mx-auto px-8 lg:px-12 xl:px-16">
-        <div className="relative  h-[50vh] sm:h-[65vh] lg:h-[100vh]">
+        <div className="relative h-[60vh] sm:h-[65vh] lg:h-[100vh]">
           {/* another Image - Balanced with side spaces */}
           <Image
             src={MainPictureImage}
@@ -19,7 +19,7 @@ export default function anotherSection() {
           />
           
           {/* iPhone Text - Inside image container */}
-          <div className="block sm:hidden absolute bottom-15 md:bottom-4 lg:bottom-4 left-0 z-10">
+          <div className="block sm:hidden absolute bottom-4 left-4 z-10">
             <Link
               href="/shop"
               className="inline-block group touch-manipulation min-h-[44px] py-3 px-2 -m-2 rounded"

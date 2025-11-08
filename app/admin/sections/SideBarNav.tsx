@@ -13,7 +13,8 @@ import {
   Menu,
   X,
   Mail,
-  Globe
+  Globe,
+  ArrowDownLeft
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -71,6 +72,13 @@ const createMenuItems = (stats: NavStats | null, currentPath: string) => [
     active: currentPath.includes("/admin/newsletter"),
     count: stats?.subscribers || 0
   },
+  { 
+    icon: ArrowDownLeft, 
+    label: "Return", 
+    href: "/admin/return", 
+    active: currentPath === "/admin/return",
+    count: null
+  },
   // { 
   //   icon: TrendingUp, 
   //   label: "Analytics", 
@@ -99,11 +107,11 @@ const createMenuItems = (stats: NavStats | null, currentPath: string) => [
   //   active: currentPath === "/admin/help",
   //   count: null
   // },
+  
 ]
 
 export function SideBarNav() {
   // State management for sidebar [[memory:7694889]]
-  const [collapsed, setCollapsed] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [navStats, setNavStats] = useState<NavStats | null>(null)
   const [currentPath, setCurrentPath] = useState('/admin')

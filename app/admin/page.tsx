@@ -139,6 +139,7 @@ export function Dashboard() {
   const [currentPath, setCurrentPath] = useState('/admin')
   const [recentOrders, setRecentOrders] = useState<any[]>([])
   const [recentProducts, setRecentProducts] = useState<any[]>([])
+  const [recentReturns, setRecentReturns] = useState<any[]>([])
   const [monthlyData, setMonthlyData] = useState<Array<{name: string, sales: number}>>([
     { name: 'Jan', sales: 0 },
     { name: 'Feb', sales: 0 },
@@ -202,9 +203,14 @@ export function Dashboard() {
         if (dashboardResult.data.recentProducts) {
           setRecentProducts(dashboardResult.data.recentProducts)
         }
-        
-        // Set default monthly data - will be enhanced in background
-        setMonthlyData([
+
+        // Process recent returns from the API response
+        if (dashboardResult.data.returns) {
+          setRecentReturns(dashboardResult.data.returns);
+        }
+         
+         // Set default monthly data - will be enhanced in background
+         setMonthlyData([
           { name: 'Jan', sales: 0 }, { name: 'Feb', sales: 0 }, { name: 'Mar', sales: 0 },
           { name: 'Apr', sales: 0 }, { name: 'May', sales: 0 }, { name: 'Jun', sales: 0 },
           { name: 'Jul', sales: 0 }, { name: 'Aug', sales: 0 }, { name: 'Sep', sales: 0 },
@@ -672,6 +678,66 @@ export function Dashboard() {
                 className="text-sm text-blue-600 hover:text-blue-500 inline-flex items-center"
               >
                 View All Products
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Recent Returns Table */}
+      <Card className="bg-white border-gray-200">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-black">Recent Returns</CardTitle>
+          <CardDescription className="text-gray-600">Latest return requests from customers</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="px-4 py-2 text-left font-medium text-black">Order #</th>
+                  <th className="px-4 py-2 text-left font-medium text-black">Email</th>
+                  <th className="px-4 py-2 text-right font-medium text-black"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentReturns && recentReturns.length > 0 ? (
+                  recentReturns.slice(0, 5).map((returnItem) => (
+                    <tr key={returnItem._id} className="border-b border-gray-200 hover:bg-gray-50">
+                      <td className="px-4 py-2 text-black">{returnItem.orderNumber}</td>
+                      <td className="px-4 py-2 text-black">{returnItem.email}</td>
+                      <td className="px-4 py-2 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            onClick={() => setActiveSection('return')}
+                            className="text-black hover:text-gray-600"
+                          >
+                            View
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-4 text-center text-gray-600">
+                      No recent returns found
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {recentReturns.length > 0 && (
+            <div className="mt-4 text-center">
+              <button
+                onClick={() => setActiveSection('return')}
+                className="text-sm text-blue-600 hover:text-blue-500 inline-flex items-center"
+              >
+                View All Returns
                 <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                 </svg>

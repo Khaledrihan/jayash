@@ -2,13 +2,12 @@
 
 import { 
   LayoutDashboard, 
-  TrendingUp, 
+  ArrowDownLeft,
   Users, 
   UserPlus,
   Calendar,
   FileText,
-  Settings, 
-  HelpCircle,
+  
   DollarSign,
   Menu,
   X,
@@ -61,6 +60,12 @@ export function MobileNav({ currentPath }: MobileNavProps) {
       href: "/admin/newsletter", 
       active: currentPath.includes("/admin/newsletter")
     },
+     {
+    icon: ArrowDownLeft,
+    label: "Return",
+    href:"/admin/return",
+    active: currentPath === "/admin/return"
+    },
     // { 
     //   icon: TrendingUp, 
     //   label: "Analytics", 
@@ -72,7 +77,8 @@ export function MobileNav({ currentPath }: MobileNavProps) {
       label: "Financial", 
       href: "/admin/financial", 
       active: currentPath === "/admin/financial"
-    }
+    },
+   
   ]
 
   const quickActions = [

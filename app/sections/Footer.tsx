@@ -69,7 +69,7 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="bg-white border-t border-gray-100 mt-20">
+    <footer id="footer" className="bg-white border-t border-gray-100 mt-5 md:mt-10 lg:mt-20">
       {/* Footer Links */}
       <div className="max-w-6xl mx-auto px-6 py-16 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-12">
@@ -139,12 +139,12 @@ export default function Footer() {
               </li>
               <li>
                 <a href="/refund" className="hover:text-black transition-colors">
-                  {t('footer.returnPolicy')}
+                  {t('footer.startReturn')}
                 </a>
               </li>
               <li>
                 <a href="/return" className="hover:text-black transition-colors">
-                  {t('footer.startReturn')}
+                  {t('footer.returnPolicy')}
                 </a>
               </li>
              

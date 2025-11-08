@@ -13,7 +13,7 @@ const ThankYouPage = () => {
       <Nav />
       <main className="min-h-screen bg-white pt-20 transition-colors duration-300">
         <div className="px-4 py-16">
-          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black transition-colors duration-300 text-center">LEGAL & POLICY</h1>
+          <h1 className="font-normal pt-4 text-black underline px-10">PRIVACY & POLICY</h1>
           
           <div className="px-10 space-y-6 text-black transition-colors duration-300">
             {/* Intro paragraph - centered */}
@@ -27,7 +27,7 @@ const ThankYouPage = () => {
             
             {/* Section 1 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">1. Information We Collect:</h3>
+              <h3 className=" font-normal pt-4 text-black underline">1. Information We Collect:</h3>
               <p className="text-left">
               We collect information you provide directly to us, such as when you:<br/> - Create an account
 <br/>- Place an order
@@ -40,7 +40,7 @@ usage data, to help us improve our Site’s performance and user experience.
             </div>
              {/* Section 2 */}
              <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">2. How We Use Your Information
+              <h3 className=" font-normal pt-4 text-black underline">2. How We Use Your Information
               </h3>
               <p className="text-left">
               Your information is used to:
@@ -59,7 +59,7 @@ usage data, to help us improve our Site’s performance and user experience.
             
             {/* Section 3 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">3.  Sharing Your Information
+              <h3 className=" font-normal pt-4 text-black underline">3.  Sharing Your Information
               </h3>
               <p className="text-left">
               We do not sell your personal data. We only share information with trusted service providers who help us
@@ -70,7 +70,7 @@ agreements.
             
             {/* Section 4 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">4. International Access
+              <h3 className=" font-normal pt-4 text-black underline">4. International Access
               </h3>
               <p className="text-left">
               As Jayash serves a global audience, your information may be processed in different countries.
@@ -80,7 +80,7 @@ Regardless of location, we apply the same level of care and protection to your d
             
             {/* Section 5 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">5.Data Security</h3>
+              <h3 className=" font-normal pt-4 text-black underline">5.Data Security</h3>
               <p className="text-left">
               We use industry-standard measures to protect your information from unauthorized access, misuse, or
               disclosure. However, no system is entirely secure, and you share your information at your own risk.              </p>
@@ -88,7 +88,7 @@ Regardless of location, we apply the same level of care and protection to your d
             
             {/* Section 6 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">6. Your Rights</h3>
+              <h3 className=" font-normal pt-4 text-black underline">6. Your Rights</h3>
               <p className="text-left">
               You have the right to access, correct, or delete your personal data at any time. To make a request or
 update your preferences, contact us at customercar@ja-yash.com. You may also unsubscribe from our
@@ -98,7 +98,7 @@ communications at any time.
             
             {/* Section 7 */}
             <div className="space-y-2">
-              <h3 className="text-xl font-normal pt-4 text-black underline">7. Changes to this Policy</h3>
+              <h3 className=" font-normal pt-4 text-black underline">7. Changes to this Policy</h3>
               <p className="text-left">
                 We may update this policy periodically. Continued use of our services indicates your acceptance of any changes.
               </p>

@@ -5,6 +5,7 @@ import Order from '../../../../models/order';
 import Promo from '../../../../models/promo';
 import Notification from '../../../../models/notification';
 import Newsletter from '../../../../models/newsletter';
+import Return from '../../../../models/return';
 
 // Enhanced in-memory cache for dashboard data (30 seconds)
 let dashboardCache: { data: any; timestamp: number } | null = null;
@@ -81,8 +82,10 @@ export async function GET(request: NextRequest) {
       .limit(5)
       .select('name price isFeatured createdAt images');
 
+    const returnsPromise = Return.find({}).sort({ createdAt: -1 }).limit(10); // Fetch recent returns
+
     // Get all data in parallel for maximum performance
-    const [orderStats, productStats, recentOrders, recentProducts, totalPromos, activePromos, totalNotifications, totalNewsletterSubscribers, activeNewsletterSubscribers] = await Promise.all([
+    const [orderStats, productStats, recentOrders, recentProducts, totalPromos, activePromos, totalNotifications, totalNewsletterSubscribers, activeNewsletterSubscribers, returns] = await Promise.all([
       orderStatsPromise,
       productStatsPromise,
       recentOrdersPromise,
@@ -91,7 +94,8 @@ export async function GET(request: NextRequest) {
       Promo.countDocuments({ isActive: true }),
       Notification.countDocuments({}),
       Newsletter.countDocuments({}),
-      Newsletter.countDocuments({ isActive: true })
+      Newsletter.countDocuments({ isActive: true }),
+      returnsPromise,
     ]);
 
     // Extract aggregated data
@@ -236,7 +240,12 @@ export async function GET(request: NextRequest) {
         completedOrders: completedOrders,
         activePromos: activePromos,
         totalNewsletterSubscribers: totalNewsletterSubscribers
-      }
+      },
+      returns: returns.map((returnItem: any) => ({
+        _id: returnItem._id,
+        email: returnItem.email,
+        orderNumber: returnItem.orderNumber,
+      })),
     };
 
     console.log('🎉 Dashboard API: Dashboard data prepared successfully');

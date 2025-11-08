@@ -424,8 +424,8 @@ export default function Header() {
                         <span className="text-base sm:text-lg font-light">
                           Skirts
                         </span>
-                      </Link>
-                      <Link
+          </Link>
+          <Link
                         href="/shop?category=Pants%20%26%20Shorts"
                         className="text-black border-t border-gray-200 py-3 sm:py-4 block bg-white w-full transition-all duration-300 hover:bg-gray-50 text-center"
                         onClick={handleClickMobileNavItem}
@@ -464,15 +464,15 @@ export default function Header() {
                 setIsOpen(false);
                 signOut();
               }}
-              className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
-              data-nav-item="true"
-            >
-              <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
-                <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
-                <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
+            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            data-nav-item="true"
+          >
+            <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center">
+              <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
+              <span className="text-2xl sm:text-3xl group-hover/nav-items:pl-4 transition-all duration-500 font-medium">
                   Sign Out ({session.user?.name?.split(' ')[0] || session.user?.email?.split('@')[0]})
-                </span>
-              </div>
+              </span>
+            </div>
             </button>
           )}
         </nav>
@@ -531,7 +531,7 @@ export default function Header() {
             >
               <button className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group">
                 {t('nav.shop')}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
               </button>
               
               {/* Shop Dropdown Menu - Nested with Ready to Wear */}
@@ -601,8 +601,8 @@ export default function Header() {
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
                           Tops
-                        </Link>
-                        
+            </Link>
+          
                         {/* Dresses */}
                         <Link 
                           href="/shop?category=Dresses"

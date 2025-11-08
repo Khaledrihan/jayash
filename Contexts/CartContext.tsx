@@ -157,12 +157,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const allProducts = await response.json();
       
-      // Filter cart items to only include products that:
+      // Validate and update cart items:
       // 1. Still exist in database
       // 2. Are active (isActive = true)
       // 3. Have stock available
+      // 4. Have CURRENT prices from database
       const validItems = items.filter(cartItem => {
-        const product = allProducts.find((p: any) => p._id === cartItem.id);
+        const product = allProducts.products?.find((p: any) => p._id === cartItem.id);
         
         if (!product) {
           console.log(`Product ${cartItem.id} no longer exists - removing from cart`);
@@ -182,6 +183,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             return false;
           }
           
+          // 🚨 UPDATE PRICE from database (variant price or main price)
+          const currentPrice = variant.price || product.price || 0;
+          if (cartItem.price !== currentPrice) {
+            console.log(`Updating price for ${cartItem.name} from ${cartItem.price} to ${currentPrice}`);
+            cartItem.price = currentPrice;
+          }
+          
           // Update quantity if it exceeds available stock
           if (cartItem.quantity > variant.stock) {
             console.log(`Reducing quantity for ${cartItem.name} from ${cartItem.quantity} to ${variant.stock}`);
@@ -192,6 +200,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           if (product.stock === 0) {
             console.log(`Product ${cartItem.id} is out of stock - removing from cart`);
             return false;
+          }
+          
+          // 🚨 UPDATE PRICE from database
+          const currentPrice = product.price || 0;
+          if (cartItem.price !== currentPrice) {
+            console.log(`Updating price for ${cartItem.name} from ${cartItem.price} to ${currentPrice}`);
+            cartItem.price = currentPrice;
           }
           
           // Update quantity if it exceeds available stock

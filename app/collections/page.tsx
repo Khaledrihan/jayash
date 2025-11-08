@@ -20,7 +20,7 @@ const CollectionsPage = () => {
   // Scale values: 1.0 = original size, 0.8 = 80% smaller, 0.6 = 60% smaller, 1.2 = 20% bigger
   // The image will shrink/grow but keep its natural aspect ratio!
   const imageScale = {
-    mobile: 0.4,    // 📱 iPhone: 0.9 = 90% of original size - CHANGE THIS (try 0.7, 0.8, 1.0)
+    mobile: 0.5,    // 📱 iPhone: 0.9 = 90% of original size - CHANGE THIS (try 0.7, 0.8, 1.0)
     tablet: 0.85,   // 📱 Tablet: 0.85 = 85% of original size - CHANGE THIS
     desktop: 0.7    // 💻 Laptop: 0.7 = 70% of original size - CHANGE THIS (smaller = more space on right for text)
   };
@@ -44,7 +44,7 @@ const CollectionsPage = () => {
       <Nav />
       
       {/* Main content area for collections - with padding for nav */}
-      <main className="w-full pt-20 lg:pt-24 pb-16">
+      <main className="w-full pt-0 lg:pt-8">
         {/* Container for all collections - vertical spacing between items */}
         <div className="w-full space-y-16 md:space-y-20 lg:space-y-24">
           

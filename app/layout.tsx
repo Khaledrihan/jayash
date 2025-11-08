@@ -12,10 +12,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "JAYASH - Premium Fashion & Womenswear Store in Egypt",
+    default: "JAYASH - Ready-to-Wear",
     template: "%s | JAYASH"
   },
-  description: "Where fashion meets affordability. Shop the latest Fall 2025 Womenswear Collection with fast delivery across Egypt. Quality fashion, affordable prices.",
+  description: "Jayash creates limited- edition garments crafted with precision. Shop on the official website.",
   keywords: ["fashion", "Egypt", "clothing", "womenswear", "lifestyle", "premium", "JAYASH", "online shopping", "Egyptian fashion"],
   authors: [{ name: "JAYASH Team" }],
   creator: "JAYASH",
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "JAYASH - Premium Fashion & Womenswear Store in Egypt",
-    description: "Where fashion meets affordability. Shop the latest Fall 2025 Womenswear Collection with fast delivery across Egypt. Quality fashion, affordable prices.",
+    title: "JAYASH - Ready-to-Wear",
+    description: "Jayash creates limited- edition garments crafted with precision. Shop on the official website.",
     url: 'https://ja-yash.com',
     siteName: 'JAYASH',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/images/logo-image.png',
         width: 1200,
         height: 630,
         alt: 'JAYASH - Premium Fashion Store',
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "JAYASH - Premium Fashion & Womenswear Store in Egypt",
-    description: "Where fashion meets affordability. Shop the latest Fall 2025 Womenswear Collection with fast delivery across Egypt. Quality fashion, affordable prices.",
-    images: ['/og-image.jpg'],
+    title: "JAYASH - Ready-to-Wear",
+    description: "Jayash creates limited- edition garments crafted with precision. Shop on the official website.",
+    images: ['/images/logo-image.png'],
   },
   robots: {
     index: true,

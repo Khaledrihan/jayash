@@ -137,14 +137,15 @@ export default function Footer() {
                   {t('footer.shipping')}
                 </a>
               </li>
-              <li>
-                <a href="/refund" className="hover:text-black transition-colors">
-                  {t('footer.startReturn')}
-                </a>
-              </li>
+          
               <li>
                 <a href="/return" className="hover:text-black transition-colors">
                   {t('footer.returnPolicy')}
+                </a>
+              </li>
+              <li>
+                <a href="/refund" className="hover:text-black transition-colors">
+                  {t('footer.startReturn')}
                 </a>
               </li>
              

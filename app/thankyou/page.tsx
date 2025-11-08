@@ -118,16 +118,16 @@ function ThankYouContent() {
             </div>
           </div>
 
-          <div className="mt-12 space-x-4">
+          <div className="mt-12 space-y-4">
             <Link
               href="/"
-              className="inline-block px-8 py-4 bg-black text-white font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors duration-300"
+              className="inline-block w-full max-w-xs bg-[#222] text-white py-4 px-8 text-xs uppercase tracking-[0.2em] hover:bg-black transition-colors"
             >
               Continue Shopping
             </Link>
             <Link
               href="/shop"
-              className="inline-block px-8 py-4 border border-black text-black font-bold uppercase tracking-wider hover:bg-gray-800 hover:text-white transition-all duration-300"
+              className="inline-block w-full max-w-xs bg-transparent border border-[#222] text-[#222] py-4 px-8 text-xs uppercase tracking-[0.2em] hover:bg-[#222] hover:text-white transition-colors"
             >
               View Products
             </Link>

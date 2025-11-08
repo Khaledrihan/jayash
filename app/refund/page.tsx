@@ -148,14 +148,7 @@ const ThankYouPage = () => {
             </section>
            
           </div>
-        <div className="text-center mt-12">
-          <Link 
-            href="/"
-            className="inline-block mt-12 w-full max-w-xs mx-auto bg-[#222] text-white py-4 px-8 text-xs uppercase tracking-[0.2em] hover:bg-black transition-colors"
-          >
-            Back to Home
-          </Link>
-          </div>
+       
         </div>
         <Footer />
       </main>

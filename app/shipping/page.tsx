@@ -5,57 +5,70 @@ import Link from 'next/link'
 import Nav from '../sections/Nav'
 import Footer from '../sections/Footer'
 
-const ThankYouPage = () => {
-
-  
+const ShippingPage = () => {
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-white pt-20 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black transition-colors duration-300">SHIPPING POLICY</h1>
+      <main className="min-h-screen bg-white pt-20 transition-colors duration-300 text-left">
+        <div className=" px-4 py-16 text-left">
+          <h1 className="text-4xl md:text-5xl font-light mb-8 text-black px-10">
+            Shipping & Delivery
+          </h1>
           
-          <div className="max-w-2xl mx-auto space-y-6 text-gray-600 transition-colors duration-300">
+          <div className="px-10 space-y-4 text-gray-600 text-left">
             <p>
-            Shipping Coverage
-  We currently ship only within the Arab Republic of Egypt.
-  <br />
-Carrier
-  Deliveries are handled via hashtag courier service.
-  <br />
-Delivery Time
-  Orders arrive within 3–7 business days from confirmation. Same‑day delivery is not available.
-<br />
-Order Tracking & Support
-  For updates or questions, contact us via:
+              All Jayash pieces are made to order. Each garment is individually hand-tailored and prepared
+              with care before dispatch.
+            </p>
+            <p>
+              Please allow 10–14 business days for production and processing before shipment.
+            </p>
+            <p>
+              Once your order is ready, you will receive a confirmation email with tracking details.
+            </p>
 
-  Phone/WhatsApp: 01044224115
-  Email: <a href="mailto:info@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline transition-colors duration-300">info@ja-yash.com</a>
-  
-Damaged in Transit
-  If your item arrives damaged during shipping, we will replace it at no extra cost. All other cases are not eligible for replacement, refund, or re‑shipment.
+            <h2 className="text-xl font-normal pt-4 text-black underline">Domestic Orders (Egypt)</h2>
+            <p>
+              Orders within Egypt are shipped via trusted local couriers.
+              Estimated delivery time: 1–3 business days after dispatch.
+            </p>
 
+            <h2 className="text-xl font-normal pt-4 text-black underline">International Orders</h2>
+            <p>
+              International shipping is available worldwide.
+              Estimated delivery time: 5–10 business days, depending on destination and customs
+              procedures.
+            </p>
+            <p>
+              Please note that international customers are responsible for any duties, taxes, or import fees
+              that may apply upon arrival in their country.
+            </p>
+
+            <h2 className="text-xl font-normal pt-4 text-black underline">Packaging</h2>
+            <p>
+              Each piece is wrapped in signature Jayash packaging, designed for both protection and
+              presentation.
+            </p>
+
+            <h2 className="text-xl font-normal pt-4 text-black underline">Made to Order</h2>
+            <p>
+              Because every garment is created specifically for you, returns are not accepted unless the item
+              is faulty or damaged upon arrival.
             </p>
             
-         
-       
-            
-            {/* Navigation buttons */}
-           
-            <p>
-              You will pay on delivery. Please have the exact amount ready.
-            </p>
-            <p className="text-sm">
-              If you have any questions, feel free to contact us.
+            <p className="pt-4">
+              For any inquiries, please contact <a href="mailto:Info@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline">Info@ja-yash.com</a>
             </p>
           </div>
 
-          <Link 
-            href="/"
-            className="inline-block mt-12 px-8 py-4 bg-black text-white hover:bg-gray-900 transition-colors duration-300"
-          >
-            Back to Home
-          </Link>
+          <div className="text-center mt-12">
+            <Link 
+              href="/"
+              className="inline-block px-8 py-4 bg-black text-white hover:bg-gray-900 transition-colors duration-300"
+            >
+              Back to Home
+            </Link>
+          </div>
         </div>
         <Footer />
       </main>
@@ -63,4 +76,4 @@ Damaged in Transit
   )
 }
 
-export default ThankYouPage 
+export default ShippingPage 

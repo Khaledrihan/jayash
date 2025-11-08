@@ -116,7 +116,7 @@ export default function Footer() {
               </li>
               
               <li>
-                <a href="mailto:info@jayash.com" className="hover:text-black transition-colors">
+                <a href="mailto:info@ja-yash.com" className="hover:text-black transition-colors">
                   {t('footer.contactUs')}
                 </a>
               </li>
@@ -164,11 +164,11 @@ export default function Footer() {
                  {t('footer.terms')}
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="/faq" className="hover:text-black transition-colors">
                   {t('footer.faq')}
                 </a>
-              </li>
+              </li> */}
             </ul>
           </div>
 

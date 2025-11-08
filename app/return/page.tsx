@@ -17,15 +17,14 @@ const ReturnPage = () => {
           
           <div className="px-10 space-y-6 text-gray-600 text-left max-w-4xl">
             <div className="space-y-4">
-              <h1 className="font-bold text-black text-2xl">Returns & Exchanges</h1>
-              <h2 className="font-normal text-black underline text-lg">Returns & Exchanges</h2>
-              <p className="leading-relaxed">
+              <h1 className="font-bold text-black  text-lg">Returns & Exchanges</h1>
+              <p className="leading-relaxed text-sm">
                 Each Jayash piece is made to order and hand-tailored with care. For this reason, returns are not accepted, except in the rare case of a fault or damage upon arrival.
               </p>
             </div>
 
             <div className="space-y-4">
-              <ul className="list-disc list-inside space-y-3 leading-relaxed">
+              <ul className=" space-y-3 leading-relaxed text-sm">
                 <li>If you believe your item is faulty, please complete the Return Form within 3 days of receiving your order.</li>
                 <li>Our Customer Care team will review your request and contact you within 1 business day with a Return Authorization (RA) and next steps.</li>
                 <li>Only items with an approved RA can be returned.</li>
@@ -37,8 +36,8 @@ const ReturnPage = () => {
             </div>
 
             <div className="space-y-4">
-              <h2 className="font-normal pt-6 text-black underline text-lg">Size Exchanges</h2>
-              <ul className="list-disc list-inside space-y-3 leading-relaxed">
+              <h2 className="font-normal pt-6 text-black underline ">Size Exchanges</h2>
+              <ul className=" space-y-3 leading-relaxed text-sm">
                 <li>Exchanges for sizing are accepted.</li>
                 <li>Please contact <a href="mailto:Support@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline">Support@ja-yash.com</a> within 7 days of delivery to request an exchange.</li>
                 <li>The piece must be unworn, unused, and returned in its original packaging.</li>
@@ -47,15 +46,15 @@ const ReturnPage = () => {
             </div>
 
             <div className="space-y-4">
-              <h2 className="font-normal pt-6 text-black underline text-lg">Regional Returns</h2>
-              <ul className="list-disc list-inside space-y-3 leading-relaxed">
+              <h2 className="font-normal pt-6 text-black underline ">Regional Returns</h2>
+              <ul className=" space-y-3 leading-relaxed text-sm">
                 <li>Jayash will provide a prepaid return label for approved returns originating from Egypt.</li>
                 <li>For all other regions, the client is responsible for arranging and covering the cost of return shipping once the Return Authorization has been issued.</li>
               </ul>
             </div>
             
             <div className="pt-6 border-t border-gray-200">
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-sm">
                 For further information or assistance, please contact Customer Care at <a href="mailto:Support@ja-yash.com" className="text-blue-600 hover:text-blue-800 underline font-medium">Support@ja-yash.com</a>
               </p>
             </div>

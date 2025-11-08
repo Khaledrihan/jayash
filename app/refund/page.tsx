@@ -69,9 +69,9 @@ const ThankYouPage = () => {
         <div className="px-4 py-16 text-left">
           
           <div className="px-10 space-y-6 text-black transition-colors duration-300 text-center">
-            <h2 className=" pt-4 mb-4 text-black font-bold text-center">Return Window Form</h2>
+            <h2 className=" pt-4 mb-4 text-black font-bold text-center text-lg">Return Window Form</h2>
             
-            <ul className="space-y-4 list-disc list-inside text-center">
+            <ul className="space-y-4  text-center text-sm tracking-widest">
               <li>
               To submit your return request, please complete the form on the following page. You will receive an email confirming your request, and a member of our Customer Care team will sent you a unique authorization number together with return instructions.
               </li>
@@ -87,8 +87,8 @@ const ThankYouPage = () => {
                  
                 </div>
 
-                <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12">
-                  <div className="text-center text-neutral-900 text-base md:text-lg font-light mb-12">
+                <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12 -mt-8">
+                  <div className="text-center text-neutral-900 text-base md:text-lg font-light mb-6">
                     Please enter your email and order number:
                   </div>
 

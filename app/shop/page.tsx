@@ -5,14 +5,16 @@ import { ShopWithControls } from "./ShopWithControls";
 
 // Configure route for optimal performance
 export const dynamic = 'force-dynamic';
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 0; // 🚨 NO CACHE: Always fetch fresh data
 
-// Server-side data fetching with optimized caching
+// Server-side data fetching - ALWAYS FRESH, NO CACHE
 async function getProducts(): Promise<Product[]> {
   try {
     const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
-    const response = await fetch(`${baseUrl}/api/products`, {
-      next: { revalidate: 60 }, // Cache for 60 seconds, then revalidate in background
+    // 🚨 Add timestamp to prevent ANY caching
+    const timestamp = Date.now();
+    const response = await fetch(`${baseUrl}/api/products?_t=${timestamp}`, {
+      cache: 'no-store', // 🚨 CRITICAL: Never cache this request
     });
 
     if (!response.ok) {

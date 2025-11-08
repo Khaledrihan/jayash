@@ -18,24 +18,10 @@ export async function GET(request: NextRequest) {
     // Check for featured parameter
     const { searchParams } = new URL(request.url);
     const featuredOnly = searchParams.get('featured') === 'true';
-    const cacheKey = featuredOnly ? 'products:featured' : 'products:all';
-
-    // ⚡ ULTRA-FAST: Check cache first (sub-millisecond response)
-    const cachedProducts = apiCache.get<any[]>(cacheKey);
-    if (cachedProducts && Array.isArray(cachedProducts)) {
-      console.log('⚡ LIGHTNING FAST: Products served from cache!');
-      const response = NextResponse.json({
-        success: true,
-        products: cachedProducts,
-        count: cachedProducts.length,
-        cached: true
-      });
-      // Add cache headers for browser caching
-      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
-      return response;
-    }
-
-    console.log('🛍️ Cache miss - fetching from MongoDB...');
+    
+    // 🚨 DISABLED CACHING: Users must see fresh data immediately!
+    // No cache key, no cache check - always fetch fresh from database
+    console.log('🛍️ Fetching FRESH products from MongoDB (no cache)...');
 
     try {
       // PRIMARY: Try MongoDB first for e-commerce data
@@ -55,7 +41,7 @@ export async function GET(request: NextRequest) {
         .select('name price originalPrice discount mainImage images video description promoCode variants stock isActive order showOutOfStockBadge showPreorderBadge categories specifications shippingInfo sizeGuide faqs detailedDescription cityPricing sizes createdAt')
         .sort({ createdAt: -1 }) // Sort by newest first
         .lean(); // 🚀 3x faster queries with lean()
-      console.log('⚡ Found', activeProducts.length, featuredOnly ? 'featured' : 'active', 'products LIGHTNING FAST!');
+      console.log('⚡ Found', activeProducts.length, featuredOnly ? 'featured' : 'active', 'products FRESH from database!');
       
       // Debug product categories with detailed info
       activeProducts.forEach(product => {
@@ -64,17 +50,22 @@ export async function GET(request: NextRequest) {
         console.log(`   IsActive: ${product.isActive}`);
       });
 
-      // ⚡ CACHE IT: Store for 60 seconds for optimal performance
-      apiCache.set(cacheKey, activeProducts, 60000); // 60 second cache for better performance
+      // 🚨 NO CACHING: Always return fresh data
+      // Users will see updates immediately when products change
 
       const response = NextResponse.json({
         success: true,
         products: activeProducts,
         count: activeProducts.length,
-        cached: false
+        cached: false,
+        timestamp: new Date().toISOString() // Add timestamp for debugging
       });
-      // Add cache headers for browser caching
-      response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+      
+      // 🚨 CRITICAL: Prevent browser caching - always fetch fresh!
+      response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      response.headers.set('Pragma', 'no-cache');
+      response.headers.set('Expires', '0');
+      
       return response;
 
     } catch (mongoError) {
@@ -103,16 +94,23 @@ export async function GET(request: NextRequest) {
 
         console.log('✅ Found', activeProducts.length, featuredOnly ? 'featured' : 'active', 'products from JSON fallback');
 
-        // ⚡ CACHE IT: Store fallback results for ultra-fast future requests
-        apiCache.set(cacheKey, activeProducts, 300000); // 5min cache
+        // 🚨 NO CACHING: Always return fresh data
 
-        return NextResponse.json({
+        const response = NextResponse.json({
           success: true,
           products: activeProducts,
           count: activeProducts.length,
           cached: false,
-          source: 'json'
+          source: 'json',
+          timestamp: new Date().toISOString()
         });
+        
+        // 🚨 CRITICAL: Prevent browser caching - always fetch fresh!
+        response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        response.headers.set('Pragma', 'no-cache');
+        response.headers.set('Expires', '0');
+        
+        return response;
 
       } catch (fileError: unknown) {
         console.error('❌ JSON fallback also failed:', fileError instanceof Error ? fileError.message : String(fileError));

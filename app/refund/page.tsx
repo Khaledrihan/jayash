@@ -84,7 +84,7 @@ const ThankYouPage = () => {
                 transition={{duration: 0.5}}
               >
                 <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12">
-                  <div className="text-center text-neutral-900 text-base md:text-lg font-light mb-6">
+                  <div className="text-center text-neutral-900  text-sm font-light mb-6">
                     Please enter your email and order number:
                   </div>
 
@@ -96,12 +96,12 @@ const ThankYouPage = () => {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="peer w-full py-3 bg-transparent border-b border-neutral-200 text-neutral-900 placeholder-transparent focus:outline-none focus:border-neutral-900 transition-colors rounded-none"
+                        className="peer w-full py-2 bg-transparent border-b border-neutral-200 text-neutral-900 placeholder-transparent focus:outline-none focus:border-neutral-900 transition-colors rounded-none text-xs"
                         placeholder="Email"
                       />
                       <label 
                         htmlFor="email"
-                        className="absolute left-0 -top-3.5 text-neutral-500 text-xs transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-neutral-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-neutral-500 peer-focus:text-xs"
+                        className="absolute left-0 -top-3 text-neutral-500 text-xs transition-all peer-placeholder-shown:text-xs peer-placeholder-shown:text-neutral-400 peer-placeholder-shown:top-2 peer-focus:-top-3 peer-focus:text-neutral-500 peer-focus:text-xs"
                       >
                         Email:
                       </label>
@@ -114,12 +114,12 @@ const ThankYouPage = () => {
                         required
                         value={formData.orderNumber}
                         onChange={(e) => setFormData({ ...formData, orderNumber: e.target.value })}
-                        className="peer w-full py-3 bg-transparent border-b border-neutral-200 text-neutral-900 placeholder-transparent focus:outline-none focus:border-neutral-900 transition-colors rounded-none"
+                        className="peer w-full py-2 bg-transparent border-b border-neutral-200 text-neutral-900 placeholder-transparent focus:outline-none focus:border-neutral-900 transition-colors rounded-none text-xs"
                         placeholder="Order Number"
                       />
                       <label 
                         htmlFor="orderNumber"
-                        className="absolute left-0 -top-3.5 text-neutral-500 text-xs transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-neutral-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-neutral-500 peer-focus:text-xs"
+                        className="absolute left-0 -top-3 text-neutral-500 text-xs transition-all peer-placeholder-shown:text-xs peer-placeholder-shown:text-neutral-400 peer-placeholder-shown:top-2 peer-focus:-top-3 peer-focus:text-neutral-500 peer-focus:text-xs"
                       >
                         Order Number:
                       </label>

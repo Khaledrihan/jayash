@@ -17,7 +17,7 @@ const ReturnPage = () => {
             
             <div className="px-10 space-y-6 text-gray-600 max-w-4xl mx-auto">
             <div className="space-y-4">
-              <h1 className="font-bold text-black text-lg text-center">Returns & Exchanges</h1>
+              <h1 className="font-bold text-black text-lg max-w-4xl mx-auto">Returns & Exchanges</h1>
               <p className="leading-relaxed text-sm text-left">
                 Each Jayash piece is made to order and hand-tailored with care. For this reason, returns are not accepted, except in the rare case of a fault or damage upon arrival.
               </p>

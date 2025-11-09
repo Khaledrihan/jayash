@@ -84,9 +84,9 @@ const AboutPage = () => {
       <section className="min-h-screen bg-white text-black pt-16 lg:pt-20 w-full overflow-x-hidden transition-colors duration-300">
         <div className="w-full px-4 sm:px-6 py-8 lg:py-24">
           {/* Hero Text */}
-          <div className="text-center mb-8 lg:mb-16 w-full">
+          <div className="mb-8 lg:mb-16 w-full max-w-4xl mx-auto">
             <motion.h1 
-              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-2xl font-bold  tracking-wider mb-4 lg:mb-8"
+              className="text-lg font-bold tracking-wider mb-6  text-center"
               style={{ 
                 letterSpacing: '0.1em',
                 wordBreak: 'keep-all',
@@ -99,36 +99,45 @@ const AboutPage = () => {
              {t('about.title')}
             </motion.h1>
             
-            
-            
             <motion.div 
-              className="max-w-4xl mx-auto mb-8 lg:mb-12 px-4"
+              className="mb-8 lg:mb-12 space-y-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-xs sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+              <p className="text-xs leading-relaxed text-black/80 whitespace-pre-line text-left">
                 {t('about.description')}
               </p>
             </motion.div>
+            
             <motion.h2 
-              className="text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-2xl font-bold  tracking-wider mb-4 lg:mb-8"
+              className="text-lg font-bold tracking-wider mb-6 text-center"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
             {t('about.designerTitle')}
             </motion.h2>
+            
             <motion.div 
-              className="max-w-4xl mx-auto mb-8 lg:mb-12 px-4"
+              className="mb-8 lg:mb-12 space-y-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-xs sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+              <p className="text-xs leading-relaxed text-black/80 whitespace-pre-line text-left">
                 {t('about.designerDescription')}
               </p>
             </motion.div>
+            
+            <div className="text-center mt-12">
+              <Link 
+                href="/"
+                className="inline-block w-full max-w-xs mx-auto bg-[#222] text-white py-4 px-8 text-xs uppercase tracking-[0.2em] hover:bg-black transition-colors"
+              >
+                Back to Home
+              </Link>
+            </div>
           </div>
 
         

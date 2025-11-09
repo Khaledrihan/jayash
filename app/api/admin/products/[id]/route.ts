@@ -219,7 +219,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
         description: description.trim(),
         promoCode: promoCode ? promoCode.trim() : '',
         variants: variants || [],
-        stock: stock || 0,
+        stock: Math.max(0, stock || 0), // Ensure stock is never negative
         isActive: isActive !== false,
         isFeatured: isFeatured || false,
         order: order || 0,

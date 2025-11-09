@@ -11,7 +11,8 @@ import {
   DollarSign,
   Menu,
   X,
-  Mail
+  Mail,
+  Eye
 } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
@@ -65,6 +66,12 @@ export function MobileNav({ currentPath }: MobileNavProps) {
     label: "Return",
     href:"/admin/return",
     active: currentPath === "/admin/return"
+    },
+    { 
+      icon: Eye, 
+      label: "Product Visibility", 
+      href: "/admin/product-visibility", 
+      active: currentPath === "/admin/product-visibility"
     },
     // { 
     //   icon: TrendingUp, 

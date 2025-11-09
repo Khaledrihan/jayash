@@ -14,7 +14,8 @@ import {
   X,
   Mail,
   Globe,
-  ArrowDownLeft
+  ArrowDownLeft,
+  Eye
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -77,6 +78,13 @@ const createMenuItems = (stats: NavStats | null, currentPath: string) => [
     label: "Return", 
     href: "/admin/return", 
     active: currentPath === "/admin/return",
+    count: null
+  },
+  { 
+    icon: Eye, 
+    label: "Product Visibility", 
+    href: "/admin/product-visibility", 
+    active: currentPath === "/admin/product-visibility",
     count: null
   },
   // { 

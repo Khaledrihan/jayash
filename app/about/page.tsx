@@ -58,9 +58,9 @@ const AboutPage = () => {
   return (
     <>
     <Nav />
-    <div className="min-h-screen bg-white text-black transition-colors duration-300 overflow-x-hidden">
+    <div className="min-h-screen bg-stone-100 text-black transition-colors duration-300 overflow-x-hidden">
       {/* Navigation Header */}
-      <header className="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-sm transition-colors duration-300">
+      <header className="fixed top-0 left-0 right-0 w-full z-50 bg-stone-100/95 backdrop-blur-sm transition-colors duration-300">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between lg:justify-center items-center h-16 lg:h-20 relative">
             {/* Logo */}
@@ -81,7 +81,7 @@ const AboutPage = () => {
       </header>
 
       {/* Hero Section with Video Background */}
-      <section className="min-h-screen bg-white text-black pt-16 lg:pt-20 w-full overflow-x-hidden transition-colors duration-300">
+      <section className="min-h-screen bg-stone-100 text-black pt-16 lg:pt-20 w-full overflow-x-hidden transition-colors duration-300">
         <div className="w-full px-4 sm:px-6 py-8 lg:py-24">
           {/* Hero Text */}
           <div className="mb-8 lg:mb-16 w-full max-w-4xl mx-auto">

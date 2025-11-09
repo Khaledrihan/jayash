@@ -229,21 +229,9 @@ export default function Header() {
 
       setIsSearching(true);
       try {
-        console.log('🔍 Starting search for:', searchQuery);
-        
-        const response = await fetch('/api/products', {
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          cache: 'no-store', // Prevent caching issues
-        });
-        
-        console.log('📡 Response status:', response.status);
-        
+        const response = await fetch('/api/products');
         if (response.ok) {
           const data = await response.json();
-          console.log('📦 Received data:', data);
-          
           const products = data.products || [];
           
           // Filter products by search query
@@ -256,23 +244,10 @@ export default function Header() {
             return nameMatch || descMatch || categoryMatch;
           });
           
-          console.log('✅ Filtered results:', filtered.length, 'products found');
           setSearchResults(filtered);
-        } else {
-          console.error('❌ API response not OK:', response.status, response.statusText);
-          const errorData = await response.text();
-          console.error('Error details:', errorData);
-          setSearchResults([]); // Clear results on error
         }
       } catch (error) {
-        console.error('❌ Search error:', error);
-        
-        // More detailed error logging
-        if (error instanceof TypeError && error.message.includes('fetch')) {
-          console.error('🌐 Network error - API endpoint may be unreachable');
-        }
-        
-        setSearchResults([]); // Clear results on error
+        console.error('Search error:', error);
       } finally {
         setIsSearching(false);
       }
@@ -288,7 +263,7 @@ export default function Header() {
   return (
     <div className="overflow-x-hidden w-full">
       {/* Mobile Sliding Navigation - Show on mobile, hide on desktop */}
-      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-y-auto z-40 bg-stone-100 transition-colors duration-300 text-center" ref={navScope}>
+      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-y-auto z-40 bg-white transition-colors duration-300 text-center" ref={navScope}>
         <nav className="mt-24 sm:mt-28 flex flex-col w-full text-center">
           <Link
             href="/"
@@ -357,7 +332,7 @@ export default function Header() {
                 e.stopPropagation();
                 setMobileShopOpen(!mobileShopOpen);
               }}
-              className="text-black py-6 sm:py-8 group/nav-items relative isolate bg-stone-100 w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center"
+              className="text-black py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center"
             >
               <div className="container mx-auto px-4 sm:px-6 flex items-center justify-center relative">
                 <div className="absolute w-full h-0 b group-hover/nav-items:h-full transition-all duration-500 bottom-0 -z-10"></div>
@@ -504,8 +479,8 @@ export default function Header() {
       </div>
 
       {/* Original Header with Animation */}
-      <header className="fixed top-0 left-0 right-0 z-[9999] bg-stone-100">
-        <div className="flex items-center h-16 sm:h-20 px-4 sm:px-6 bg-stone-100">
+      <header className="fixed top-0 left-0 right-0 z-[9999] bg-white">
+        <div className="flex items-center h-16 sm:h-20 px-4 sm:px-6 bg-white">
           {/* Mobile Menu Button - Show on mobile, hide on desktop */}
           <div className="lg:hidden flex items-center">
             <button
@@ -562,7 +537,7 @@ export default function Header() {
               {/* Shop Dropdown Menu - Nested with Ready to Wear */}
               {shopDropdownOpen && (
                 <div 
-                  className="absolute left-0 top-full mt-2 w-52 bg-stone-100 shadow-lg border border-gray-200 py-3 z-50"
+                  className="absolute left-0 top-full mt-2 w-52 bg-white shadow-lg border border-gray-200 py-3 z-50"
                   onMouseEnter={handleShopMouseEnter}
                   onMouseLeave={handleShopMouseLeave}
                 >

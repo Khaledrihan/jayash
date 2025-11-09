@@ -15,9 +15,24 @@ const dataFilePath = path.join(process.cwd(), 'data', 'products.json');
 // GET - Fetch all active products for frontend
 export async function GET(request: NextRequest) {
   try {
+    console.log('🚀 Products API called at:', new Date().toISOString());
+    
     // Check for featured parameter
     const { searchParams } = new URL(request.url);
     const featuredOnly = searchParams.get('featured') === 'true';
+    
+    // Health check parameter
+    const healthCheck = searchParams.get('health') === 'true';
+    
+    // Simple health check response
+    if (healthCheck) {
+      return NextResponse.json({
+        success: true,
+        message: 'Products API is working',
+        timestamp: new Date().toISOString(),
+        endpoint: '/api/products'
+      });
+    }
     
     // 🚨 DISABLED CACHING: Users must see fresh data immediately!
     // No cache key, no cache check - always fetch fresh from database
@@ -25,6 +40,7 @@ export async function GET(request: NextRequest) {
 
     try {
       // PRIMARY: Try MongoDB first for e-commerce data
+      console.log('🔌 Attempting MongoDB connection...');
       await dbConnect();
       console.log('✅ MongoDB connected for frontend products');
 

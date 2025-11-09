@@ -157,7 +157,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-600">
               <li>
                 <a href="/privacy" className="hover:text-black transition-colors">
-                  {t('footer.legalPrivacy')}
+                  {t('footer.privacyPolicy')}
                 </a>
               </li>
               <li>

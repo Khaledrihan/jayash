@@ -53,7 +53,7 @@ export default function anotherSection() {
               }}
             >
               <h1 className="text-black !cursor-pointer text-sm font-extralight tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
-                Shop the Fall 2025 Womenswear Collection
+              Shop the Autumn/Winter 2025 collection
               </h1>
             </Link>
           </div>
@@ -66,7 +66,7 @@ export default function anotherSection() {
               style={{ WebkitTapHighlightColor: 'transparent' }}
             >
               <h1 className="text-black !cursor-pointer  font-light tracking-wide group-hover:opacity-70 group-active:opacity-50 transition-all duration-200 leading-relaxed hover:text-underline active:scale-95 select-none pointer-events-none">
-                Shop the Fall 2025 Womenswear Collection
+              Shop the Autumn/Winter 2025 collection
               </h1>
             </Link>
           </div>

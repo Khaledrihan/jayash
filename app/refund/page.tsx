@@ -66,16 +66,16 @@ const ThankYouPage = () => {
     <>
       <Nav />
       <main className="min-h-screen bg-white  pt-20 transition-colors duration-300">
-        <div className="px-4 py-16 text-left">
+        <div className="px-4 py-16">
           
-          <div className="px-10 space-y-6 text-black transition-colors duration-300 text-center">
-            <h2 className=" pt-4 mb-4 text-black font-bold text-center text-lg">Return Window Form</h2>
+          <div className="px-10 space-y-6 text-black transition-colors duration-300 max-w-4xl mx-auto">
+            <h2 className=" pt-4 mb-4 text-black font-bold text-center text-lg">Return  Form</h2>
             
-            <ul className="space-y-4  text-center text-sm tracking-widest">
-              <li>
-              To submit your return request, please complete the form on the following page. You will receive an email confirming your request, and a member of our Customer Care team will sent you a unique authorization number together with return instructions.
-              </li>
-             </ul>
+            <div className="text-center mb-8">
+              <p className="text-sm text-left max-w-2xl mx-auto">
+                To submit your return request, please complete the form below. You will receive an email confirming your request, and a member of our Customer Care team will send you a unique authorization number together with return instructions.
+              </p>
+            </div>
 
             <section>
               <motion.div
@@ -83,11 +83,7 @@ const ThankYouPage = () => {
                 animate={{opacity: 1, y: 0}}
                 transition={{duration: 0.5}}
               >
-                <div className="space-y-6 text-sm md:text-[15px] leading-relaxed text-neutral-600 font-light mb-20">
-                 
-                </div>
-
-                <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12 -mt-8">
+                <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12">
                   <div className="text-center text-neutral-900 text-base md:text-lg font-light mb-6">
                     Please enter your email and order number:
                   </div>

@@ -107,7 +107,7 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+              <p className="text-xs sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
                 {t('about.description')}
               </p>
             </motion.div>
@@ -125,7 +125,7 @@ const AboutPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <p className="text-sm sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
+              <p className="text-xs sm:text-base md:text-md lg:text-md leading-relaxed mb-6 lg:mb-8 text-black/80 whitespace-pre-line">
                 {t('about.designerDescription')}
               </p>
             </motion.div>

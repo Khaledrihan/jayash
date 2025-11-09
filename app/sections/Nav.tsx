@@ -229,9 +229,21 @@ export default function Header() {
 
       setIsSearching(true);
       try {
-        const response = await fetch('/api/products');
+        console.log('🔍 Starting search for:', searchQuery);
+        
+        const response = await fetch('/api/products', {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          cache: 'no-store', // Prevent caching issues
+        });
+        
+        console.log('📡 Response status:', response.status);
+        
         if (response.ok) {
           const data = await response.json();
+          console.log('📦 Received data:', data);
+          
           const products = data.products || [];
           
           // Filter products by search query
@@ -244,10 +256,23 @@ export default function Header() {
             return nameMatch || descMatch || categoryMatch;
           });
           
+          console.log('✅ Filtered results:', filtered.length, 'products found');
           setSearchResults(filtered);
+        } else {
+          console.error('❌ API response not OK:', response.status, response.statusText);
+          const errorData = await response.text();
+          console.error('Error details:', errorData);
+          setSearchResults([]); // Clear results on error
         }
       } catch (error) {
-        console.error('Search error:', error);
+        console.error('❌ Search error:', error);
+        
+        // More detailed error logging
+        if (error instanceof TypeError && error.message.includes('fetch')) {
+          console.error('🌐 Network error - API endpoint may be unreachable');
+        }
+        
+        setSearchResults([]); // Clear results on error
       } finally {
         setIsSearching(false);
       }

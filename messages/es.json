@@ -11,6 +11,37 @@
   "banner": {
     "fall2025": "Compra la colección de moda femenina otoño 2025"
   },
+  "collections": {
+    "viewAll": "Ver todo",
+    "readyToWear": "Listo para llevar",
+    "newArrivals": "Novedades",
+    "outerwear": "Ropa exterior",
+    "sweatshirts": "Sudaderas",
+    "tops": "Tops",
+    "dresses": "Vestidos",
+    "skirts": "Faldas",
+    "pantsAndShorts": "Pantalones y shorts"
+  },
+  "shop": {
+    "home": "Inicio",
+    "shop": "Tienda",
+    "view": "Ver:",
+    "one": "Uno",
+    "two": "Dos",
+    "filterBy": "Filtrar por",
+    "noProducts": "No se encontraron productos para el filtro seleccionado."
+  },
+  "product": {
+    "collection": "Colección",
+    "readyToWear": "Prêt-à-porter",
+    "color": "Color:",
+    "pleaseSelectSize": "Por favor, selecciona la talla",
+    "selectSize": "Seleccionar talla",
+    "addToBag": "Añadir a la bolsa de compras",
+    "moreInfo": "Más información",
+    "details": "Detalles",
+    "completeTheLook": "Completa el look"
+  },
   "footer": {
     "about": "Acerca de",
     "contactUs": "Contáctanos",

@@ -105,7 +105,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
     const mailOptions = {
       from: {
         name: 'JAYASH Store',
-        address: 'orders@ja-yash.com'
+        address: 'Noreply@ja-yash.com'
       },
       to: orderData.customerEmail,
       subject: `✅ Your Order #${orderData.orderId} is Confirmed - JAYASH`,
@@ -116,7 +116,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
         'X-Priority': '3',
         'X-MSMail-Priority': 'Normal',
         'Reply-To': 'hatemrihan100@gmail.com, Janaselyamani@gmail.com',
-        'List-Unsubscribe': '<mailto:orders@ja-yash.com?subject=Unsubscribe>',
+        'List-Unsubscribe': '<mailto:Noreply@ja-yash.com?subject=Unsubscribe>',
       },
       // Add plain text version
       text: `
@@ -319,7 +319,6 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
           </p>
           <p style="font-size: 12px; color: #999; margin: 0;">
             © 2025 JAYASH. All rights reserved.<br>
-            ${orderData.shippingAddress.governorate}, Egypt
           </p>
         </div>
 
@@ -400,3 +399,5 @@ function generateAdminEmailTemplate(orderData: OrderEmailData): string {
     </html>
   `;
 }
+
+

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { SideBarNav } from "./sections/SideBarNav"
 import { MobileNav } from "./sections/MobileNav"
 import { useState, useEffect, lazy, Suspense } from "react"
+import ProtectedAdminRoute from "@/components/auth/protected-admin-route"
 
 // Lazy load heavy components
 const AreaChart = lazy(() => import('recharts').then(module => ({ default: module.AreaChart })));
@@ -752,4 +753,11 @@ export function Dashboard() {
   )
 }
 
-export default Dashboard;
+// Wrap Dashboard with authentication protection
+export default function AdminPage() {
+  return (
+    <ProtectedAdminRoute>
+      <Dashboard />
+    </ProtectedAdminRoute>
+  );
+}

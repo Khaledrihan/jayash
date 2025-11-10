@@ -693,7 +693,7 @@ export default function CheckoutPage() {
                   <div className="space-y-3">
                     {/* Cash on Delivery - Admin Controlled */}
                     {paymentSettings.codEnabled && (
-                      <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'cashOnDelivery' }))}>
+                      <div className="flex items-center p-3 sm:p-4  cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'cashOnDelivery' }))}>
                         <div className="relative mr-3">
                           <input
                             type="radio"
@@ -716,8 +716,8 @@ export default function CheckoutPage() {
                       </div>
                     )}
 
-                    {/* InstaPay option - commented out 
-                    <div className="flex items-center p-3 sm:p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
+                   
+                    <div className="flex items-center p-3 sm:p-4  cursor-pointer hover:bg-gray-50 transition-colors duration-300" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'instaPay' }))}>
                       <div className="relative mr-3">
                         <input
                           type="radio"
@@ -737,10 +737,10 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                       <label htmlFor="instaPay" className="text-base cursor-pointer flex-1"> Pay with InstaPay</label>
-                    </div> */}
+                    </div>
 
                     {/* Paymob Credit Card Payment */}
-                    <div className="flex items-center p-3 sm:p-4 border border-green-400 rounded-lg cursor-pointer hover:bg-green-50 transition-colors duration-300 bg-green-50/50" onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'paymob' }))}>
+                    <div className="flex items-center p-3 sm:p-4  cursor-pointer hover:bg-green-50 transition-colors duration-300 " onClick={() => setFormData(prev => ({ ...prev, paymentMethod: 'paymob' }))}>
                       <div className="relative mr-3">
                         <input
                           type="radio"
@@ -791,10 +791,10 @@ export default function CheckoutPage() {
                     <div className="mb-4">
                       <h3 className="font-medium mb-3 text-base"> InstaPay Payment Instructions</h3>
                       <p className="text-sm mb-2">Click the link to send money to:</p>
-                      <p className="font-medium mb-3">jana</p>
-                      <p className="text-sm mb-2">Powered by InstaPay:</p>
+                      <p className="font-medium mb-3">JAYASH</p>
+                      <p className="text-sm mb-2">Kindly send a screenshot of the transaction, it will be uploaded to our system to confirm your payment.</p>
                       <a
-                        href="https://ipn.eg/S/jana.jayash/instapay/8kB0I3"
+                        href="https://ipn.eg/S/janaselyamani/instapay/75iAAj"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300 text-center w-full sm:w-auto text-sm font-medium"

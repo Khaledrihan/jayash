@@ -355,7 +355,7 @@ export default function Header() {
                   onClick={handleClickMobileNavItem}
                 >
                   <span className="text-lg sm:text-xl font-normal">
-                    New Arrivals
+                    {t('collections.newArrivals')}
                   </span>
                 </Link>
                 
@@ -369,7 +369,7 @@ export default function Header() {
                     className="text-black py-4 sm:py-5 bg-gray-50 w-full transition-all duration-300 hover:bg-gray-100 text-center relative"
                   >
                     <span className="text-lg sm:text-xl font-normal">
-                      Ready to Wear
+                      {t('collections.readyToWear')}
                     </span>
                     <span className="absolute right-8 text-xl transition-transform duration-300" style={{ transform: mobileReadyToWearOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
                       +
@@ -385,7 +385,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Outerwear
+                          {t('collections.outerwear')}
                         </span>
                       </Link>
 
@@ -395,7 +395,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Sweatshirts
+                          {t('collections.sweatshirts')}
                         </span>
                       </Link>
                       <Link
@@ -404,7 +404,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Tops
+                          {t('collections.tops')}
                         </span>
                       </Link>
                       <Link
@@ -413,7 +413,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Dresses
+                          {t('collections.dresses')}
                         </span>
                       </Link>
                       <Link
@@ -422,7 +422,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Skirts
+                          {t('collections.skirts')}
                         </span>
           </Link>
           <Link
@@ -431,7 +431,7 @@ export default function Header() {
                         onClick={handleClickMobileNavItem}
                       >
                         <span className="text-base sm:text-lg font-light">
-                          Pants & Shorts
+                          {t('collections.pantsAndShorts')}
                         </span>
                       </Link>
                     </div>
@@ -546,7 +546,7 @@ export default function Header() {
                     href="/shop"
                     className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-normal"
                   >
-                    View All
+                    {t('collections.viewAll')}
                   </Link>
                   
                   {/* Ready to Wear - Submenu */}
@@ -556,7 +556,7 @@ export default function Header() {
                     onMouseLeave={handleReadyToWearMouseLeave}
                   >
                     <div className="px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-normal cursor-pointer flex items-center justify-between">
-                      Ready to Wear
+                      {t('collections.readyToWear')}
                       <span className="text-xs">→</span>
                     </div>
                     
@@ -572,11 +572,11 @@ export default function Header() {
                           href="/shop?category=New Arrivals"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          New Arrivals
+                          {t('collections.newArrivals')}
                         </Link>
                         <Link href="/shop"
                         className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light">
-                        View All
+                        {t('collections.viewAll')}
                         </Link>
                         
                         {/* Outerwear */}
@@ -584,7 +584,7 @@ export default function Header() {
                           href="/shop?category=Outerwear"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Outerwear
+                          {t('collections.outerwear')}
                         </Link>
                         
                         {/* Sweatshirts */}
@@ -592,7 +592,7 @@ export default function Header() {
                           href="/shop?category=Sweatshirts"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Sweatshirts
+                          {t('collections.sweatshirts')}
                         </Link>
                         
                         {/* Tops */}
@@ -600,7 +600,7 @@ export default function Header() {
                           href="/shop?category=Tops"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Tops
+                          {t('collections.tops')}
             </Link>
           
                         {/* Dresses */}
@@ -608,7 +608,7 @@ export default function Header() {
                           href="/shop?category=Dresses"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Dresses
+                          {t('collections.dresses')}
                         </Link>
                         
                         {/* Skirts */}
@@ -616,7 +616,7 @@ export default function Header() {
                           href="/shop?category=Skirts"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Skirts
+                          {t('collections.skirts')}
                         </Link>
                         
                         {/* Pants & Shorts */}
@@ -624,7 +624,7 @@ export default function Header() {
                           href="/shop?category=Pants%20%26%20Shorts"
                           className="block px-6 py-2.5 text-sm text-black hover:bg-gray-50 transition-colors font-light"
                         >
-                          Pants & Shorts
+                          {t('collections.pantsAndShorts')}
                         </Link>
                       </div>
                     )}
@@ -673,15 +673,15 @@ export default function Header() {
             
             {/* Desktop Actions */}
              <div className="hidden lg:flex items-center space-x-6 pr-36">
-               {/* Search Button */}
-               <button
-                 className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group cursor-pointer"
-                 onClick={() => setSearchOpen(true)}
-                 aria-label="Search products"
-               >
-                 Search
-                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
-               </button>
+              {/* Search Button */}
+              <button
+                className="text-xs text-black hover:opacity-70 transition-opacity whitespace-nowrap relative group cursor-pointer"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search products"
+              >
+                {t('nav.search')}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full"></span>
+              </button>
                
              
                

@@ -11,6 +11,37 @@
   "banner": {
     "fall2025": "تسوقي مجموعة أزياء النساء لخريف 2025"
   },
+  "collections": {
+    "viewAll": "عرض الكل",
+    "readyToWear": "جاهز للارتداء",
+    "newArrivals": "الوافدون الجدد",
+    "outerwear": "الملابس الخارجية",
+    "sweatshirts": "القمصان الرياضية",
+    "tops": "القمم",
+    "dresses": "الفساتين",
+    "skirts": "التنانير",
+    "pantsAndShorts": "البناطيل والشورتات"
+  },
+  "shop": {
+    "home": "الصفحة الرئيسية",
+    "shop": "المتجر",
+    "view": "عرض:",
+    "one": "واحد",
+    "two": "اثنان",
+    "filterBy": "تصفية حسب",
+    "noProducts": "لم يتم العثور على منتجات للتصفية المحددة."
+  },
+  "product": {
+    "collection": "المجموعة",
+    "readyToWear": "جاهزة للارتداء",
+    "color": "اللون:",
+    "pleaseSelectSize": "يرجى اختيار المقاس",
+    "selectSize": "اختر المقاس",
+    "addToBag": "أضف إلى حقيبة التسوق",
+    "moreInfo": "مزيد من المعلومات",
+    "details": "التفاصيل",
+    "completeTheLook": "أكمل الإطلالة"
+  },
   "footer": {
     "about": "حول",
     "contactUs": "اتصل بنا",

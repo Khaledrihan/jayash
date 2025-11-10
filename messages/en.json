@@ -11,6 +11,37 @@
   "banner": {
     "fall2025": "shop the fall 2025 womenswear collection"
   },
+  "collections": {
+    "viewAll": "View All",
+    "readyToWear": "Ready-to-Wear",
+    "newArrivals": "New Arrivals",
+    "outerwear": "Outerwear",
+    "sweatshirts": "Sweatshirts",
+    "tops": "Tops",
+    "dresses": "Dresses",
+    "skirts": "Skirts",
+    "pantsAndShorts": "Pants & Shorts"
+  },
+  "shop": {
+    "home": "Home",
+    "shop": "Shop",
+    "view": "View:",
+    "one": "One",
+    "two": "Two",
+    "filterBy": "Filter by",
+    "noProducts": "No products found for the selected filter."
+  },
+  "product": {
+    "collection": "Collection",
+    "readyToWear": "Ready-to-Wear",
+    "color": "Color:",
+    "pleaseSelectSize": "Please select size",
+    "selectSize": "Select size",
+    "addToBag": "Add to Shopping Bag",
+    "moreInfo": "More Information",
+    "details": "Details",
+    "completeTheLook": "Complete the Look"
+  },
   "footer": {
     "about": "About",
     "contactUs": "Contact Us",

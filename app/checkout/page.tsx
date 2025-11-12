@@ -636,7 +636,7 @@ export default function CheckoutPage() {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.firstName ? 'border-red-500' : ''}`}
+                      className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.firstName ? 'border-red-500' : ''}`}
                     />
                     {errors.firstName && (
                       <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>
@@ -652,7 +652,7 @@ export default function CheckoutPage() {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.lastName ? 'border-red-500' : ''}`}
+                      className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.lastName ? 'border-red-500' : ''}`}
                     />
                     {errors.lastName && (
                       <p className="text-red-500 text-sm mt-1">{errors.lastName}</p>
@@ -669,7 +669,7 @@ export default function CheckoutPage() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.phone ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.phone ? 'border-red-500' : ''}`}
                   />
                   {errors.phone && (
                     <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
@@ -685,7 +685,7 @@ export default function CheckoutPage() {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.email ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.email ? 'border-red-500' : ''}`}
                   />
                   {errors.email && (
                     <p className="text-red-500 text-sm mt-1">{errors.email}</p>
@@ -853,7 +853,7 @@ export default function CheckoutPage() {
                     name="address"
                     value={formData.address}
                     onChange={handleInputChange}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.address ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.address ? 'border-red-500' : ''}`}
                   />
                   {errors.address && (
                     <p className="text-red-500 text-sm mt-1">{errors.address}</p>
@@ -869,7 +869,7 @@ export default function CheckoutPage() {
                     name="apartment"
                     value={formData.apartment}
                     onChange={handleInputChange}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.apartment ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.apartment ? 'border-red-500' : ''}`}
                   />
                 </div>
 
@@ -881,7 +881,7 @@ export default function CheckoutPage() {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.city ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.city ? 'border-red-500' : ''}`}
                   >
                     <option value="" className="bg-white text-black">
                       {loadingCities ? 'Loading governorates...' : 'Select a governorate'}
@@ -909,7 +909,7 @@ export default function CheckoutPage() {
                     value={formData.promoCode}
                     onChange={handleInputChange}
                     placeholder="Enter promo code"
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.promoCode ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base ${errors.promoCode ? 'border-red-500' : ''}`}
                   />
                   {errors.promoCode && (
                     <p className="text-red-500 text-sm mt-1">{errors.promoCode}</p>
@@ -947,7 +947,7 @@ export default function CheckoutPage() {
                     value={formData.notes}
                     onChange={handleInputChange}
                     rows={3}
-                    className={`w-full p-3 sm:p-4 bg-transparent border border-black text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base resize-none ${errors.notes ? 'border-red-500' : ''}`}
+                    className={`w-full p-3 sm:p-4 bg-transparent border-b text-black focus:outline-none focus:border-gray-400 transition-colors duration-300 text-base resize-none ${errors.notes ? 'border-red-500' : ''}`}
                   />
                 </div>
 

@@ -263,11 +263,11 @@ export default function Header() {
   return (
     <div className="overflow-x-hidden w-full">
       {/* Mobile Sliding Navigation - Show on mobile, hide on desktop */}
-      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-y-auto z-40 bg-white transition-colors duration-300 text-center" ref={navScope}>
-        <nav className="mt-24 sm:mt-28 flex flex-col w-full text-center">
+      <div className="lg:hidden fixed top-0 left-0 w-full h-0 overflow-y-auto z-80 bg-white transition-colors duration-300 text-center" ref={navScope}>
+        <nav className="mt-40 sm:mt-28 flex flex-col w-full text-center">
           <Link
             href="/"
-            className="text-black border-t border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
+            className="text-black  border-gray-300 py-6 sm:py-8 group/nav-items relative isolate bg-white w-full transition-all duration-300 hover:text-gray-600 hover:bg-gray-50 text-center opacity-0 -translate-x-8"
             data-nav-item="true"
             onClick={handleClickMobileNavItem}
           >

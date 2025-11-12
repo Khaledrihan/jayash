@@ -3,6 +3,7 @@ import Footer from "./sections/Footer";
 import Header from "./sections/Header";
 import Nav from "./sections/Nav";
 import { Metadata } from "next";
+import Explore from "./sections/Explore";
 
 
 
@@ -47,6 +48,7 @@ export default function Home() {
    />
    <Nav />
    <Header />
+   <Explore />
    <Footer />
    
    </>

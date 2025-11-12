@@ -798,7 +798,7 @@ export default function CheckoutPage() {
                     <div className="mb-4">
                       <h3 className="font-medium mb-3 text-base"> InstaPay Payment Instructions</h3>
                       <p className="text-sm mb-2">Click the link to send money to:</p>
-                      <p className="font-medium mb-3">JAYASH</p>
+                      <p className="font-medium mb-3">Ja-yash@instapay</p>
                       <p className="text-sm mb-2">Kindly send a screenshot of the transaction, it will be uploaded to our system to confirm your payment.</p>
                       <a
                         href="https://ipn.eg/S/janaselyamani/instapay/75iAAj"

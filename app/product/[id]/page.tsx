@@ -13,7 +13,7 @@ import Footer from '@/app/sections/Footer';
 const ProductDetail = () => {
   const params = useParams();
   const router = useRouter();
-  const { convertPrice } = useTranslation();
+  const { convertPrice, t } = useTranslation();
   const [product, setProduct] = useState<Product | null>(null);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -602,7 +602,7 @@ const ProductDetail = () => {
             {/* Complete the Look Section - The Row Style */}
             {allProducts.length > 0 && (
               <section className="py-16 border-t border-gray-200 mt-16">
-                <h2 className="text-xl lg:text-2xl font-light text-black mb-12 uppercase tracking-wider">Complete the Look</h2>
+                <h2 className="text-xl lg:text-2xl font-light text-black mb-12 uppercase tracking-wider">{t('product.moreFromThisCollection')}</h2>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                   {allProducts.slice(0, 4).map((relatedProduct) => (
                     <div

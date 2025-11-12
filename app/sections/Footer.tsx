@@ -116,9 +116,9 @@ export default function Footer() {
               </li>
               
               <li>
-                <a href="mailto:info@ja-yash.com" className="hover:text-black transition-colors">
+                <a href="/contact" className="hover:text-black transition-colors">
                   {t('footer.contactUs')}
-                </a>
+                </a> 
               </li>
               <li>
                 <a href="https://instagram.com/jayashatelier" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">

@@ -85,6 +85,9 @@ export interface OrderEmailData {
   customerNotes?: string;
   promoCode?: string;
   discountAmount?: number;
+  // Currency info (defaults to EUR if not provided)
+  currencySymbol?: string;
+  currencyCode?: string;
 }
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData) {
@@ -126,7 +129,7 @@ Thank you for your order! Your order #${orderData.orderId} has been confirmed.
 
 Order Details:
 - Order ID: ${orderData.orderId}
-- Total: ${orderData.totalAmount} L.E
+- Total: ${orderData.currencySymbol || '€'}${orderData.totalAmount}
 - Items: ${orderData.orderItems.length} item(s)
 
 We'll process your order and send you tracking information soon.
@@ -202,6 +205,10 @@ export async function sendAdminNotificationEmail(orderData: OrderEmailData) {
 }
 
 function generateOrderEmailTemplate(orderData: OrderEmailData): string {
+  // Use provided currency or default to EUR (Euro)
+  const currencySymbol = orderData.currencySymbol || '€';
+  const currencyCode = orderData.currencyCode || 'EUR';
+  
   const paymentMethodDisplay = orderData.paymentMethod === 'paymob' ? 'Credit Card (Online Payment)' : 
                                 orderData.paymentMethod === 'cashOnDelivery' ? 'Cash on Delivery' : 
                                 'InstaPay';
@@ -265,31 +272,31 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
             <table style="width: 100%; font-size: 15px;">
               <tr>
                 <td style="padding: 8px 0;">Subtotal</td>
-                <td style="padding: 8px 0; text-align: right;">${(orderData.totalAmount - orderData.shippingCost - (orderData.codFee || 0)).toLocaleString()} LE</td>
+                <td style="padding: 8px 0; text-align: right;">${currencySymbol}${(orderData.totalAmount - orderData.shippingCost - (orderData.codFee || 0)).toLocaleString()}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0;">Shipping</td>
-                <td style="padding: 8px 0; text-align: right;">${orderData.shippingCost.toLocaleString()} LE</td>
+                <td style="padding: 8px 0; text-align: right;">${currencySymbol}${orderData.shippingCost.toLocaleString()}</td>
               </tr>
               ${orderData.codFee && orderData.codFee > 0 ? `
               <tr>
                 <td style="padding: 8px 0;">Cash on Delivery Fee</td>
-                <td style="padding: 8px 0; text-align: right;">${orderData.codFee.toLocaleString()} LE</td>
+                <td style="padding: 8px 0; text-align: right;">${currencySymbol}${orderData.codFee.toLocaleString()}</td>
               </tr>
               ` : ''}
               ${orderData.discountAmount && orderData.discountAmount > 0 ? `
               <tr style="color: #28a745;">
                 <td style="padding: 8px 0;">Discount (${orderData.promoCode})</td>
-                <td style="padding: 8px 0; text-align: right;">-${orderData.discountAmount.toLocaleString()} LE</td>
+                <td style="padding: 8px 0; text-align: right;">-${currencySymbol}${orderData.discountAmount.toLocaleString()}</td>
               </tr>
               ` : ''}
               <tr>
                 <td style="padding: 8px 0;">Taxes</td>
-                <td style="padding: 8px 0; text-align: right;">LE 0.00</td>
+                <td style="padding: 8px 0; text-align: right;">${currencySymbol}0.00</td>
               </tr>
               <tr style="font-weight: bold; font-size: 17px;">
                 <td style="padding: 12px 0; border-top: 2px solid #000;">Total</td>
-                <td style="padding: 12px 0; text-align: right; border-top: 2px solid #000;">${orderData.totalAmount.toLocaleString()} LE</td>
+                <td style="padding: 12px 0; text-align: right; border-top: 2px solid #000;">${currencySymbol}${orderData.totalAmount.toLocaleString()}</td>
               </tr>
             </table>
           </div>
@@ -329,6 +336,10 @@ function generateOrderEmailTemplate(orderData: OrderEmailData): string {
 }
 
 function generateAdminEmailTemplate(orderData: OrderEmailData): string {
+  // Use provided currency or default to EUR (Euro)
+  const currencySymbol = orderData.currencySymbol || '€';
+  const currencyCode = orderData.currencyCode || 'EUR';
+  
   const itemsHtml = orderData.orderItems.map(item => `
     <tr style="border-bottom: 1px solid #eee;">
       <td style="padding: 8px; border-right: 1px solid #eee;">
@@ -337,7 +348,7 @@ function generateAdminEmailTemplate(orderData: OrderEmailData): string {
         ${item.variant && item.variant.color ? `<br><span style="background: #007bff; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: bold;">🎨 COLOR: ${item.variant.color.toUpperCase()}</span>` : ''}
       </td>
       <td style="padding: 8px; text-align: center; border-right: 1px solid #eee;">${item.quantity}</td>
-      <td style="padding: 8px; text-align: right; font-weight: bold;">${item.price.toLocaleString()} LE</td>
+      <td style="padding: 8px; text-align: right; font-weight: bold;">${currencySymbol}${item.price.toLocaleString()}</td>
     </tr>
   `).join('');
 
@@ -385,10 +396,10 @@ function generateAdminEmailTemplate(orderData: OrderEmailData): string {
 
       <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
         <p style="margin: 5px 0;"><strong>Payment Method:</strong> ${orderData.paymentMethod === 'cashOnDelivery' ? 'Cash on Delivery' : 'InstaPay'}</p>
-        <p style="margin: 5px 0;"><strong>Shipping Cost:</strong> ${orderData.shippingCost.toLocaleString()} LE</p>
-        ${orderData.codFee && orderData.codFee > 0 ? `<p style="margin: 5px 0;"><strong>COD Fee:</strong> ${orderData.codFee.toLocaleString()} LE</p>` : ''}
-        ${orderData.discountAmount && orderData.discountAmount > 0 ? `<p style="margin: 5px 0; color: #28a745;"><strong>Discount (${orderData.promoCode}):</strong> -${orderData.discountAmount.toLocaleString()} LE</p>` : ''}
-        <p style="margin: 5px 0; font-size: 18px;"><strong>Total Amount:</strong> ${orderData.totalAmount.toLocaleString()} LE</p>
+        <p style="margin: 5px 0;"><strong>Shipping Cost:</strong> ${currencySymbol}${orderData.shippingCost.toLocaleString()}</p>
+        ${orderData.codFee && orderData.codFee > 0 ? `<p style="margin: 5px 0;"><strong>COD Fee:</strong> ${currencySymbol}${orderData.codFee.toLocaleString()}</p>` : ''}
+        ${orderData.discountAmount && orderData.discountAmount > 0 ? `<p style="margin: 5px 0; color: #28a745;"><strong>Discount (${orderData.promoCode}):</strong> -${currencySymbol}${orderData.discountAmount.toLocaleString()}</p>` : ''}
+        <p style="margin: 5px 0; font-size: 18px;"><strong>Total Amount:</strong> ${currencySymbol}${orderData.totalAmount.toLocaleString()}</p>
       </div>
 
       <div style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107;">

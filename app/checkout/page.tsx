@@ -90,7 +90,8 @@ const EGYPTIAN_GOVERNORATES: City[] = [
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { convertPrice } = useTranslation();
+  // Get currency information from translation context
+  const { convertPrice, currencyCode, currency } = useTranslation();
   
   // All hooks must be called at the top level - BEFORE any conditional logic
   const [formData, setFormData] = useState<FormData>({
@@ -364,7 +365,10 @@ export default function CheckoutPage() {
           status: 'pending_payment',
           paymentStatus: 'pending',
           skipStockDeduction: true, // Don't deduct stock until payment confirmed
-          orderDate: new Date().toISOString()
+          orderDate: new Date().toISOString(),
+          // Include currency information for emails
+          currencySymbol: currency.symbol,
+          currencyCode: currencyCode
         };
 
         // Create order in database
@@ -505,7 +509,10 @@ export default function CheckoutPage() {
         discountAmount: discountAmount,
         notes: formData.notes.trim(),
         status: 'pending',
-        orderDate: new Date().toISOString()
+        orderDate: new Date().toISOString(),
+        // Include currency information for emails
+        currencySymbol: currency.symbol,
+        currencyCode: currencyCode
       };
 
       // Submit order to your API

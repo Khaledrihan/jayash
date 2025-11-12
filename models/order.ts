@@ -35,6 +35,9 @@ export interface IOrder extends Document {
   orderDate: Date;
   createdAt: Date;
   updatedAt: Date;
+  // Currency information (defaults to EUR if not specified)
+  currencySymbol?: string;
+  currencyCode?: string;
 }
 
 const OrderProductSchema = new Schema({
@@ -82,7 +85,10 @@ const OrderSchema = new Schema({
   promoCode: { type: String },
   discountAmount: { type: Number, default: 0 },
   notes: { type: String },
-  orderDate: { type: Date, default: Date.now }
+  orderDate: { type: Date, default: Date.now },
+  // Currency information (defaults to EUR if not specified)
+  currencySymbol: { type: String, default: '€' },
+  currencyCode: { type: String, default: 'EUR' }
 }, {
   timestamps: true
 });

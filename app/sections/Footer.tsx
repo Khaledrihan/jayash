@@ -121,7 +121,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://instagram.com/ja.ya.sh" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
+                <a href="https://instagram.com/jayashatelier" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors flex items-center">
                  
                  {t('footer.social')}
                 </a>

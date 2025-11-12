@@ -541,7 +541,10 @@ export async function POST(request: NextRequest) {
         customerPhone: savedOrder.customer.phone,
         customerNotes: orderData.notes || '',
         promoCode: orderData.promoCode || '',
-        discountAmount: orderData.discountAmount || 0
+        discountAmount: orderData.discountAmount || 0,
+        // Currency info - default to EUR unless specified in order data
+        currencySymbol: orderData.currencySymbol || '€',
+        currencyCode: orderData.currencyCode || 'EUR'
       } as any;
 
       // Send directly via Nodemailer (avoids NEXTAUTH_URL issues)

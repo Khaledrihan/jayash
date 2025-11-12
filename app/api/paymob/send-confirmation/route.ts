@@ -96,7 +96,10 @@ export async function POST(request: NextRequest) {
       customerPhone: order.customer.phone,
       customerNotes: order.notes || '',
       promoCode: order.promoCode || '',
-      discountAmount: order.discountAmount || 0
+      discountAmount: order.discountAmount || 0,
+      // Currency info - default to EUR unless specified in order
+      currencySymbol: order.currencySymbol || '€',
+      currencyCode: order.currencyCode || 'EUR'
     } as any;
 
     console.log('📤 Sending customer email to:', emailData.customerEmail);

@@ -261,7 +261,10 @@ export async function POST(request: NextRequest) {
           customerPhone: order.customer.phone,
           customerNotes: order.notes || '',
           promoCode: '',
-          discountAmount: 0
+          discountAmount: 0,
+          // Currency info - default to EUR unless specified in order
+          currencySymbol: order.currencySymbol || '€',
+          currencyCode: order.currencyCode || 'EUR'
         } as any;
 
         // Send emails

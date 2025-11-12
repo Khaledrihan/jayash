@@ -59,8 +59,9 @@ const messages: Record<Locale, Messages> = {
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
   // Initialize locale and currency from localStorage
+  // Default currency is EUR (Euro) until user selects Egypt or USD
   const [locale, setLocaleState] = useState<Locale>('en');
-  const [currencyCode, setCurrencyState] = useState<CurrencyCode>('EGP');
+  const [currencyCode, setCurrencyState] = useState<CurrencyCode>('EUR');
   const [mounted, setMounted] = useState(false);
 
   // Load locale and currency from localStorage on mount

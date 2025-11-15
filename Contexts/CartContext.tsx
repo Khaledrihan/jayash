@@ -231,25 +231,43 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // Load cart from localStorage on mount and validate
+  // ✅ OPTIMIZED: Load cart from localStorage on mount and validate only every 5 minutes
   useEffect(() => {
     const loadAndValidateCart = async () => {
       try {
         const savedCart = localStorage.getItem('cart');
-        if (savedCart) {
-          const items = JSON.parse(savedCart);
-          
-          // Validate items against database
-          const validItems = await validateCartItems(items);
-          
-          // Load only valid items
-          dispatch({ type: 'LOAD_CART', payload: validItems });
-          
-          // Update localStorage with valid items
-          if (validItems.length !== items.length) {
-            localStorage.setItem('cart', JSON.stringify(validItems));
-          }
+        if (!savedCart) return;
+        
+        const items = JSON.parse(savedCart);
+        
+        // ✅ Check last validation time - don't validate on every mount
+        const lastValidation = localStorage.getItem('cart_last_validation');
+        const now = Date.now();
+        const VALIDATION_INTERVAL = 300000; // 5 minutes in milliseconds
+        
+        if (lastValidation && (now - parseInt(lastValidation)) < VALIDATION_INTERVAL) {
+          // ✅ Just load the cart without validation if validated recently
+          console.log('⚡ Using cached cart validation (validated recently)');
+          dispatch({ type: 'LOAD_CART', payload: items });
+          return;
         }
+        
+        // ✅ Need to validate - it's been more than 5 minutes or never validated
+        console.log('🔄 Validating cart items against database...');
+        const validItems = await validateCartItems(items);
+        
+        // Load valid items
+        dispatch({ type: 'LOAD_CART', payload: validItems });
+        
+        // Update localStorage with valid items
+        if (validItems.length !== items.length) {
+          localStorage.setItem('cart', JSON.stringify(validItems));
+        }
+        
+        // ✅ Mark validation timestamp
+        localStorage.setItem('cart_last_validation', now.toString());
+        console.log('✅ Cart validated and cached for 5 minutes');
+        
       } catch (error) {
         console.error('Error loading cart from localStorage:', error);
       }

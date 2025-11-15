@@ -12,59 +12,42 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-          async signIn({ user }) {
-      console.log("SignIn callback - User email:", user.email);
-      
-      // Allow ALL users to sign in with Google (not just admins)
-      if (user.email) {
-        console.log("Valid email, allowing sign in for:", user.email);
-        return true;
-      } else {
-        console.log("No email provided, denying sign in");
-        return false;
-      }
+    // ✅ OPTIMIZED: Simplified signIn callback
+    async signIn({ user }) {
+      return !!user.email; // Simple boolean check - FAST
     },
+    // ✅ OPTIMIZED: Fast JWT token creation
     async jwt({ token, user }) {
-      if (user) {
+      if (user?.email) {
         token.email = user.email;
         token.name = user.name;
         token.picture = user.image;
-        // Add admin flag to token
-        token.isAdmin = user.email ? adminEmails.includes(user.email) : false;
+        token.isAdmin = adminEmails.includes(user.email);
       }
       return token;
     },
+    // ✅ OPTIMIZED: Fast session creation
     async session({ session, token }) {
-      if (token) {
-        session.user.email = token.email;
-        session.user.name = token.name;
-        session.user.image = token.picture;
-        // Add admin flag to session
-        session.user.isAdmin = token.isAdmin as boolean;
-      }
+      session.user.email = token.email;
+      session.user.name = token.name;
+      session.user.image = token.picture;
+      session.user.isAdmin = token.isAdmin as boolean;
       return session;
     },
+    // ✅ OPTIMIZED: Simplified redirect
     async redirect({ url, baseUrl }) {
-      console.log("Redirect callback - URL:", url, "Base URL:", baseUrl);
-      
-      // Always redirect to home page after successful sign-in
-      if (url.includes('/api/auth/signin') || url.includes('/api/auth/callback')) {
-        return `${baseUrl}/`;
-      }
-      
-      // If it's a relative URL, make it absolute
       if (url.startsWith("/")) return `${baseUrl}${url}`;
-      
-      // If it's the same origin, allow it
       if (url.startsWith(baseUrl)) return url;
-      
-      // Otherwise, redirect to home page
-      return `${baseUrl}/`;
+      return baseUrl;
     },
   },
  
   session: {
     strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, // ✅ 30 days session
   },
-  debug: true, // Enable debug mode
+  // ✅ OPTIMIZED: Disable debug mode in production for speed
+  debug: process.env.NODE_ENV === 'development',
+  // ✅ OPTIMIZED: Add secret for faster JWT operations
+  secret: process.env.NEXTAUTH_SECRET,
 };

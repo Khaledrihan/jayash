@@ -207,16 +207,25 @@ export async function POST(request: NextRequest) {
       console.log('📂 Product categories saved:', savedProduct.categories);
       console.log('✅ Product isActive:', savedProduct.isActive);
 
-      // Invalidate both frontend and admin caches for instant updates
-      invalidateProductsCache();
-      invalidateAdminProductsCache();
-      
-      // Also clear the API cache for immediate updates
-      const { apiCache } = require('../../../../lib/cache');
-      if (apiCache && typeof apiCache.clear === 'function') {
-        apiCache.clear();
-        console.log('🗑️ API cache cleared after product creation');
-      }
+     // ✅ COMPREHENSIVE cache clearing
+     invalidateProductsCache();
+     invalidateAdminProductsCache();
+     
+     const { apiCache } = require('../../../../lib/cache');
+     if (apiCache && typeof apiCache.clear === 'function') {
+       apiCache.clear();
+     }
+     
+     // ✅ NEW: Revalidate pages
+     try {
+       const { revalidatePath } = require('next/cache');
+       revalidatePath('/shop');
+       revalidatePath('/');
+       revalidatePath('/api/products');
+       console.log('✅ Product created, all caches cleared + pages revalidated');
+     } catch (e) {
+       console.log('⚠️ Revalidation warning:', e);
+     }
 
       // Also save to JSON file as backup (dual storage for reliability)
       try {

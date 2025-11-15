@@ -39,16 +39,17 @@ async function dbConnect() {
   }
 
   if (!cached.promise) {
+    // ✅ OPTIMIZED: Enhanced connection pool settings for better performance
     const opts = {
       bufferCommands: false,
-      maxPoolSize: 25, // 🔧 FIXED: Reduced pool size to prevent timeout
-      minPoolSize: 5, // 🔧 FIXED: Minimum connections
-      serverSelectionTimeoutMS: 2000, // 🔧 FIXED: Increased timeout for Atlas
-      socketTimeoutMS: 10000, // 🔧 FIXED: Increased socket timeout
-      connectTimeoutMS: 2000, // 🔧 FIXED: Increased connection timeout
+      maxPoolSize: 50, // ✅ Increased connection pool for high traffic
+      minPoolSize: 10, // ✅ More minimum connections to reduce cold starts
+      serverSelectionTimeoutMS: 5000, // ✅ Increased for reliability
+      socketTimeoutMS: 45000, // ✅ Longer socket timeout for large queries
+      connectTimeoutMS: 10000, // ✅ More time for initial connection
       family: 4, // Use IPv4, skip trying IPv6
-      maxIdleTimeMS: 2000, // 🔧 FIXED: Keep connections longer
-      waitQueueTimeoutMS: 2000, // 🔧 FIXED: Increased wait time
+      maxIdleTimeMS: 60000, // ✅ Keep connections idle longer
+      waitQueueTimeoutMS: 5000, // ✅ More time for queue operations
       retryWrites: true, // 🚀 RELIABILITY: Retry failed writes
       w: 'majority' as const, // 🚀 PERFORMANCE: Write concern for speed
     };

@@ -65,6 +65,9 @@ const AddProductPage = () => {
     showPreorderBadge: false
   });
 
+   
+
+
   // Function to add product
   const handleAddProduct = async () => {
     // Validate required fields

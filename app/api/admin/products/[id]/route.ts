@@ -4,7 +4,7 @@ import Product from '../../../../../models/product';
 import { invalidateAdminProductsCache } from '../route';
 import { invalidateProductsCache } from '../../../products/route';
 import { productCache } from '../../../../../lib/cache';
-
+import { revalidatePath } from 'next/cache';
 // GET - Fetch a single product by ID
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -91,11 +91,20 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
     console.log('✅ Product featured status updated:', updatedProduct._id);
 
-    // 🚀 CRITICAL: Invalidate ALL caches immediately for real-time updates
+    // ✅ COMPREHENSIVE cache clearing
     invalidateAdminProductsCache();
     invalidateProductsCache();
     productCache.delete(`product:detail:${productId}`);
-    console.log('🗑️ All product caches invalidated after featured toggle');
+    
+    // ✅ NEW: Revalidate pages
+    try {
+      revalidatePath('/shop');
+      revalidatePath('/');
+      revalidatePath(`/product/${productId}`);
+      console.log('✅ All caches cleared + pages revalidated');
+    } catch (e) {
+      console.log('⚠️ Revalidation warning:', e);
+    }
 
     return NextResponse.json({
       success: true,
@@ -143,11 +152,20 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
     console.log('✅ Product deleted successfully:', deletedProduct._id);
 
-    // 🚀 CRITICAL: Invalidate ALL caches immediately for real-time updates
-    invalidateAdminProductsCache();
-    invalidateProductsCache();
-    productCache.delete(`product:detail:${productId}`);
-    console.log('🗑️ All product caches invalidated after deletion');
+   // ✅ COMPREHENSIVE cache clearing
+   invalidateAdminProductsCache();
+   invalidateProductsCache();
+   productCache.delete(`product:detail:${productId}`);
+   
+   // ✅ NEW: Revalidate pages
+   try {
+     revalidatePath('/shop');
+     revalidatePath('/');
+     revalidatePath(`/product/${productId}`);
+     console.log('✅ All caches cleared + pages revalidated');
+   } catch (e) {
+     console.log('⚠️ Revalidation warning:', e);
+   }
 
     return NextResponse.json({
       success: true,

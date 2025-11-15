@@ -1,23 +1,36 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // 🔥 CACHE CONTROL - Prevents browsers from showing old cached content
+  // ✅ OPTIMIZED: Smart cache control instead of blocking ALL caching
   async headers() {
     return [
       {
-        source: '/:path*',
+        // ✅ Only apply no-cache to HTML pages, allow caching for assets
+        source: '/((?!_next|images|fonts|favicon).*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+            value: 'public, s-maxage=60, stale-while-revalidate=120',
           },
+        ],
+      },
+      {
+        // ✅ Static assets can be cached aggressively
+        source: '/_next/static/:path*',
+        headers: [
           {
-            key: 'Pragma',
-            value: 'no-cache',
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
           },
+        ],
+      },
+      {
+        // ✅ Images can be cached
+        source: '/images/:path*',
+        headers: [
           {
-            key: 'Expires',
-            value: '0',
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=172800',
           },
         ],
       },
@@ -45,18 +58,12 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // Configure API route body size limit to support large file uploads (100MB)
+  // ✅ Configure API route body size limit to support large file uploads (100MB)
   experimental: {
     serverActions: {
       bodySizeLimit: '100mb',
     },
   },
-  // For API routes (Pages Router style)
-  api: {
-    bodyParser: {
-      sizeLimit: '100mb',
-    },
-  } as any,
 };
 
 export default nextConfig;

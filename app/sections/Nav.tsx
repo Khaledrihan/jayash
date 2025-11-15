@@ -219,43 +219,33 @@ export default function Header() {
     setReadyToWearCloseTimer(timer);
   };
 
-  // Search functionality
+  // ✅ OPTIMIZED: Search functionality using dedicated search endpoint
   useEffect(() => {
     const handleSearch = async () => {
-      if (searchQuery.trim() === '') {
+      // ✅ Clear results if query is empty or too short
+      if (searchQuery.trim().length < 2) {
         setSearchResults([]);
         return;
       }
 
       setIsSearching(true);
       try {
-        const response = await fetch('/api/products');
+        // ✅ Use dedicated search endpoint instead of fetching all products
+        const response = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}`);
         if (response.ok) {
           const data = await response.json();
-          const products = data.products || [];
-          
-          // Filter products by search query
-          const filtered = products.filter((product: any) => {
-            const nameMatch = product.name?.toLowerCase().includes(searchQuery.toLowerCase());
-            const descMatch = product.description?.toLowerCase().includes(searchQuery.toLowerCase());
-            const categoryMatch = product.categories?.some((cat: string) => 
-              cat.toLowerCase().includes(searchQuery.toLowerCase())
-            );
-            return nameMatch || descMatch || categoryMatch;
-          });
-          
-          setSearchResults(filtered);
+          setSearchResults(data.products || []);
         }
       } catch (error) {
         console.error('Search error:', error);
+        setSearchResults([]);
       } finally {
         setIsSearching(false);
       }
     };
 
-    const debounceTimer = setTimeout(() => {
-      handleSearch();
-    }, 300);
+    // ✅ Debounce search requests (300ms delay)
+    const debounceTimer = setTimeout(handleSearch, 300);
 
     return () => clearTimeout(debounceTimer);
   }, [searchQuery]);
